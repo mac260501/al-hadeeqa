@@ -144,5 +144,5 @@ export function getDocumentTitle(route) {
     return "Page Not Found | Al Hadeeqa Contracting";
   }
 
-  return "Al Hadeeqa Contracting — Dubai Construction, Pergolas, Carports & Underground Shelters";
+  return "Villa Construction in Dubai, Built by One Team | Al Hadeeqa Contracting";
 }

@@ -886,16 +886,23 @@ html, body {
 .rf.rf-dark :focus-visible, .rf .rf-dark :focus-visible { outline-color: #a9d6b0; }
 .rf .rf-form :focus-visible { outline-color: #2e8b4b; }
 
+/* Bordered chips that link to a service */
+.rf .rf-chip { border: 1px solid #cfd8cf; padding: 11px 16px; font-size: 14px; color: #141f16; }
+.rf .rf-chip:hover { border-color: #1a4a26; color: #1a4a26; }
+.rf .rf-chip-large { padding: 13px 18px; font-size: 15px; }
+
 /* Buttons and links */
 .rf .rf-btn {
   background: #1a4a26; color: #fff; border: 0; padding: 14px 22px; cursor: pointer;
   font: 700 12px 'DM Sans', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
 }
+.rf a.rf-btn { display: inline-block; padding: 18px 26px; }
 .rf .rf-btn:hover { background: #123a1c; color: #fff; }
 .rf .rf-btn-light {
   display: inline-block; background: #a9d6b0; color: #0f1a12 !important; padding: 19px 30px;
   font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
 }
+.rf .rf-btn-light-small { padding: 18px 26px; font-size: 12px; }
 .rf .rf-btn-light:hover { background: #c9e8cd; }
 .rf .rf-link-light { font-size: 15px; font-weight: 500; color: #fff !important; border-bottom: 1px solid #a9d6b0; padding-bottom: 3px; }
 .rf .rf-head-link { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
@@ -928,6 +935,8 @@ html, body {
   display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border: 1px solid #1a4a26;
   font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
 }
+
+.rf-page { padding-top: 104px; }
 
 /* Contact block */
 .rf-contact-rows { display: flex; flex-direction: column; margin-top: 36px; border-top: 1px solid rgba(255,255,255,0.18); }
@@ -977,6 +986,7 @@ textarea.rf-input { height: auto; padding: 12px 14px; resize: vertical; }
 }
 @media (max-width: 768px) {
   .rf-header { height: 64px; }
+  .rf-page { padding-top: 96px; }
   .rf-menu { max-height: calc(100vh - 96px); }
 }
 @media (max-width: 560px) {

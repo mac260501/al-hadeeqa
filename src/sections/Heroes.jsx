@@ -19,7 +19,7 @@ export function HeroEyebrow({ children, style }) {
 export function HeroActions({ primary, secondary, style }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px", marginTop: 36, ...style }}>
-      <a className="rf-btn-light" href={primary.href}>{primary.label}</a>
+      <a className="rf-btn-light" href={primary.href} style={primary.style}>{primary.label}</a>
       {secondary && <a className="rf-link-light" href={secondary.href}>{secondary.label}</a>}
     </div>
   );
@@ -42,6 +42,7 @@ export function PhotoHero({
   padding = "64px 0 168px",
   titleStyle,
   leadStyle,
+  actionsStyle,
 }) {
   return (
     <section className="rf rf-dark" style={{ position: "relative", overflow: "hidden", background: color.dark, color: "#ffffff", padding: "0 5%" }}>
@@ -63,7 +64,7 @@ export function PhotoHero({
         <HeroEyebrow style={backLink ? { marginTop: 48 } : undefined}>{eyebrow}</HeroEyebrow>
         <h1 style={{ ...type.h1Photo, marginTop: 22, color: "#ffffff", maxWidth: 920, ...titleStyle }}>{title}</h1>
         <p style={{ ...type.lead, margin: "26px 0 0", color: color.heroLead, maxWidth: 560, ...leadStyle }}>{lead}</p>
-        <HeroActions primary={primary} secondary={secondary} />
+        <HeroActions primary={primary} secondary={secondary} style={actionsStyle} />
       </div>
     </section>
   );

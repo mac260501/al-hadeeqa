@@ -24,6 +24,10 @@ import JanGroupSection from "./sections/JanGroupSection";
 import { styles } from "./styles/styles";
 import "./styles/App.css";
 
+// Pages on the new design: they sit below the fixed header and leave out the
+// Jan Group strip, which the footer covers.
+const REFRESHED = new Set(["home"]);
+
 export default function App() {
   const route = resolveRoute(window.location.pathname);
   const [modal, setModal] = useState(null);
@@ -37,7 +41,7 @@ export default function App() {
   const openContact = (service = "") => setModal(service || "General Enquiry");
   const closeContact = () => setModal(null);
 
-  let page = <HomePage onContact={openContact} />;
+  let page = <HomePage />;
   if (route.type === "services") {
     page = <ServicesPage onContact={openContact} />;
   } else if (route.type === "service") {
@@ -79,8 +83,8 @@ export default function App() {
   return (
     <div style={styles.root}>
       <SiteHeader onContact={() => openContact()} route={route} />
-      {page}
-      <JanGroupSection />
+      {REFRESHED.has(route.type) ? <main className="rf-page">{page}</main> : page}
+      {!REFRESHED.has(route.type) && <JanGroupSection />}
       <SiteFooter />
       <FloatingWa />
       {modal && <ContactModal service={modal} onClose={closeContact} />}

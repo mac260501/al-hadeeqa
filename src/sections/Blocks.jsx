@@ -2,14 +2,18 @@ import { color, container, font, type } from "../styles/tokens";
 
 const cover = { width: "100%", objectFit: "cover", display: "block" };
 
-// Eyebrow, H2 and an optional link on the right. size: "large" | "standard"
-export function SectionHead({ eyebrow, title, link, size = "standard", dark = false }) {
+// Eyebrow, H2 and an optional link or short paragraph (aside) on the right.
+// size: "large" | "standard"
+export function SectionHead({ eyebrow, title, link, aside, size = "standard", dark = false }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "24px 48px" }}>
       <div style={{ flex: "1 1 480px", maxWidth: 860, minWidth: 0 }}>
         <div style={{ ...type.eyebrow, color: dark ? color.mint : color.green }}>{eyebrow}</div>
         <h2 style={{ ...(size === "large" ? type.h2Large : type.h2), marginTop: 16, color: dark ? "#ffffff" : undefined }}>{title}</h2>
       </div>
+      {aside && (
+        <p style={{ ...type.body, flex: "1 1 320px", maxWidth: 400, margin: 0, color: dark ? color.onDarkMuted : color.textMuted }}>{aside}</p>
+      )}
       {link && <a className="rf-head-link" href={link.href}>{link.label}</a>}
     </div>
   );
@@ -42,19 +46,20 @@ export function OverlapCard({ cells, children }) {
   );
 }
 
-// Photo tile that is one big link: number, title and a sub-label
-export function FocusTile({ number, title, sub, href, image, alt }) {
+// Photo tile that is one big link: number, title and a sub-label.
+// wide makes the larger landscape version.
+export function FocusTile({ number, title, sub, href, image, alt, wide = false }) {
   return (
     <a
       className="rf-zoom"
       href={href}
-      style={{ flex: "1 1 250px", minWidth: 0, position: "relative", display: "block", color: "#ffffff", background: color.dark, boxShadow: "0 24px 56px rgba(9,17,11,0.30)" }}
+      style={{ flex: wide ? "1 1 420px" : "1 1 250px", minWidth: 0, position: "relative", display: "block", color: "#ffffff", background: color.dark, boxShadow: "0 24px 56px rgba(9,17,11,0.30)" }}
     >
-      <img src={image} alt={alt} style={{ ...cover, aspectRatio: "4 / 5" }} />
+      <img src={image} alt={alt} loading={wide ? "lazy" : undefined} style={{ ...cover, aspectRatio: wide ? "16 / 11" : "4 / 5" }} />
       <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(9,17,11,0.94) 0%, rgba(9,17,11,0.30) 52%, rgba(9,17,11,0) 100%)" }} />
       <span style={{ position: "absolute", left: 24, right: 24, bottom: 22, display: "block" }}>
-        <span style={{ display: "block", fontFamily: font.heading, fontSize: 18, fontWeight: 700, color: color.mint }}>{number}</span>
-        <span style={{ display: "block", fontFamily: font.heading, fontSize: 30, fontWeight: 700, lineHeight: 1.08, marginTop: 4 }}>{title}</span>
+        {number && <span style={{ display: "block", fontFamily: font.heading, fontSize: 18, fontWeight: 700, color: color.mint }}>{number}</span>}
+        <span style={{ display: "block", fontFamily: font.heading, fontSize: wide ? 40 : 30, fontWeight: 700, lineHeight: 1.08, marginTop: 4 }}>{title}</span>
         <span
           style={{
             display: "flex",
