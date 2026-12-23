@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import Contact from "./components/Contact";
 import ContactModal from "./components/ContactModal";
 import FloatingWa from "./components/FloatingWa";
-import Footer from "./components/Footer";
-import JanGroupBar from "./components/JanGroupBar";
-import Nav from "./components/Nav";
+import SiteFooter from "./components/SiteFooter";
+import SiteHeader from "./components/SiteHeader";
 import StaticPageRedirect from "./components/StaticPageRedirect";
 import { useScrollToHash } from "./hooks/useScrollToHash";
 import AboutPage from "./pages/AboutPage";
@@ -79,11 +78,10 @@ export default function App() {
 
   return (
     <div style={styles.root}>
-      <JanGroupBar />
-      <Nav onContact={() => openContact()} route={route} />
+      <SiteHeader onContact={() => openContact()} route={route} />
       {page}
       <JanGroupSection />
-      <Footer />
+      <SiteFooter />
       <FloatingWa />
       {modal && <ContactModal service={modal} onClose={closeContact} />}
     </div>

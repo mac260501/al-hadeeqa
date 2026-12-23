@@ -192,7 +192,7 @@ export default function BunkerTierPage({ tierId }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
             {[
               { href: "/services/excavation", label: "Excavation", desc: "Site preparation and basement digs for shelter installation." },
-              { href: "/services/dewatering", label: "Dewatering", desc: "Groundwater control to enable safe below-grade construction." },
+              { href: "/services/dewatering-shoring", label: "Dewatering", desc: "Groundwater control to enable safe below-grade construction." },
               { href: "/services/waterproofing", label: "Waterproofing", desc: "Below-slab and perimeter waterproofing systems for underground structures." },
             ].map((link) => (
               <a key={link.href} href={link.href} style={{ textDecoration: "none", display: "block", background: "#f4f8f5", padding: "18px 20px", border: "1px solid rgba(20,31,22,0.08)" }}>

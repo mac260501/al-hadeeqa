@@ -1,8 +1,8 @@
-import Contact from "../components/Contact";
 import { breadcrumbSchema, organizationSchema, websiteSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import CompanyProfileStrip from "../sections/CompanyProfileStrip";
 import GlassAluminiumSpotlight from "../sections/GlassAluminiumSpotlight";
+import ContactBlock from "../sections/ContactBlock";
 import Hero from "../sections/Hero";
 import HomeAboutPreview from "../sections/HomeAboutPreview";
 import HomeBunkerPreview from "../sections/HomeBunkerPreview";
@@ -42,7 +42,7 @@ export default function HomePage({ onContact }) {
       <HomeAboutPreview />
       <HomeProjectsPreview />
       <CompanyProfileStrip />
-      <Contact />
+      <ContactBlock title={<>Ready to start? <em>We are one call away.</em></>} formTitle="Tell us what you are planning" />
     </>
   );
 }

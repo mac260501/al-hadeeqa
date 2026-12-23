@@ -49,12 +49,13 @@ src/
   App.jsx       picks the page for the current URL and wraps it in the layout
   routes.js     URL matching and page titles
   components/   header, footer, contact forms, icons
-  sections/     blocks that pages are assembled from
+  sections/     blocks that pages are assembled from (Heroes, Blocks and ContactBlock are the refreshed set)
   pages/        one file per page
   data/         services, equipment, projects, FAQs, schema.org data
   constants/    contact.js: the phone number and WhatsApp links
   hooks/        page meta tags, scroll helpers
-  styles/       shared style objects and App.css
+  utils/        enquiry.js builds and sends the WhatsApp messages from every form
+  styles/       tokens.js (colours, type), older shared styles and App.css
 public/
   assets/       images, PDFs and videos (see ASSETS.md)
   _redirects    Netlify redirects

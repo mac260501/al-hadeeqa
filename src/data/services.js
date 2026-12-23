@@ -1346,6 +1346,7 @@ export function getServiceAnchorId(serviceId) {
 }
 
 export function getServiceHref(serviceId) {
+  if (serviceId === "dewatering" || serviceId === "shoring") return "/services/dewatering-shoring";
   return `/services/${serviceId}`;
 }
 

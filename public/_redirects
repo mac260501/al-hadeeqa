@@ -1,6 +1,10 @@
 /shelters /bunkers 301
 /shelters/* /bunkers/:splat 301
 
+# Two old pages now share one. The ! makes the rule win over any page file.
+/services/dewatering   /services/dewatering-shoring   301!
+/services/shoring      /services/dewatering-shoring   301!
+
 # Renamed assets
 /assets/Al%20Hadeeqa%20Company%20Profile-compressed.pdf  /assets/docs/al-hadeeqa-company-profile.pdf  301
 /assets/AlHadeeqa-Glass-Aluminium-Brochure.pdf  /assets/docs/al-hadeeqa-glass-aluminium-brochure.pdf  301

@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { buildWhatsAppUrl } from "../constants/contact";
 import { styles } from "../styles/styles";
+import { buildEnquiry, sendEnquiry } from "../utils/enquiry";
 import { WaIcon } from "./icons";
 
 export default function ContactModal({ service, onClose }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [area, setArea] = useState("");
   const [msg, setMsg] = useState("");
 
   const submit = () => {
-    const text = `Hi Al Hadeeqa Contracting,\n\nI'd like to enquire about: *${service || "your services"}*\n\n*Name:* ${name || "Not provided"}\n*Phone:* ${phone || "Not provided"}\n*Area in Dubai:* ${area || "Not specified"}${msg ? `\n\n*Message:* ${msg}` : ""}\n\nPlease get in touch. Thank you.`;
-    window.open(buildWhatsAppUrl(text), "_blank");
+    sendEnquiry(buildEnquiry(service, [["Name", name], ["Phone", phone], ["Message", msg]]));
     onClose();
   };
 
@@ -26,14 +24,6 @@ export default function ContactModal({ service, onClose }) {
           <input style={styles.input} placeholder="Your Name" value={name} onChange={(event) => setName(event.target.value)} />
           <input style={styles.input} placeholder="WhatsApp (+971...)" value={phone} onChange={(event) => setPhone(event.target.value)} />
         </div>
-        <select style={{ ...styles.input, width: "100%", marginBottom: 14 }} value={area} onChange={(event) => setArea(event.target.value)}>
-          <option value="">Select Dubai area</option>
-          <option>Dubai Marina</option>
-          <option>Jumeirah</option>
-          <option>Business Bay</option>
-          <option>Dubai Hills</option>
-          <option>Other Dubai Area</option>
-        </select>
         <textarea
           style={{ ...styles.input, width: "100%", height: 90, resize: "vertical", marginBottom: 20 }}
           placeholder="Brief description of your project (optional)"
