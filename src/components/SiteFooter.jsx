@@ -27,6 +27,7 @@ const COLUMNS = [
       ["About", "/about"],
       ["Projects", "/projects"],
       ["Contact", "/contact"],
+      ["FAQs", "/faq"],
       ["The Vault ↗", "/the-vault"],
     ],
   },
