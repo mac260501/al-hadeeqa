@@ -1352,3 +1352,10 @@ export function getServiceHref(serviceId) {
 export function getServiceById(serviceId) {
   return SERVICES.find((service) => service.id === serviceId) || null;
 }
+
+// Services display order for grids/nav
+export const SERVICES_ORDERED = [
+  "construction", "glass-aluminium", "shoring", "pergolas", "carports",
+  "equipment-rentals", "waterproofing", "excavation", "dewatering", "demolition",
+  "glassrooms", "maintenance",
+].map((id) => SERVICES.find((s) => s.id === id)).filter(Boolean);
