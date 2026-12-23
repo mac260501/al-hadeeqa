@@ -18,14 +18,6 @@ html, body, #root {
 }
 
 /* Eyebrow line on bunker hero */
-.bunker-hero-content .bunker-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-  vertical-align: middle;
-}
 
 html, body {
   overflow-x: hidden;
@@ -48,10 +40,6 @@ html, body {
 @media (max-width: 1024px) {
   .hero-h1, .page-hero-title {
     font-size: 48px !important;
-  }
-
-  .section-h2 {
-    font-size: 36px !important;
   }
 
   .section-main {
@@ -157,10 +145,6 @@ html, body {
 
   .page-hero-title {
     font-size: 36px !important;
-  }
-
-  .section-h2 {
-    font-size: 28px !important;
   }
 
   .hero-sub {
@@ -566,9 +550,7 @@ html, body {
 /* ── BUNKER PAGE: Global overflow guard ── */
 .bunker-hero,
 .bunker-section,
-.bunker-cred-grid,
-.bunker-cred-photos,
-.bunker-vault-inner {
+.bunker-cred-grid {
   max-width: 100%;
   box-sizing: border-box;
 }
@@ -607,45 +589,17 @@ html, body {
   flex-direction: column;
 }
 
-.bunker-tiers-grid {
-  grid-template-columns: repeat(3, 1fr) !important;
-}
-
-.bunker-steps-grid {
-  grid-template-columns: repeat(4, 1fr) !important;
-}
-
 .bunker-cred-grid {
   grid-template-columns: 1fr 1fr !important;
   align-items: start !important;
 }
 
-.bunker-vault-inner {
-  padding: 0 64px !important;
-}
-
 /* ── BUNKER: TABLET (≤ 1024px) ── */
 @media (max-width: 1024px) {
-  .bunker-tiers-grid {
-    grid-template-columns: 1fr !important;
-    gap: 2px !important;
-  }
-
-  .bunker-steps-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
 
   .bunker-cred-grid {
     grid-template-columns: 1fr !important;
     gap: 40px !important;
-  }
-
-  .bunker-cred-photos {
-    grid-template-columns: 1fr 1fr !important;
-  }
-
-  .bunker-vault-inner {
-    padding: 0 40px !important;
   }
 }
 
@@ -712,29 +666,17 @@ html, body {
   }
 
   /* Steps */
-  .bunker-steps-grid {
-    grid-template-columns: 1fr !important;
-  }
 
   /* Vault */
-  .bunker-vault-inner {
-    padding: 0 20px !important;
-  }
 
   /* Prevent any overflow */
   .bunker-hero,
-  .bunker-tiers-grid,
-  .bunker-steps-grid,
-  .bunker-cred-grid,
-  .bunker-cred-photos {
+  .bunker-cred-grid {
     max-width: 100% !important;
     overflow-x: hidden !important;
   }
 
   /* Hide desktop divider strip — the two sections stack naturally on mobile */
-  .bunker-divider-strip {
-    display: none !important;
-  }
 
   /* Gap between hero content box and stats bar */
   .bunker-hero-content {
@@ -800,11 +742,6 @@ html, body {
 }
 
 /* ── BUNKER: SMALL MOBILE (≤ 480px) ── */
-@media (max-width: 480px) {
-  .bunker-cred-photos {
-    grid-template-columns: 1fr !important;
-  }
-}
 
 /* ── GLASS & ALUMINIUM SPOTLIGHT ── */
 .glass-aluminium-spotlight {
@@ -933,12 +870,3 @@ html, body {
 }
 
 /* ── MOBILE NAV: services sub-item ── */
-@media (max-width: 768px) {
-  .mobile-glass-sub {
-    display: block !important;
-    padding-left: 28px !important;
-    border-left: 2px solid #5aad6e !important;
-    margin-left: 0 !important;
-    font-size: 14px !important;
-  }
-}
