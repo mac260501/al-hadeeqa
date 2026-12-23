@@ -26,7 +26,7 @@ export const generalFAQs = [
   },
   {
     q: "How do I get a quote from Al Hadeeqa Contracting?",
-    a: "You can request a quote from Al Hadeeqa Contracting by calling +971 4 263 2371, messaging +971 54 554 6341 on WhatsApp, or emailing alhadeeqallc@gmail.com. Al Hadeeqa offers free site assessments for all construction and shelter projects.",
+    a: "You can request a quote from Al Hadeeqa Contracting by calling or messaging +971 54 554 6341 on WhatsApp, or emailing alhadeeqallc@gmail.com. Al Hadeeqa offers free site assessments for all construction and shelter projects.",
   },
   {
     q: "Does Al Hadeeqa offer free site assessments?",

@@ -1,3 +1,5 @@
+import { CONTACT_PHONE_E164 } from "../constants/contact";
+
 const BASE_URL = "https://alhadeeqacontracting.com";
 
 export const ORG_ID = `${BASE_URL}/#organization`;
@@ -35,7 +37,7 @@ export const organizationSchema = {
     latitude: "25.2760",
     longitude: "55.3862",
   },
-  telephone: "+97142632371",
+  telephone: `+${CONTACT_PHONE_E164}`,
   email: "alhadeeqallc@gmail.com",
   areaServed: [
     { "@type": "City", name: "Dubai" },
@@ -84,14 +86,8 @@ export const organizationSchema = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+971545546341",
+      telephone: `+${CONTACT_PHONE_E164}`,
       contactType: "sales",
-      availableLanguage: ["English", "Arabic", "Urdu"],
-    },
-    {
-      "@type": "ContactPoint",
-      telephone: "+971504824621",
-      contactType: "customer service",
       availableLanguage: ["English", "Arabic", "Urdu"],
     },
   ],
