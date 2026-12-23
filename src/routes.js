@@ -4,6 +4,7 @@ import { getServiceById } from "./data/services";
 const SERVICE_PAGES = {
   "/services/construction": "villa-construction",
   "/services/g1-buildings": "g1-buildings",
+  "/services/dewatering-shoring": "dewatering-shoring",
 };
 
 function normalizePath(pathname) {
@@ -160,6 +161,10 @@ export function getDocumentTitle(route) {
 
   if (route.type === "g1-buildings") {
     return "G+1 Buildings in Dubai | Al Hadeeqa Contracting";
+  }
+
+  if (route.type === "dewatering-shoring") {
+    return "Dewatering & Shoring in Sharjah and Ajman | Al Hadeeqa Contracting";
   }
 
   return "Villa Construction in Dubai, Built by One Team | Al Hadeeqa Contracting";

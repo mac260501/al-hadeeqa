@@ -10,6 +10,7 @@ import AboutPage from "./pages/AboutPage";
 import BlogWaterproofingChecklist from "./pages/BlogWaterproofingChecklist";
 import BunkerTierPage from "./pages/BunkerTierPage";
 import ContactPage from "./pages/ContactPage";
+import DewateringShoringPage from "./pages/DewateringShoringPage";
 import EquipmentFleetPage from "./pages/EquipmentFleetPage";
 import FAQPage from "./pages/FAQPage";
 import G1BuildingsPage from "./pages/G1BuildingsPage";
@@ -28,7 +29,7 @@ import "./styles/App.css";
 
 // Pages on the new design: they sit below the fixed header and leave out the
 // Jan Group strip, which the footer covers.
-const REFRESHED = new Set(["home", "villa-construction", "g1-buildings"]);
+const REFRESHED = new Set(["home", "villa-construction", "g1-buildings", "rentals", "dewatering-shoring"]);
 
 export default function App() {
   const route = resolveRoute(window.location.pathname);
@@ -50,6 +51,8 @@ export default function App() {
     page = <VillaConstructionPage />;
   } else if (route.type === "g1-buildings") {
     page = <G1BuildingsPage />;
+  } else if (route.type === "dewatering-shoring") {
+    page = <DewateringShoringPage />;
   } else if (route.type === "service") {
     page = (
       <>

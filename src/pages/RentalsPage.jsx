@@ -1,238 +1,258 @@
 import { useState } from "react";
-import Contact from "../components/Contact";
-import { CONTACT_PHONE_E164 } from "../constants/contact";
-import equipmentCategories from "../data/equipmentCategories";
-import { breadcrumbSchema, faqSchema } from "../data/schemas";
+import FilterChips from "../components/FilterChips";
+import { rentalFAQs } from "../data/faqs";
+import { fleet, rateCardPdf } from "../data/fleet";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
-import CompanyProfileStrip from "../sections/CompanyProfileStrip";
-import { styles } from "../styles/styles";
+import { answeredFaqs, FaqSection, OverlapCard, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import ContactBlock from "../sections/ContactBlock";
+import { PhotoHero } from "../sections/Heroes";
+import { color, type } from "../styles/tokens";
 
-const RENTALS_FAQS = [
-  { q: "What equipment do you have available?", a: "We offer excavators, dewatering pumps, concrete pumps, cranes, compactors, generators, dump trucks, and scaffolding. Contact us for the full current inventory." },
-  { q: "What are your rental rates?", a: "Rates depend on equipment type and rental duration. We offer daily, weekly, and monthly pricing with discounts for longer periods. WhatsApp us for a quote." },
-  { q: "Do you deliver equipment to site?", a: "Yes. All equipment is delivered to your project site and collected when you're finished. Delivery is available across Dubai." },
-  { q: "Can I rent equipment with an operator?", a: "Yes. Trained operators are available with select equipment. Let us know your requirements when you enquire." },
-  { q: "What is the minimum rental period?", a: "Most equipment is available from a single day. Some specialist items have a minimum weekly rental. We'll confirm when you enquire." },
-  { q: "Do you serve areas outside Dubai?", a: "Our primary service area is Dubai. For projects in Sharjah, Ajman, or Abu Dhabi, contact us to discuss availability." },
+const URL = "https://alhadeeqacontracting.com/rentals";
+const DESCRIPTION =
+  "Loaders, trucks, pumps and plant that we own, maintain and use on our own sites. Hired in Dubai by the day, week or month, with or without an operator.";
+
+const CATEGORIES = ["Earthmoving", "Trucks", "Concrete & lifting", "Pumps & power", "Access"];
+
+const FACTS = [
+  { title: "Day, week or month", text: "Flexible hire periods, with lower rates on longer terms." },
+  { title: "With or without operator", text: "Our operators, or yours if they are licensed." },
+  { title: "Delivered to site", text: "Transport to and from your site across Dubai is included." },
+  { title: "Same-day confirmation", text: "Tell us the machine and the dates. We confirm the same day." },
 ];
 
+const STEPS = [
+  { title: "Tell us what you need", text: "Call or WhatsApp with the machine, the dates and where the site is." },
+  { title: "We confirm availability", text: "Same-day confirmation of the machine and the delivery slot." },
+  { title: "Delivered to site", text: "Transported, set up and ready to work." },
+  { title: "Extend, swap or return", text: "Keep it longer, change machine or hand it back. We collect." },
+];
+
+const FORM_FIELDS = [
+  [
+    { name: "equipment", label: "Equipment", type: "select", options: [...fleet.map((machine) => machine.name), "Other"] },
+    { name: "period", label: "Hire period", type: "select", options: ["A day", "A week", "A month or more"] },
+  ],
+  [
+    { name: "start", label: "Start date", placeholder: "e.g. 12 January" },
+    { name: "location", label: "Site location", placeholder: "e.g. Al Quoz" },
+  ],
+  { name: "operator", label: "I need an operator", summary: "Operator needed", type: "check" },
+];
+
+const aed = (amount) => `AED ${amount.toLocaleString("en-US")}`;
+
+function MachineCard({ machine, onCheck }) {
+  return (
+    <article className="rf-card" style={{ background: "#ffffff", border: `1px solid ${color.line}`, display: "flex", flexDirection: "column", minWidth: 0 }}>
+      <div className="rf-zoom">
+        <img src={machine.image} alt={machine.name} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
+      </div>
+      <div style={{ padding: "20px 22px 22px", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
+        <div style={type.tag}>{machine.category}</div>
+        <h3 style={{ fontSize: 26, lineHeight: 1.12 }}>
+          {machine.categoryPage ? <a href={machine.categoryPage} style={{ color: "inherit" }}>{machine.name}</a> : machine.name}
+        </h3>
+        {machine.spec && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: color.textMuted }}>{machine.spec}</p>}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 12,
+            marginTop: "auto",
+            paddingTop: 14,
+            borderTop: `1px solid ${color.line}`,
+          }}
+        >
+          <span style={{ fontSize: 13, color: color.textMuted }}>
+            {machine.dayRate ? <>From <strong style={{ color: color.ink }}>{aed(machine.dayRate)}</strong> / day</> : "Rate on request"}
+          </span>
+          <a href="#contact" aria-label={`Check availability: ${machine.name}`} onClick={() => onCheck(machine.name)} style={type.label}>Check →</a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Fleet({ onCheck }) {
+  const [category, setCategory] = useState("All");
+  const shown = category === "All" ? fleet : fleet.filter((machine) => machine.category === category);
+  return (
+    <Section id="fleet">
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "24px 48px" }}>
+        <div style={{ flex: "1 1 480px", maxWidth: 860, minWidth: 0 }}>
+          <div style={{ ...type.eyebrow, color: color.green }}>The fleet</div>
+          <h2 style={{ ...type.h2Large, marginTop: 16 }}>Every machine listed <em>is one we own.</em></h2>
+        </div>
+        <div aria-live="polite" style={{ fontSize: 14, color: color.textMuted }}>
+          Showing <strong style={{ color: color.ink }}>{shown.length}</strong> {shown.length === 1 ? "machine" : "machines"}
+        </div>
+      </div>
+      <FilterChips categories={CATEGORIES} items={fleet} active={category} onChange={setCategory} style={{ marginTop: 36 }} />
+      <div className="rf-fleet">
+        {shown.map((machine) => (
+          <MachineCard key={machine.name} machine={machine} onCheck={onCheck} />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+const HIRE_TYPES = [
+  {
+    tag: "Wet hire",
+    title: "Machine and operator",
+    text: "Our own operators, who run these machines on our sites every day.",
+    points: ["Available on every machine", "Operator, fuel and maintenance handled by us", "Best for villa owners and one-off jobs"],
+    dark: true,
+  },
+  {
+    tag: "Dry hire",
+    title: "Machine only",
+    text: "For contractors who have their own licensed operators.",
+    points: ["Delivered and collected by us", "Maintained in-house before every hire", "Best for contractors on longer terms"],
+  },
+];
+
+function HireTypes() {
+  return (
+    <Section padding="112px 5%">
+      <SectionHead eyebrow="Two ways to hire" title={<>With our operator, <em>or with yours.</em></>} />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 48 }}>
+        {HIRE_TYPES.map(({ tag, title, text, points, dark }) => (
+          <article
+            key={tag}
+            className={dark ? "rf-dark" : undefined}
+            style={{
+              flex: "1 1 420px",
+              minWidth: 0,
+              boxSizing: "border-box",
+              padding: "44px 44px 46px",
+              background: dark ? color.green : "#ffffff",
+              color: dark ? "#ffffff" : undefined,
+              border: dark ? undefined : `1px solid ${color.lineStrong}`,
+            }}
+          >
+            <div style={{ ...type.tag, color: dark ? color.mint : color.green }}>{tag}</div>
+            <h3 style={{ fontSize: 38, marginTop: 10, color: dark ? "#ffffff" : undefined }}>{title}</h3>
+            <p style={{ ...type.body, margin: "14px 0 20px", color: dark ? color.bandLabel : color.textMuted }}>{text}</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {points.map((point) => (
+                <div key={point} style={{ display: "flex", gap: 12, fontSize: 15, lineHeight: 1.55, color: dark ? "#ffffff" : color.textMuted }}>
+                  <span aria-hidden="true" style={{ color: dark ? color.mint : color.green }}>—</span>
+                  <span>{point}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+// Appears once at least one machine in fleet.js has rates
+function RateCard() {
+  const rated = fleet.filter((machine) => machine.rates);
+  if (rated.length === 0) return null;
+  const cell = { color: color.green, fontWeight: 700, whiteSpace: "nowrap" };
+  return (
+    <Section id="rates" background={color.soft} padding="104px 5% 112px">
+      <SectionHead
+        eyebrow="Rate card"
+        title={<>Published rates. <em>No ringing around for a price.</em></>}
+        link={rateCardPdf ? { label: "Download rate card (PDF) ↓", href: rateCardPdf } : undefined}
+      />
+      <div style={{ overflowX: "auto", marginTop: 44 }}>
+        <table className="rf-table" style={{ minWidth: 760 }}>
+          <thead>
+            <tr>
+              {["Equipment", "Daily", "Weekly", "Monthly", "Operator, per day"].map((heading) => (
+                <th key={heading} scope="col">{heading}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rated.map(({ name, rates }) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                {["daily", "weekly", "monthly", "operator"].map((period) => (
+                  <td key={period} style={cell}>{rates[period] ? aed(rates[period]) : "On request"}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ margin: "18px 0 0", fontSize: 14, lineHeight: 1.6, color: color.textMuted, maxWidth: 760 }}>
+        Rates include delivery and collection within Dubai. Long-term discounts apply to monthly hire.
+      </p>
+    </Section>
+  );
+}
+
 export default function RentalsPage() {
-  const [openFaq, setOpenFaq] = useState(null);
-
-  const rentalsServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Construction Equipment Rentals Dubai",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Al Hadeeqa Contracting Co. L.L.C",
-      "url": "https://alhadeeqacontracting.com",
-      "telephone": `+${CONTACT_PHONE_E164}`,
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dubai",
-        "addressCountry": "AE"
-      }
-    },
-    "areaServed": { "@type": "City", "name": "Dubai" },
-    "description": "Construction equipment rentals in Dubai. Excavators, dewatering pumps, concrete pumps, cranes and more. Daily, weekly and monthly rates.",
-    "url": "https://alhadeeqacontracting.com/rentals"
-  };
-
+  const [prefill, setPrefill] = useState();
   const meta = usePageMeta({
-    title: "Equipment Rentals Dubai | Al Hadeeqa Contracting — Excavators, Pumps, Cranes",
-    description: "Rent construction equipment in Dubai. Excavators, dewatering pumps, concrete pumps, cranes and more from Al Hadeeqa Contracting. Competitive daily, weekly and monthly rates. Delivery available across Dubai.",
-    canonical: "https://alhadeeqacontracting.com/rentals",
-    ogImage: "https://alhadeeqacontracting.com/assets/images/rentals/dump-truck.jpg",
+    title: "Construction Equipment Rental in Dubai | Al Hadeeqa Contracting",
+    description: DESCRIPTION,
+    canonical: URL,
+    ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/equipment-rental.jpg",
     schemas: [
-      rentalsServiceSchema,
-      faqSchema(RENTALS_FAQS),
+      serviceSchema({
+        serviceType: "Construction Equipment Rental",
+        name: "Equipment Rental in Dubai",
+        description: DESCRIPTION,
+        serviceUrl: URL,
+        catalog: fleet.map((machine) => machine.name),
+      }),
       breadcrumbSchema([
         { name: "Home", url: "https://alhadeeqacontracting.com" },
-        { name: "Equipment Rentals", url: "https://alhadeeqacontracting.com/rentals" },
+        { name: "Equipment Rental", url: URL },
       ]),
+      faqSchema(answeredFaqs(rentalFAQs)),
     ],
   });
 
   return (
     <>
       {meta}
-
-      {/* A. Hero */}
-      <section style={{ padding: "168px 64px 72px", background: "#132017", position: "relative", overflow: "hidden" }} className="rentals-hero">
-        <div style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: "radial-gradient(ellipse at 70% 50%, rgba(26,74,38,0.35) 0%, transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ maxWidth: 1280, margin: "0 auto", position: "relative" }}>
-          <div style={{ ...styles.sectionEyebrow, color: "rgba(255,255,255,0.6)", marginBottom: 10 }}>Al Hadeeqa Contracting</div>
-          <div style={{ width: 36, height: 2, background: "#5aad6e", margin: "0 0 28px" }} />
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 60, lineHeight: 1.06, fontWeight: 700, color: "#fff", margin: "0 0 20px", maxWidth: 820 }} className="page-hero-title">
-            Construction Equipment Rentals
-          </h1>
-          <p style={{ fontSize: 20, color: "rgba(255,255,255,0.72)", lineHeight: 1.75, fontWeight: 300, maxWidth: 600, margin: "0 0 36px" }}>
-            Excavators, pumps, cranes and specialist plant — available daily, weekly, or monthly across Dubai.
-          </p>
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <a href="#contact" style={styles.btnPrimaryLink}>Get a Rental Quote</a>
-            <a href="#equipment" style={{ ...styles.btnSecondary, color: "rgba(255,255,255,0.72)", borderBottomColor: "rgba(255,255,255,0.3)", fontSize: 14, letterSpacing: "0.08em" }}>View Equipment ↓</a>
-          </div>
-          <div style={{ display: "flex", gap: 0, marginTop: 56, borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 28, flexWrap: "wrap" }} className="rentals-stats-bar">
-            {[
-              { val: "XX+", label: "Machines Available" },
-              { val: "Daily / Weekly / Monthly", label: "Flexible Hire Periods" },
-              { val: "Dubai-Wide", label: "Delivery Included" },
-            ].map((stat, i) => (
-              <div key={stat.label} style={{ flex: 1, minWidth: 160, padding: "0 28px 0 0", borderRight: i < 2 ? "1px solid rgba(255,255,255,0.1)" : "none", marginRight: i < 2 ? 28 : 0 }}>
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 700, color: "#fff", lineHeight: 1.1 }}>{stat.val}</div>
-                <div style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginTop: 6 }}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* B. Equipment Categories Grid */}
-      <section id="equipment" style={{ ...styles.section, scrollMarginTop: 96 }} className="section-main">
-        <div style={styles.sectionHeader}>
-          <div style={styles.sectionEyebrow}>Our Fleet</div>
-          <div style={styles.greenRule} />
-          <h2 style={styles.sectionH2}>Equipment available for hire</h2>
-          <p style={styles.sectionSub}>Select any category to enquire. All equipment delivered to your site across Dubai.</p>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20, maxWidth: 1280, margin: "0 auto" }} className="rentals-equipment-grid">
-          {equipmentCategories.map((cat) => (
-            <div key={cat.id} id={cat.id} style={{ background: "#fff", border: "1px solid rgba(26,74,38,0.14)", borderTop: "3px solid #1a4a26", display: "flex", flexDirection: "column", scrollMarginTop: 96, overflow: "hidden" }}>
-              <div style={{ height: 180, overflow: "hidden", flexShrink: 0 }}>
-                <img src={cat.image} alt={cat.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-              </div>
-              <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 700, color: "#141f16", margin: 0, lineHeight: 1.2 }}>{cat.name}</h3>
-                <p style={{ fontSize: 14, color: "#6b876f", lineHeight: 1.7, margin: 0, fontWeight: 300 }}>{cat.description}</p>
-                <a
-                  href={`/rentals/${cat.id}`}
-                  style={{ ...styles.serviceLinkBtn, marginTop: "auto", alignSelf: "flex-start" }}
-                >
-                  See Our Fleet →
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* C. How It Works */}
-      <section style={{ ...styles.section, background: "#f4f8f5", padding: "80px 64px" }} className="section-main rentals-how-it-works">
-        <div style={styles.sectionHeader}>
-          <div style={styles.sectionEyebrow}>The Process</div>
-          <div style={styles.greenRule} />
-          <h2 style={styles.sectionH2}>How it works</h2>
-        </div>
-        <div className="rentals-how-it-works-cards" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20, maxWidth: 1280, margin: "0 auto" }}>
-          {[
-            { number: "01", title: "Tell us what you need", body: "Call or WhatsApp with your equipment requirements and project dates." },
-            { number: "02", title: "We confirm availability", body: "Same-day confirmation on equipment and delivery schedule." },
-            { number: "03", title: "Delivered to your site", body: "Equipment transported, set up, and ready to operate." },
-            { number: "04", title: "Flexible returns", body: "Extend, swap, or return. We handle collection." },
-          ].map((step) => (
-            <div key={step.number} style={{ background: "#fff", borderTop: "3px solid #1a4a26", padding: "28px 24px 24px" }}>
-              <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "#1a4a26", fontWeight: 700, marginBottom: 14 }}>{step.number}</div>
-              <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 700, color: "#141f16", margin: "0 0 10px", lineHeight: 1.25 }}>{step.title}</h3>
-              <p style={{ fontSize: 15, color: "#6b876f", lineHeight: 1.75, margin: 0, fontWeight: 300 }}>{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* D. Why Rent From Al Hadeeqa */}
-      <section style={{ ...styles.section, padding: "80px 64px" }} className="section-main">
-        <div style={styles.sectionHeader}>
-          <div style={styles.sectionEyebrow}>Why Al Hadeeqa</div>
-          <div style={styles.greenRule} />
-          <h2 style={styles.sectionH2}>Why rent from us</h2>
-        </div>
-        <div className="rentals-why-rent-cards" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 20, maxWidth: 1280, margin: "0 auto" }}>
-          {[
-            { title: "Licensed & Insured", body: "All equipment maintained and insured. Al Hadeeqa is a Dubai-licensed contractor." },
-            { title: "Delivery & Pickup Included", body: "Equipment delivered to your site and collected when you're done. Dubai-wide." },
-            { title: "Daily, Weekly, Monthly Rates", body: "Flexible rental periods. Long-term discounts available." },
-            { title: "Operator Available", body: "Need an operator? We supply trained operators with select equipment." },
-            { title: "35+ Years in Dubai Construction", body: "We know what works on UAE sites. Get the right machine for your scope." },
-          ].map((point) => (
-            <div key={point.title} style={{ background: "#fff", border: "1px solid rgba(26,74,38,0.14)", borderLeft: "4px solid #1a4a26", padding: "24px 24px 22px" }}>
-              <h3 style={{ fontSize: 16, fontWeight: 700, color: "#141f16", margin: "0 0 10px" }}>{point.title}</h3>
-              <p style={{ fontSize: 14, color: "#6b876f", lineHeight: 1.75, margin: 0, fontWeight: 300 }}>{point.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* E. Rates / Brochure Section */}
-      <section className="rentals-rates-section" style={{ background: "#f4f8f5", borderTop: "1px solid rgba(26,74,38,0.08)", borderBottom: "1px solid rgba(26,74,38,0.08)", padding: "72px 64px" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 48, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 280 }}>
-            <div style={styles.sectionEyebrow}>Pricing</div>
-            <div style={{ ...styles.greenRule, margin: "12px 0 18px", marginLeft: 0 }} />
-            <h2 style={{ ...styles.sectionH2, textAlign: "left", fontSize: 36, marginBottom: 14 }}>
-              Rental Rate Card
-            </h2>
-            <p style={{ fontSize: 17, color: "#6b876f", lineHeight: 1.8, fontWeight: 300, maxWidth: 480, marginBottom: 0 }}>
-              Daily, weekly and monthly rates across all equipment categories. Download our full rate card PDF for a complete pricing overview.
-            </p>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14, flexShrink: 0 }}>
-            <button
-              style={{ ...styles.btnPrimaryLink, gap: 12, cursor: "default", opacity: 0.72, border: "none" }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Download Rate Card PDF
-            </button>
-            <span style={{ fontSize: 13, color: "#6b876f", letterSpacing: "0.04em" }}>PDF available soon</span>
-          </div>
-        </div>
-      </section>
-
-      {/* F. Cross-Sell Banner */}
-      <section style={{ background: "#1a4a26", padding: "48px 64px" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 32, flexWrap: "wrap" }}>
-          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.88)", lineHeight: 1.7, margin: 0, fontWeight: 300, maxWidth: 680 }}>
-            Need the full package? Al Hadeeqa handles excavation, dewatering, shoring and construction — with our own fleet on site.
-          </p>
-          <a href="/services" style={{ ...styles.btnPrimaryLink, background: "#fff", color: "#1a4a26", flexShrink: 0 }}>View All Services →</a>
-        </div>
-      </section>
-
-      <CompanyProfileStrip />
-
-      {/* G. FAQ Section */}
-      <section style={{ ...styles.section, padding: "80px 64px" }} className="section-main">
-        <div style={{ maxWidth: 820, margin: "0 auto" }}>
-          <div style={styles.sectionEyebrow}>Common Questions</div>
-          <div style={{ ...styles.greenRule, margin: "12px 0 32px", marginLeft: 0 }} />
-          <h2 style={{ ...styles.sectionH2, textAlign: "left", fontSize: 36, marginBottom: 36 }}>
-            Equipment rental FAQs
-          </h2>
-          {RENTALS_FAQS.map((faq, i) => (
-            <div key={faq.q} style={{ borderBottom: "1px solid rgba(20,31,22,0.08)", overflow: "hidden" }}>
-              <div
-                style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "18px 0", cursor: "pointer", gap: 16 }}
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === "Enter" && setOpenFaq(openFaq === i ? null : i)}
-              >
-                <div style={{ fontSize: 15, fontWeight: 600, color: "#141f16", lineHeight: 1.5, flex: 1 }}>{faq.q}</div>
-                <div style={{ fontSize: 18, color: "#5aad6e", fontWeight: 300, flexShrink: 0, lineHeight: 1, marginTop: 2 }}>{openFaq === i ? "−" : "+"}</div>
-              </div>
-              {openFaq === i && <div style={{ fontSize: 14, color: "#6b876f", lineHeight: 1.85, paddingBottom: 18 }}>{faq.a}</div>}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* H. Contact Form */}
-      <Contact defaultService="Equipment Rental" />
+      <PhotoHero
+        image="/assets/images/heroes/equipment-rental.jpg"
+        alt="Tracked excavator working on a site, seen from above"
+        position="50% 55%"
+        eyebrow="Equipment rental · Dubai"
+        title={<>Construction equipment, <em>from our own yard.</em></>}
+        lead="Loaders, trucks, pumps and plant that we own, maintain and use on our own sites. Hired by the day, week or month, with or without an operator."
+        primary={{ label: "Check availability", href: "#contact" }}
+        secondary={{ label: "See the fleet ↓", href: "#fleet" }}
+      />
+      <OverlapCard cells={FACTS} />
+      <Fleet onCheck={(equipment) => setPrefill({ equipment })} />
+      <Section background={color.soft} padding="104px 5% 96px">
+        <SectionHead eyebrow="How hiring works" title={<>Four steps, <em>usually done in a day.</em></>} />
+        <StepsRow steps={STEPS} />
+      </Section>
+      <HireTypes />
+      <RateCard />
+      <PhotoBandSide
+        image="/assets/images/services/dewatering.png"
+        alt="Dewatering pumps running beside an excavation"
+        eyebrow="Need more than a machine?"
+        title={<>We can run the whole dig. <em>Same fleet, our crew.</em></>}
+        text="Excavation, dewatering and shoring as one package in Sharjah and Ajman."
+        link={{ label: "Dewatering & shoring →", href: "/services/dewatering-shoring" }}
+      />
+      <FaqSection title="Asked before most hires." faqs={rentalFAQs} />
+      <ContactBlock
+        service="Equipment rental"
+        title={<>Tell us the machine and the dates. <em>We confirm the same day.</em></>}
+        formTitle="Check availability"
+        fields={FORM_FIELDS}
+        prefill={prefill}
+      />
     </>
   );
 }
