@@ -200,9 +200,9 @@ const PROJECT_IMGS = [
 ];
 
 const PAGE_HERO_IMAGES = {
-  services: "/assets/images/services-hero.jpg",
-  about: "/assets/images/about-hero.jpg",
-  projects: "/assets/images/projects-hero.jpg",
+  services: "/assets/images/heroes/services.jpg",
+  about: "/assets/images/heroes/about.jpg",
+  projects: "/assets/images/heroes/projects.jpg",
 };
 
 function normalizePath(pathname) {
@@ -919,7 +919,7 @@ function HomeAboutPreview() {
         </div>
         <div style={styles.aboutImages} className="about-images">
           <img
-            src="/assets/images/construction-remodeling.jpg"
+            src="/assets/images/services/construction.jpg"
             alt="Construction site Dubai"
             style={styles.aboutImg}
           />
@@ -979,7 +979,7 @@ function HomeBunkerPreview() {
         }}
       >
         <img
-          src="/assets/images/vault-door.jpg"
+          src="/assets/images/shelters/vault-door.jpg"
           alt=""
           aria-hidden="true"
           style={{
@@ -1100,7 +1100,7 @@ function CompanyProfileStrip() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10, flexShrink: 0 }}>
           <button
-            onClick={() => window.open("/assets/Al%20Hadeeqa%20Company%20Profile-compressed.pdf", "_blank", "noreferrer")}
+            onClick={() => window.open("/assets/docs/al-hadeeqa-company-profile.pdf", "_blank", "noreferrer")}
             style={{ ...styles.btnPrimary, gap: 12, cursor: "pointer" }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2391,7 +2391,7 @@ function GlassAluminiumSpotlight({ onContact }) {
             playsInline
             className="glass-spotlight-video"
           >
-            <source src="/assets/images/glass-aluminium/aluminium-structure-walkthrough-1.mp4" type="video/mp4" />
+            <source src="/assets/videos/aluminium-structure-walkthrough-1.mp4" type="video/mp4" />
           </video>
 
           {/* Photo strip below */}
@@ -2479,12 +2479,12 @@ function LuxurySpotlight({ onContact }) {
           }}
         >
           <img
-            src="/assets/images/carport-1.jpg"
+            src="/assets/images/services/carport-1.jpg"
             alt="Premium carport"
             style={styles.spotlightImg1}
           />
           <img
-            src="/assets/images/carport-2.jpg"
+            src="/assets/images/services/carport-2.jpg"
             alt="Premium carport"
             style={styles.spotlightImg2}
           />
@@ -2536,7 +2536,7 @@ function About() {
         </div>
         <div style={styles.aboutImages} className="about-images">
           <img
-            src="/assets/images/construction-remodeling.jpg"
+            src="/assets/images/services/construction.jpg"
             alt="Construction site Dubai"
             style={styles.aboutImg}
           />
@@ -2861,7 +2861,7 @@ function HomePage({ onContact }) {
     description:
       "Al Hadeeqa Contracting: Dubai's trusted construction company since 2009. Pergolas, carports, dewatering, excavation, underground shelters from AED 100,000, and The Vault luxury underground residence. ISO 9001 certified. 50+ crew. Free site assessment.",
     canonical: "https://alhadeeqacontracting.com/",
-    ogImage: "https://alhadeeqacontracting.com/assets/images/services-hero.jpg",
+    ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/services.jpg",
     schemas: [
       organizationSchema,
       websiteSchema,
@@ -2898,7 +2898,7 @@ function ServicesPage({ onContact }) {
     description:
       "Al Hadeeqa Contracting offers pergola construction, carports, dewatering, excavation, shoring, demolition, glass rooms, waterproofing, and maintenance in Dubai. ISO certified. 15+ years experience. Free site assessment.",
     canonical: "https://alhadeeqacontracting.com/services",
-    ogImage: "https://alhadeeqacontracting.com/assets/images/services-hero.jpg",
+    ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/services.jpg",
     schemas: [
       organizationSchema,
       breadcrumbSchema([
@@ -3442,7 +3442,7 @@ function AboutPage({ onContact }) {
     description:
       "Al Hadeeqa Contracting Co. L.L.C — founded 2009 by Engr. Muhammad Ashraf Jan. Dubai Municipality licensed, ISO 9001:2015 & 14001:2015 certified. 50+ crew, 500+ projects completed across UAE. Pergolas, carports, dewatering, underground shelters.",
     canonical: "https://alhadeeqacontracting.com/about",
-    ogImage: "https://alhadeeqacontracting.com/assets/images/about-hero.jpg",
+    ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/about.jpg",
     schemas: [
       organizationSchema,
       breadcrumbSchema([
@@ -3469,7 +3469,7 @@ function ProjectsPage({ onContact }) {
     description:
       "Browse Al Hadeeqa Contracting's portfolio of 500+ completed projects across Dubai and the UAE — pergolas, carports, underground shelters, dewatering, and bespoke construction.",
     canonical: "https://alhadeeqacontracting.com/projects",
-    ogImage: "https://alhadeeqacontracting.com/assets/images/projects-hero.jpg",
+    ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/projects.jpg",
     schemas: [
       organizationSchema,
       breadcrumbSchema([
@@ -3495,7 +3495,7 @@ function ContactPage() {
     description:
       "Contact Al Hadeeqa Contracting Co. L.L.C for a free site assessment and quote. Call or WhatsApp +971 54 554 6341. Serving Dubai and all UAE emirates.",
     canonical: "https://alhadeeqacontracting.com/contact",
-    ogImage: "https://alhadeeqacontracting.com/assets/images/services-hero.jpg",
+    ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/services.jpg",
     schemas: [
       organizationSchema,
       breadcrumbSchema([
@@ -3696,7 +3696,7 @@ function BunkerPage({ onContact }) {
       {/* ── HERO ── */}
       <section style={bStyles.hero} className="bunker-hero">
         {/* Background image */}
-        <div style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundImage: "url('/assets/images/bunker-full.png')", backgroundSize: "cover", backgroundPosition: "center 40%" }} />
+        <div style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundImage: "url('/assets/images/shelters/bunker-full.png')", backgroundSize: "cover", backgroundPosition: "center 40%" }} />
         {/* Subtle light overlay */}
         <div style={{
           display: "block",
@@ -3776,11 +3776,11 @@ function BunkerPage({ onContact }) {
       {/* ── SITUATION ── */}
       <section style={bStyles.situation} className="bunker-situation">
         <div style={bStyles.sitImg} className="bunker-sit-img">
-          <img src="/assets/images/vault-door.jpg" alt="Safe room vault door" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "grayscale(10%) brightness(0.80)" }} />
+          <img src="/assets/images/shelters/vault-door.jpg" alt="Safe room vault door" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "grayscale(10%) brightness(0.80)" }} />
           <div style={bStyles.sitLabel}>The Build</div>
         </div>
         <div style={bStyles.sitImg} className="bunker-sit-img bunker-sit-img-2">
-          <img src="/assets/images/construction-remodeling.jpg" alt="Construction in progress" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", display: "block", filter: "grayscale(10%) brightness(0.80)" }} />
+          <img src="/assets/images/services/construction.jpg" alt="Construction in progress" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", display: "block", filter: "grayscale(10%) brightness(0.80)" }} />
           <div style={bStyles.sitLabel}>The Craft</div>
         </div>
         <BunkerReveal style={bStyles.sitText} className="bunker-sit-text">
@@ -3832,7 +3832,7 @@ function BunkerPage({ onContact }) {
         </BunkerReveal>
         <div className="bunker-what-layout" style={bStyles.whatLayout}>
           <div style={bStyles.whatImgWrap} className="bunker-what-img">
-            <img src="/assets/images/bunker-rendering.png" alt="Underground shelter rendering" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "grayscale(10%) brightness(0.80)", transition: "filter 0.5s" }} />
+            <img src="/assets/images/shelters/bunker-rendering.png" alt="Underground shelter rendering" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "grayscale(10%) brightness(0.80)", transition: "filter 0.5s" }} />
             <div style={bStyles.whatImgOverlay} />
             <div style={bStyles.whatImgCaption}>
               <div style={bStyles.whatImgTitle}>The Underground Shelter</div>
@@ -3896,10 +3896,10 @@ function BunkerPage({ onContact }) {
             </BunkerReveal>
             <BunkerReveal className="bunker-mosaic-photos" style={bStyles.mosaicPhotos}>
               {[
-                { src: "/assets/images/excavation.jpg",              alt: "Excavation work",   label: "The Excavation" },
-                { src: "/assets/images/bunker-top-down.png",          alt: "Top-down view",     label: "Top-Down View" },
+                { src: "/assets/images/services/excavation.jpg",              alt: "Excavation work",   label: "The Excavation" },
+                { src: "/assets/images/shelters/bunker-top-down.png",          alt: "Top-down view",     label: "Top-Down View" },
                 { src: "/assets/images/pexels-burst-544966.jpg",      alt: "Precision work",    label: "Precision Work" },
-                { src: "/assets/images/pexels-mikael-blomkvist-8961557.jpg", alt: "Our team",   label: "Our Team" },
+                { src: "/assets/images/shelters/stock-team.jpg", alt: "Our team",   label: "Our Team" },
               ].map((img, i) => (
                 <div key={img.label} style={{ ...bStyles.mosaicPhoto, ...(i === 1 ? { marginTop: -32, marginBottom: 32 } : i === 2 ? { marginTop: 32, marginBottom: -32 } : {}) }} className="bunker-mosaic-photo">
                   <img src={img.src} alt={img.alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "grayscale(10%) brightness(0.80)", transition: "filter 0.4s, transform 0.4s" }} />
@@ -4787,7 +4787,7 @@ const bStyles = {
   ctaBg: {
     position: "absolute",
     top: 0, right: 0, bottom: 0, left: 0,
-    backgroundImage: "url('/assets/images/1774299363277.png')",
+    backgroundImage: "url('/assets/images/shelters/interior-bedroom-render.png')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     filter: "grayscale(20%) brightness(0.25)",

@@ -7,7 +7,7 @@ export const SERVICES = [
     heroDescription: "End-to-end residential and commercial construction delivered by one accountable contractor in Dubai.",
     metaTitle: "Villa Construction & Remodeling in Dubai | Al Hadeeqa",
     metaDescription: "Full-scope villa construction, extensions & fit-outs in Dubai. 35+ years experience, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
-    image: "/assets/images/construction-remodeling.jpg",
+    image: "/assets/images/services/construction.jpg",
     tags: ["Villa Construction", "Extensions", "Fit-Out", "Remodeling"],
     summary: [
       "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With over 35 years of combined experience and 50+ in-house crew members, we handle new villa builds, extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor — no subcontracting chains.",
@@ -118,7 +118,7 @@ export const SERVICES = [
     heroDescription: "Excavation support solutions that stabilize the dig, protect adjacent conditions, and prepare the site for safe progress.",
     metaTitle: "Shoring & Earth Retention in Dubai | Al Hadeeqa",
     metaDescription: "Sheet piling, soldier piles & shoring systems for deep excavations in Dubai. Combined shoring, dewatering & excavation from one contractor. Free site assessment.",
-    image: "/assets/images/shoring.jpeg",
+    image: "/assets/images/services/shoring.jpeg",
     gallery: [
       "/assets/images/rentals/shoring-1.webp",
       "/assets/images/rentals/shoring-2.webp",
@@ -234,7 +234,7 @@ export const SERVICES = [
     heroDescription: "Al Hadeeqa delivers construction-grade waterproofing for villas, basements, wet areas, and metal roofs across Dubai. Systems built to last 10–25 years — not just until the next rain.",
     metaTitle: "Waterproofing Dubai | Al Hadeeqa Contracting",
     metaDescription: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems with 10-year warranty. Free inspection. Al Hadeeqa Contracting — 35+ years in UAE.",
-    image: "/assets/images/waterproofing.jpg",
+    image: "/assets/images/services/waterproofing.jpg",
     tags: ["Villa Roofs", "Basements", "Wet Areas", "Metal Roofs", "10-Year Warranty"],
     summary: [
       "Most waterproofing companies apply surface treatments. Al Hadeeqa is a licensed construction contractor with 35+ years in the UAE. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
@@ -369,7 +369,7 @@ export const SERVICES = [
     heroDescription: "Controlled excavation works that prepare the ground properly for structure, utilities, and next-stage construction.",
     metaTitle: "Excavation Services in Dubai | Foundation & Basement | Al Hadeeqa",
     metaDescription: "Foundation, basement & utility excavation in Dubai. In-house operators and equipment, combined with shoring & dewatering. ISO certified. Free site assessment.",
-    image: "/assets/images/excavation.jpg",
+    image: "/assets/images/services/excavation.jpg",
     tags: ["Basement Dig", "Foundation Work", "Utility Trenching", "Site Prep"],
     summary: [
       "Al Hadeeqa provides controlled excavation services across Dubai using in-house equipment and experienced operators. From single-basement residential digs to deep underground shelter excavations, we handle the full scope — site clearing, bulk earthworks, precise foundation trenching, and spoil removal.",
@@ -480,7 +480,7 @@ export const SERVICES = [
     heroDescription: "Groundwater control systems that keep excavation work moving safely and reduce downstream site risk.",
     metaTitle: "Dewatering Services in Dubai | Construction Dewatering | Al Hadeeqa",
     metaDescription: "Professional dewatering for basements, foundations & deep excavations in Dubai. Wellpoint systems, deep well & sump pumping. Combined with shoring & excavation. Free assessment.",
-    image: "/assets/images/dewatering.png",
+    image: "/assets/images/services/dewatering.png",
     gallery: [
       "/assets/images/rentals/dewatering-1.webp",
       "/assets/images/rentals/dewatering-2.webp",
@@ -596,7 +596,7 @@ export const SERVICES = [
     heroDescription: "High-spec carport builds designed to protect premium vehicles while matching the architecture around them.",
     metaTitle: "Custom Carports in Dubai | Supercar & Luxury Vehicle Shelters | Al Hadeeqa",
     metaDescription: "Architectural carports for luxury villas in Dubai. Steel, aluminium & louvred roofing. Supercar clearances, UV protection, DM approvals managed. Free on-site quote.",
-    image: "/assets/images/carport-main.jpg",
+    image: "/assets/images/services/carport-main.jpg",
     tags: ["Premium Ready", "UV-Resistant", "Custom Steel", "10-Year Warranty"],
     summary: [
       "Dubai's sun reaches surface temperatures that strip paint, fade interiors, and accelerate UV degradation faster than almost anywhere else. A standard parking shade does the minimum. An architectural carport is a precision structure designed around the vehicle, the property, and the owner's standard.",
@@ -708,7 +708,7 @@ export const SERVICES = [
     heroDescription: "Architectural pergolas designed to elevate outdoor living without compromising on durability in the UAE climate.",
     metaTitle: "Custom Pergolas in Dubai | Luxury Aluminium Pergolas | Al Hadeeqa",
     metaDescription: "Luxury custom pergolas in Dubai — louvred, fixed-roof, rooftop & garden. Powder-coated aluminium, DM approvals, integrated lighting. Free design consultation.",
-    image: "/assets/images/pergola.jpg",
+    image: "/assets/images/services/pergola.jpg",
     tags: ["Louvred Roof", "Custom Design", "Lighting", "DM Approved"],
     summary: [
       "Al Hadeeqa has designed and built custom pergolas across Dubai's premium villa communities since 2009. We work in powder-coated aluminium, structural steel, and treated timber — selected based on the aesthetic, the site, and how the structure will be used. Every pergola is designed for Dubai's climate: UV-rated, wind-load compliant, and properly drained.",
@@ -821,7 +821,7 @@ export const SERVICES = [
     heroDescription: "Licensed demolition and clearance work that resets the site cleanly for redevelopment, excavation, or rebuild.",
     metaTitle: "Demolition Services in Dubai | Licensed Demolition Contractor | Al Hadeeqa",
     metaDescription: "Licensed residential & commercial demolition in Dubai. Full villa demolition, selective strip-out, debris removal. DM permits managed. Free site assessment.",
-    image: "/assets/images/demolition.jpg",
+    image: "/assets/images/services/demolition.jpg",
     tags: ["Licensed", "Debris Removal", "Structural Demo", "Site Clearance"],
     summary: [
       "Demolition in Dubai requires a permit from Dubai Municipality, a licensed contractor, and in most cases a structural engineer's confirmation that the method is safe for adjacent structures. Al Hadeeqa manages all of this as part of its demolition service — clients don't need to coordinate separately with a consultant or chase approvals.",
@@ -932,7 +932,7 @@ export const SERVICES = [
     heroDescription: "Glass installations that open up space, improve flow, and keep detailing sharp across residential and commercial interiors.",
     metaTitle: "Glass Rooms & Partitions in Dubai | Al Hadeeqa Contracting",
     metaDescription: "Frameless glass rooms, office partitions & balustrades in Dubai. Tempered, laminated & sliding glass. Residential & commercial. DM approvals handled. Free quote.",
-    image: "/assets/images/glass-rooms.jpg",
+    image: "/assets/images/services/glass-rooms.jpg",
     tags: ["Frameless Glass", "Partitions", "Balustrades", "Enclosures"],
     summary: [
       "Glass installations are unforgiving. Misaligned panels, incorrect glass specifications, and poor drainage detailing become immediately visible — and in Dubai's sun, any compromise in glass quality shows within months. Al Hadeeqa builds glass rooms, enclosures, partitions, and balustrades to a construction standard — not a shopfitting standard.",
@@ -1044,7 +1044,7 @@ export const SERVICES = [
     heroDescription: "Reliable maintenance support for owners who want one contractor handling recurring property issues and upkeep.",
     metaTitle: "Building Maintenance Services in Dubai | Al Hadeeqa Contracting",
     metaDescription: "Villa & commercial property maintenance in Dubai. Painting, repairs, waterproofing upkeep, annual contracts. Responds within 2 hrs. Al Hadeeqa — 35+ years in UAE.",
-    image: "/assets/images/maintenance.jpg",
+    image: "/assets/images/services/maintenance.jpg",
     tags: ["Annual Contracts", "Painting", "Repairs", "Handyman Services"],
     summary: [
       "Properties in Dubai age faster than in most climates. UV exposure degrades paint and sealants in 2–3 years. Roof membranes crack under thermal cycling. AC condensation causes moisture damage at penetrations. Tile grout fails in wet areas. Maintenance is not optional — it is the difference between a property that retains its value and one that deteriorates steadily.",
@@ -1154,7 +1154,7 @@ export const SERVICES = [
     subtitle: "Equipment available across Dubai",
     desc: "Excavators, dewatering pumps, concrete pumps, cranes, compactors and more. Daily, weekly, or monthly hire with delivery to your site.",
     heroDescription: "Construction equipment hire in Dubai. Excavators, pumps, cranes and specialist plant — delivered to your site, available daily, weekly, or monthly.",
-    image: "/assets/images/excavation.jpg",
+    image: "/assets/images/services/excavation.jpg",
     tags: ["Excavators", "Pumps", "Cranes", "Generators", "Delivery"],
     ctaHref: "/rentals",
     summary: [
@@ -1187,8 +1187,8 @@ export const SERVICES = [
     image: "/assets/images/glass-aluminium/partition-office-light.png",
     tags: ["Shower Enclosures", "Mirrors", "Staircases", "Doors", "Windows", "Partitions", "Pergolas & Carports"],
     sidebarNote: "Al Hadeeqa delivers this service through its specialist glass and aluminium fabrication partner. All installations are project-managed and installed by Al Hadeeqa's own licensed team.",
-    brochureUrl: "/assets/AlHadeeqa-Glass-Aluminium-Brochure.pdf",
-    videoUrl: "/assets/images/glass-aluminium/aluminium-structure-walkthrough-2.mp4",
+    brochureUrl: "/assets/docs/al-hadeeqa-glass-aluminium-brochure.pdf",
+    videoUrl: "/assets/videos/aluminium-structure-walkthrough-2.mp4",
     gallery: [
       "/assets/images/glass-aluminium/staircase-balustrade-led.png",
       "/assets/images/glass-aluminium/shower-enclosure-black-marble.png",
