@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { buildWhatsAppUrl } from "../constants/contact";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { faqSchema, breadcrumbSchema, organizationSchema } from "../data/schemas";
 import { ALL_FAQS, ALL_FAQS_FLAT } from "../data/faqs";
@@ -189,7 +190,7 @@ export default function FAQPage() {
             across Dubai and the UAE.
           </div>
           <a
-            href={`https://wa.me/971545546341?text=${encodeURIComponent("Hi Al Hadeeqa, I have a question about your services.")}`}
+            href={buildWhatsAppUrl("Hi Al Hadeeqa, I have a question about your services.")}
             target="_blank"
             rel="noreferrer"
             style={S.ctaBtn}
