@@ -1,6 +1,11 @@
 import equipmentCategories from "./data/equipmentCategories";
 import { getServiceById } from "./data/services";
 
+const SERVICE_PAGES = {
+  "/services/construction": "villa-construction",
+  "/services/g1-buildings": "g1-buildings",
+};
+
 function normalizePath(pathname) {
   const trimmed = pathname.replace(/\/+$/, "");
   return trimmed || "/";
@@ -70,6 +75,11 @@ export function resolveRoute(pathname) {
     return { type: "blog-waterproofing-checklist", pathname: normalizedPath };
   }
 
+  // Services with a page of their own, matched before the generic service template
+  if (SERVICE_PAGES[normalizedPath]) {
+    return { type: SERVICE_PAGES[normalizedPath], pathname: normalizedPath };
+  }
+
   const serviceMatch = normalizedPath.match(/^\/services\/([^/]+)$/);
   if (serviceMatch) {
     const serviceId = decodeURIComponent(serviceMatch[1]);
@@ -125,7 +135,7 @@ export function getDocumentTitle(route) {
   }
 
   if (route.type === "rentals") {
-    return "Equipment Rentals Dubai | Al Hadeeqa Contracting — Excavators, Pumps, Cranes";
+    return "Construction Equipment Rental in Dubai | Al Hadeeqa Contracting";
   }
 
   if (route.type === "rentals-category") {
@@ -142,6 +152,14 @@ export function getDocumentTitle(route) {
 
   if (route.type === "not-found") {
     return "Page Not Found | Al Hadeeqa Contracting";
+  }
+
+  if (route.type === "villa-construction") {
+    return "Villa Construction in Dubai, Foundation to Handover | Al Hadeeqa Contracting";
+  }
+
+  if (route.type === "g1-buildings") {
+    return "G+1 Buildings in Dubai | Al Hadeeqa Contracting";
   }
 
   return "Villa Construction in Dubai, Built by One Team | Al Hadeeqa Contracting";

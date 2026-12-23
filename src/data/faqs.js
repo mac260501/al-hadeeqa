@@ -390,6 +390,111 @@ export const constructionFAQs = [
   },
 ];
 
+// ─── REFRESHED SERVICE PAGES ──────────────────────────────────────────────────
+// An empty answer hides the question on the page and in its FAQ schema until
+// the answer is confirmed. See PLACEHOLDERS.md.
+export const villaFAQs = [
+  {
+    q: "Do you handle Dubai Municipality approvals?",
+    a: "Yes. We prepare and submit the drawing packages for Dubai Municipality, DEWA and the other authorities as part of the build, so you do not need to manage separate consultants.",
+  },
+  {
+    q: "Is any of the work subcontracted?",
+    a: "No. Every trade is carried out by Al Hadeeqa's own crew. The people who quote the villa are the people who build it.",
+  },
+  {
+    q: "When do I have to decide on a safe room, car lift or pool?",
+    a: "Before the foundation design is finalised. Each one changes the excavation and the structure, which is why they cost far less at this stage than as a later addition.",
+  },
+  { q: "Can you build from my own architect's drawings?", a: "" },
+  { q: "How much does it cost to build a villa in Dubai?", a: "" },
+];
+
+export const g1FAQs = [
+  {
+    q: "What does G+1 mean?",
+    a: "Ground floor plus one upper floor. It is the usual format for townhouses, small apartment and retail blocks, and showrooms with offices above.",
+  },
+  {
+    q: "Do you handle the approvals?",
+    a: "Yes. We prepare and submit the drawing packages for Dubai Municipality, DEWA and the other authorities as part of the build.",
+  },
+  {
+    q: "Can the ground floor be commercial and the first floor residential?",
+    a: "That depends on the zoning of the plot. We check it during the site assessment, before any design money is spent.",
+  },
+  { q: "How long does a G+1 take to build?", a: "" },
+  { q: "How is a G+1 priced?", a: "" },
+];
+
+export const rentalFAQs = [
+  {
+    q: "Do you supply an operator?",
+    a: "Yes. Hire with an operator is available on every machine. Hire without one is for contractors who have their own licensed operators.",
+  },
+  { q: "Can I hire for a single day?", a: "Yes. Machines are hired by the day, the week or the month." },
+  { q: "Do you deliver to site?", a: "Yes. Delivery and collection anywhere in Dubai are included in the rate." },
+  { q: "Are the machines yours?", a: "Yes. Everything listed is owned and maintained by Al Hadeeqa and used on our own sites." },
+  { q: "How much does it cost to hire an excavator in Dubai?", a: "" },
+];
+
+export const dewateringShoringFAQs = [
+  {
+    q: "Do you offer dewatering and shoring in Dubai?",
+    a: "Not at present. Both are carried out in Sharjah and Ajman. In Dubai, our dewatering pumps are available to hire, with or without an operator.",
+  },
+  {
+    q: "When does an excavation need dewatering?",
+    a: "Whenever it goes below the water table. Near the coast, groundwater is often only a few metres below the surface, so most basements and pools need it.",
+  },
+  {
+    q: "How long do the pumps run?",
+    a: "Continuously, for as long as the excavation is open. The systems are generator-backed so that a power cut does not flood the dig.",
+  },
+  { q: "Do you handle the discharge permits?", a: "" },
+  {
+    q: "Can you take on the excavation as well?",
+    a: "Yes. Excavation, dewatering and shoring are usually priced as one enabling package, with our own plant and operators.",
+  },
+];
+
+export const epoxyFAQs = [
+  {
+    q: "How soon can I use the floor?",
+    a: "Most systems take foot traffic the next day and vehicles after about a week. We confirm the exact times for your system and the time of year before we start.",
+  },
+  {
+    q: "Will hot tyres lift it?",
+    a: "Not on a slab that has been ground and primed properly. Hot-tyre pickup is nearly always a preparation problem, which is why we grind every floor.",
+  },
+  {
+    q: "Can epoxy go over tiles or an old painted floor?",
+    a: "Usually, after grinding. We test the adhesion of the existing surface first and tell you plainly if it has to come off.",
+  },
+  {
+    q: "Does it cope with Dubai heat and sun?",
+    a: "Indoors, yes. For areas in direct sun we finish with a UV-stable polyurethane topcoat, because standard epoxy yellows outdoors.",
+  },
+  { q: "How is it cleaned?", a: "A dust mop and a neutral cleaner. There is no waxing or polishing." },
+];
+
+export const doorFAQs = [
+  {
+    q: "What is a WPC door?",
+    a: "WPC stands for wood-plastic composite: wood fibre bound with polymer and formed into a solid door. It looks and feels like timber but does not absorb water, swell or attract termites.",
+  },
+  {
+    q: "Can they be used in bathrooms?",
+    a: "Yes. Bathrooms and kitchens are where they make the most sense, because the door is not affected by water or steam.",
+  },
+  {
+    q: "Can you match my existing doors or make unusual sizes?",
+    a: "Doors are made to your opening sizes, including arched tops and double doors. Bring a photo of what you have and we will show you the closest finishes.",
+  },
+  { q: "Do you supply only, or supply and fit?", a: "" },
+  { q: "How long does an order take?", a: "" },
+];
+
 // ─── ALL FAQs COMBINED ────────────────────────────────────────────────────────
 export const ALL_FAQS = [
   { category: "General & Company", items: generalFAQs },

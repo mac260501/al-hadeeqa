@@ -2,12 +2,29 @@ import { color, container, font, type } from "../styles/tokens";
 
 const cover = { width: "100%", objectFit: "cover", display: "block" };
 
+const SIDE_SHADES = {
+  left: "linear-gradient(90deg, rgba(9,17,11,0.92) 0%, rgba(9,17,11,0.72) 40%, rgba(9,17,11,0.12) 76%, rgba(9,17,11,0) 100%)",
+  right: "linear-gradient(270deg, rgba(9,17,11,0.92) 0%, rgba(9,17,11,0.74) 36%, rgba(9,17,11,0.10) 70%, rgba(9,17,11,0) 100%)",
+};
+
+const captionStyle = {
+  position: "absolute",
+  left: 0,
+  right: 0,
+  bottom: 0,
+  padding: "48px 20px 16px",
+  background: "linear-gradient(0deg, rgba(9,17,11,0.80), rgba(9,17,11,0))",
+  color: "#ffffff",
+  fontSize: 14,
+  letterSpacing: "0.04em",
+};
+
 // Eyebrow, H2 and an optional link or short paragraph (aside) on the right.
-// size: "large" | "standard"
-export function SectionHead({ eyebrow, title, link, aside, size = "standard", dark = false }) {
+// size: "large" | "standard". inline keeps a short heading and its link on one row.
+export function SectionHead({ eyebrow, title, link, aside, size = "standard", inline = false, dark = false }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "24px 48px" }}>
-      <div style={{ flex: "1 1 480px", maxWidth: 860, minWidth: 0 }}>
+      <div style={{ flex: inline ? undefined : "1 1 480px", maxWidth: 860, minWidth: 0 }}>
         <div style={{ ...type.eyebrow, color: dark ? color.mint : color.green }}>{eyebrow}</div>
         <h2 style={{ ...(size === "large" ? type.h2Large : type.h2), marginTop: 16, color: dark ? "#ffffff" : undefined }}>{title}</h2>
       </div>
@@ -19,8 +36,19 @@ export function SectionHead({ eyebrow, title, link, aside, size = "standard", da
   );
 }
 
-// White card pulled up over the bottom of a photo hero. cells: { value, label }
-export function OverlapCard({ cells, children }) {
+// Section padding and background, with the content centred
+export function Section({ id, background, padding = "112px 5% 120px", dark = false, children }) {
+  return (
+    <section id={id} className={dark ? "rf rf-dark" : "rf"} style={{ background: background || (dark ? color.dark : undefined), color: dark ? color.onDark : undefined, padding, scrollMarginTop: 104 }}>
+      <div style={container}>{children}</div>
+    </section>
+  );
+}
+
+// White card pulled up over the bottom of a photo hero. Each cell is one of
+// { value, label } for a figure, { title, text } for a point, { tag, text } for a fact.
+// large sets the points in slightly bigger type, for a card of three.
+export function OverlapCard({ cells, large = false }) {
   return (
     <section className="rf" style={{ padding: "0 5%", position: "relative" }}>
       <div
@@ -34,13 +62,28 @@ export function OverlapCard({ cells, children }) {
           flexWrap: "wrap",
         }}
       >
-        {cells?.map((cell) => (
-          <div key={cell.label} style={{ flex: "1 1 240px", minWidth: 0, padding: "34px 36px 36px", boxSizing: "border-box", borderLeft: "1px solid #e3e8e3" }}>
-            <div style={{ fontFamily: font.heading, fontSize: 40, fontWeight: 700, lineHeight: 1, color: color.green }}>{cell.value}</div>
-            <div style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: color.textMuted, marginTop: 12, lineHeight: 1.5 }}>{cell.label}</div>
+        {cells.map((cell) => (
+          <div key={cell.label || cell.title || cell.tag} style={{ flex: "1 1 240px", minWidth: 0, padding: "34px 36px 36px", boxSizing: "border-box", borderLeft: "1px solid #e3e8e3" }}>
+            {cell.value && (
+              <>
+                <div style={{ fontFamily: font.heading, fontSize: 40, fontWeight: 700, lineHeight: 1, color: color.green }}>{cell.value}</div>
+                <div style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: color.textMuted, marginTop: 12, lineHeight: 1.5 }}>{cell.label}</div>
+              </>
+            )}
+            {cell.title && (
+              <>
+                <h2 style={large ? { fontSize: 28 } : { fontSize: 25, lineHeight: 1.12 }}>{cell.title}</h2>
+                <p style={{ ...type.body, fontSize: large ? 15 : 14, margin: `${large ? 10 : 8}px 0 0` }}>{cell.text}</p>
+              </>
+            )}
+            {cell.tag && (
+              <>
+                <div style={type.tag}>{cell.tag}</div>
+                <p style={{ margin: "10px 0 0", fontFamily: font.heading, fontSize: 24, fontWeight: 700, lineHeight: 1.2, color: color.ink }}>{cell.text}</p>
+              </>
+            )}
           </div>
         ))}
-        {children}
       </div>
     </section>
   );
@@ -100,9 +143,9 @@ export function StatBand({ stats }) {
 }
 
 // steps: { title, text }, numbered in order
-export function StepsRow({ steps, basis = 200 }) {
+export function StepsRow({ steps, basis = 200, marginTop = 52 }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "0 28px", marginTop: 52 }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0 28px", marginTop }}>
       {steps.map((step, i) => (
         <div key={step.title} style={{ flex: `1 1 ${basis}px`, minWidth: 0, borderTop: `2px solid ${color.green}`, padding: "22px 0 28px" }}>
           <div style={{ fontFamily: font.heading, fontSize: 40, fontWeight: 700, color: color.green, lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</div>
@@ -111,6 +154,28 @@ export function StepsRow({ steps, basis = 200 }) {
         </div>
       ))}
     </div>
+  );
+}
+
+// Photo with a statement and a button on one side
+export function PhotoBandSide({ image, alt, position = "50% 50%", side = "left", eyebrow, title, text, link }) {
+  return (
+    <section className="rf rf-dark" style={{ position: "relative", overflow: "hidden", background: color.dark, color: "#ffffff", padding: "0 5%" }}>
+      <img src={image} alt={alt} loading="lazy" style={{ ...cover, position: "absolute", inset: 0, height: "100%", objectPosition: position }} />
+      <div
+        className="rf-shade"
+        aria-hidden="true"
+        style={{ position: "absolute", inset: 0, background: SIDE_SHADES[side] }}
+      />
+      <div style={{ ...container, position: "relative", padding: side === "right" ? "128px 0" : "120px 0" }}>
+        <div style={side === "right" ? { maxWidth: 520, marginLeft: "auto" } : { maxWidth: 620 }}>
+          <div style={type.heroEyebrow}>{eyebrow}</div>
+          <h2 style={{ fontSize: "clamp(36px, 4.6vw, 62px)", lineHeight: 1.04, color: "#ffffff", marginTop: 18 }}>{title}</h2>
+          <p style={{ margin: "22px 0 0", fontSize: 17, lineHeight: 1.6, color: color.heroLead }}>{text}</p>
+          <a className="rf-btn-light rf-btn-light-small" href={link.href} style={{ marginTop: 30 }}>{link.label}</a>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -136,35 +201,36 @@ export function Mosaic({ photos }) {
       {photos.map((photo, i) => (
         <figure key={photo.image} className="rf-zoom" style={{ margin: 0, position: "relative", ...(i === 0 ? { gridColumn: "span 2", gridRow: "span 2" } : {}) }}>
           <img src={photo.image} alt={photo.alt || photo.caption} loading="lazy" style={{ ...cover, height: "100%" }} />
-          <figcaption
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              bottom: 0,
-              padding: "48px 20px 16px",
-              background: "linear-gradient(0deg, rgba(9,17,11,0.80), rgba(9,17,11,0))",
-              color: "#ffffff",
-              fontSize: 14,
-              letterSpacing: "0.04em",
-            }}
-          >
-            {photo.caption}
-          </figcaption>
+          <figcaption style={captionStyle}>{photo.caption}</figcaption>
         </figure>
       ))}
     </div>
   );
 }
 
-export function ServiceCard({ image, alt, tag, title, text, link }) {
+// Row of equal photos with captions
+export function PhotoRow({ photos, ratio = "3 / 2", basis = 340 }) {
   return (
-    <article className="rf-card" style={{ flex: "1 1 260px", minWidth: 0, border: `1px solid ${color.line}`, background: "#ffffff", display: "flex", flexDirection: "column" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 20, marginTop: 48 }}>
+      {photos.map((photo) => (
+        <figure key={photo.image} className="rf-zoom" style={{ flex: `1 1 ${basis}px`, minWidth: 0, margin: 0, position: "relative" }}>
+          <img src={photo.image} alt={photo.alt || photo.caption} loading="lazy" style={{ ...cover, aspectRatio: ratio }} />
+          <figcaption style={captionStyle}>{photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+// basis is the narrowest a card gets before the row wraps
+export function ServiceCard({ image, alt, tag, title, text, link, basis = 260 }) {
+  return (
+    <article className="rf-card" style={{ flex: `1 1 ${basis}px`, minWidth: 0, border: `1px solid ${color.line}`, background: "#ffffff", display: "flex", flexDirection: "column" }}>
       <div className="rf-zoom">
         <img src={image} alt={alt} loading="lazy" style={{ ...cover, aspectRatio: "4 / 3" }} />
       </div>
       <div style={{ padding: "24px 26px 28px", display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-        {tag && <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: color.green, fontWeight: 700 }}>{tag}</div>}
+        {tag && <div style={type.tag}>{tag}</div>}
         <h3 style={{ fontSize: 28, lineHeight: 1.12 }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: color.textMuted }}>{text}</p>
         <a href={link.href} style={{ ...type.label, marginTop: "auto", paddingTop: 10 }}>{link.label}</a>
@@ -194,7 +260,7 @@ export function CrossLinkBand({ title, text, link }) {
       >
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
           <h3 style={{ fontSize: 34, color: "#ffffff" }}>{title}</h3>
-          <p style={{ ...type.body, margin: "10px 0 0", color: color.bandLabel }}>{text}</p>
+          <p style={{ ...type.body, margin: "10px 0 0", color: color.bandLabel, maxWidth: 600 }}>{text}</p>
         </div>
         <a className="rf-btn-light" href={link.href} style={{ fontSize: 12, padding: "18px 24px" }}>{link.label}</a>
       </div>

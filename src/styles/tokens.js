@@ -38,5 +38,6 @@ export const type = {
   body: { fontSize: 16, lineHeight: 1.65, color: color.textMuted },
   eyebrow: { fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700 },
   heroEyebrow: { fontSize: 12, letterSpacing: "0.24em", textTransform: "uppercase", fontWeight: 700, color: color.mint },
+  tag: { fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, color: color.green },
   label: { fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 },
 };

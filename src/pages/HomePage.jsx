@@ -91,22 +91,7 @@ function VillaSpotlight() {
               boxShadow: "0 18px 44px rgba(20,31,22,0.22)",
             }}
           />
-          <div
-            style={{
-              position: "absolute",
-              right: 0,
-              top: 28,
-              background: color.green,
-              color: "#ffffff",
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              padding: "10px 14px",
-            }}
-          >
-            Our specialty
-          </div>
+          <div className="rf-photo-tag" style={{ right: 0 }}>Our specialty</div>
         </div>
       </div>
     </section>

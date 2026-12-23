@@ -108,7 +108,7 @@ export function breadcrumbSchema(items) {
 }
 
 // ─── SERVICE SCHEMAS ──────────────────────────────────────────────────────────
-export function serviceSchema({ serviceType, name, description, serviceUrl, catalog = [] }) {
+export function serviceSchema({ serviceType, name, description, serviceUrl, catalog = [], areas = ["Dubai"] }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -119,7 +119,7 @@ export function serviceSchema({ serviceType, name, description, serviceUrl, cata
       "@type": "HomeAndConstructionBusiness",
       "@id": ORG_ID,
     },
-    areaServed: { "@type": "City", name: "Dubai" },
+    areaServed: areas.length === 1 ? { "@type": "City", name: areas[0] } : areas.map((name) => ({ "@type": "City", name })),
     url: serviceUrl,
     hasOfferCatalog:
       catalog.length > 0

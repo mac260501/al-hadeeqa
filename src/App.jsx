@@ -12,12 +12,14 @@ import BunkerTierPage from "./pages/BunkerTierPage";
 import ContactPage from "./pages/ContactPage";
 import EquipmentFleetPage from "./pages/EquipmentFleetPage";
 import FAQPage from "./pages/FAQPage";
+import G1BuildingsPage from "./pages/G1BuildingsPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import RentalsPage from "./pages/RentalsPage";
 import ServiceLandingPage from "./pages/ServiceLandingPage";
 import ServicesPage from "./pages/ServicesPage";
+import VillaConstructionPage from "./pages/VillaConstructionPage";
 import { getDocumentTitle, resolveRoute } from "./routes";
 import CompanyProfileStrip from "./sections/CompanyProfileStrip";
 import JanGroupSection from "./sections/JanGroupSection";
@@ -26,7 +28,7 @@ import "./styles/App.css";
 
 // Pages on the new design: they sit below the fixed header and leave out the
 // Jan Group strip, which the footer covers.
-const REFRESHED = new Set(["home"]);
+const REFRESHED = new Set(["home", "villa-construction", "g1-buildings"]);
 
 export default function App() {
   const route = resolveRoute(window.location.pathname);
@@ -44,6 +46,10 @@ export default function App() {
   let page = <HomePage />;
   if (route.type === "services") {
     page = <ServicesPage onContact={openContact} />;
+  } else if (route.type === "villa-construction") {
+    page = <VillaConstructionPage />;
+  } else if (route.type === "g1-buildings") {
+    page = <G1BuildingsPage />;
   } else if (route.type === "service") {
     page = (
       <>

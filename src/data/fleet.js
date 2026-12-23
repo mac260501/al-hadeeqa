@@ -5,6 +5,9 @@
 //   rates     { daily, weekly, monthly, operator } in AED, as numbers
 const IMAGES = "/assets/images";
 
+// Path of the rate card PDF, e.g. "/assets/docs/rate-card.pdf"
+export const rateCardPdf = "";
+
 export const fleet = [
   { name: "Wheel loader", category: "Earthmoving", image: `${IMAGES}/fleet/wheel-loader.jpg`, spec: "", dayRate: null, rates: null },
   { name: "Skid-steer loader", category: "Earthmoving", image: `${IMAGES}/fleet/skid-steer-loader.jpg`, spec: "Bobcat", dayRate: null, rates: null },
