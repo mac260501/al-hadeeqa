@@ -11,8 +11,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "postbuild": "react-snap",
-    "sync-assets": "rsync -av --delete assets/images/ public/assets/images/"
+    "postbuild": "react-snap"
   },
   "reactSnap": {
     "source": "build",
