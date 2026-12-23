@@ -90,19 +90,26 @@ export function OverlapCard({ cells, large = false }) {
 }
 
 // Photo tile that is one big link: number, title and a sub-label.
-// wide makes the larger landscape version.
-export function FocusTile({ number, title, sub, href, image, alt, wide = false }) {
+// variant: "tall" | "wide" | "landscape"
+const TILES = {
+  tall: { basis: 250, ratio: "4 / 5", titleSize: 30 },
+  wide: { basis: 420, ratio: "16 / 11", titleSize: 40 },
+  landscape: { basis: 440, ratio: "16 / 10", titleSize: 38 },
+};
+
+export function FocusTile({ number, title, sub, href, image, alt, variant = "tall" }) {
+  const { basis, ratio, titleSize } = TILES[variant];
   return (
     <a
       className="rf-zoom"
       href={href}
-      style={{ flex: wide ? "1 1 420px" : "1 1 250px", minWidth: 0, position: "relative", display: "block", color: "#ffffff", background: color.dark, boxShadow: "0 24px 56px rgba(9,17,11,0.30)" }}
+      style={{ flex: `1 1 ${basis}px`, minWidth: 0, position: "relative", display: "block", color: "#ffffff", background: color.dark, boxShadow: "0 24px 56px rgba(9,17,11,0.30)" }}
     >
-      <img src={image} alt={alt} loading={wide ? "lazy" : undefined} style={{ ...cover, aspectRatio: wide ? "16 / 11" : "4 / 5" }} />
+      <img src={image} alt={alt} loading={variant === "tall" ? undefined : "lazy"} style={{ ...cover, aspectRatio: ratio }} />
       <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(9,17,11,0.94) 0%, rgba(9,17,11,0.30) 52%, rgba(9,17,11,0) 100%)" }} />
       <span style={{ position: "absolute", left: 24, right: 24, bottom: 22, display: "block" }}>
         {number && <span style={{ display: "block", fontFamily: font.heading, fontSize: 18, fontWeight: 700, color: color.mint }}>{number}</span>}
-        <span style={{ display: "block", fontFamily: font.heading, fontSize: wide ? 40 : 30, fontWeight: 700, lineHeight: 1.08, marginTop: 4 }}>{title}</span>
+        <span style={{ display: "block", fontFamily: font.heading, fontSize: titleSize, fontWeight: 700, lineHeight: 1.08, marginTop: 4 }}>{title}</span>
         <span
           style={{
             display: "flex",
@@ -139,6 +146,20 @@ export function StatBand({ stats }) {
         ))}
       </div>
     </section>
+  );
+}
+
+// Short dashed list
+export function DashList({ items, style, dashColor = color.green }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {items.map((item) => (
+        <div key={item} style={{ display: "flex", gap: 12, fontSize: 15, lineHeight: 1.55, color: color.textMuted, ...style }}>
+          <span aria-hidden="true" style={{ color: dashColor }}>—</span>
+          <span>{item}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -195,9 +216,9 @@ export function PhotoBand({ image, alt, position = "50% 50%", eyebrow, title, te
 }
 
 // Photo grid. The first photo is twice the size. photos: { image, caption, alt? }
-export function Mosaic({ photos }) {
+export function Mosaic({ photos, marginTop = 52 }) {
   return (
-    <div className="rf-mosaic" style={{ marginTop: 52 }}>
+    <div className="rf-mosaic" style={{ marginTop }}>
       {photos.map((photo, i) => (
         <figure key={photo.image} className="rf-zoom" style={{ margin: 0, position: "relative", ...(i === 0 ? { gridColumn: "span 2", gridRow: "span 2" } : {}) }}>
           <img src={photo.image} alt={photo.alt || photo.caption} loading="lazy" style={{ ...cover, height: "100%" }} />
@@ -223,11 +244,11 @@ export function PhotoRow({ photos, ratio = "3 / 2", basis = 340 }) {
 }
 
 // basis is the narrowest a card gets before the row wraps
-export function ServiceCard({ image, alt, tag, title, text, link, basis = 260 }) {
+export function ServiceCard({ image, alt, position = "50% 50%", tag, title, text, link, basis = 260 }) {
   return (
     <article className="rf-card" style={{ flex: `1 1 ${basis}px`, minWidth: 0, border: `1px solid ${color.line}`, background: "#ffffff", display: "flex", flexDirection: "column" }}>
       <div className="rf-zoom">
-        <img src={image} alt={alt} loading="lazy" style={{ ...cover, aspectRatio: "4 / 3" }} />
+        <img src={image} alt={alt} loading="lazy" style={{ ...cover, aspectRatio: "4 / 3", objectPosition: position }} />
       </div>
       <div style={{ padding: "24px 26px 28px", display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
         {tag && <div style={type.tag}>{tag}</div>}

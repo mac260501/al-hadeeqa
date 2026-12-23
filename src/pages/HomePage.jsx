@@ -187,7 +187,7 @@ function NewServices() {
         <SectionHead size="large" eyebrow="New at Al Hadeeqa" title={<>Two finishes <em>we now deliver ourselves.</em></>} />
         <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 52 }}>
           <FocusTile
-            wide
+            variant="wide"
             title="Epoxy Flooring"
             sub="Garages · Warehouses · Showrooms"
             href="/services/epoxy-flooring"
@@ -195,7 +195,7 @@ function NewServices() {
             alt="High-gloss coated floor"
           />
           <FocusTile
-            wide
+            variant="wide"
             title="Interior Doors"
             sub="WPC · Supplied & fitted"
             href="/services/doors"

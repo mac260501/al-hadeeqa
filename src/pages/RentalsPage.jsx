@@ -4,7 +4,7 @@ import { rentalFAQs } from "../data/faqs";
 import { fleet, rateCardPdf } from "../data/fleet";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { answeredFaqs, FaqSection, OverlapCard, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import { answeredFaqs, DashList, FaqSection, OverlapCard, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
 import { PhotoHero } from "../sections/Heroes";
 import { color, type } from "../styles/tokens";
@@ -138,14 +138,7 @@ function HireTypes() {
             <div style={{ ...type.tag, color: dark ? color.mint : color.green }}>{tag}</div>
             <h3 style={{ fontSize: 38, marginTop: 10, color: dark ? "#ffffff" : undefined }}>{title}</h3>
             <p style={{ ...type.body, margin: "14px 0 20px", color: dark ? color.bandLabel : color.textMuted }}>{text}</p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              {points.map((point) => (
-                <div key={point} style={{ display: "flex", gap: 12, fontSize: 15, lineHeight: 1.55, color: dark ? "#ffffff" : color.textMuted }}>
-                  <span aria-hidden="true" style={{ color: dark ? color.mint : color.green }}>—</span>
-                  <span>{point}</span>
-                </div>
-              ))}
-            </div>
+            <DashList items={points} style={dark ? { color: "#ffffff" } : undefined} dashColor={dark ? color.mint : undefined} />
           </article>
         ))}
       </div>

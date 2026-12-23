@@ -12,6 +12,9 @@ Each empty field below is hidden on the site until it is filled in. Fill the fie
 | `fromPrice` for the five systems | `epoxy.js` | Epoxy Flooring | Price column and the note under the table hidden |
 | `epoxyProjects` | `epoxy.js` | Epoxy Flooring | "Finished work" section hidden |
 | `doorCataloguePdf` | `doors.js` | Interior Doors | Download link hidden |
+| `founder.photo` | `company.js` | About | Name and title show without a picture |
+| `office.hours` | `company.js` | Contact | Row hidden |
+| `office.mapEmbedUrl` | `company.js` | Contact | Map hidden; "Get directions" still opens Google Maps |
 
 ## Questions without an answer
 

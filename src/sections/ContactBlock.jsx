@@ -29,13 +29,28 @@ export const DETAILS_FIELD = { name: "details", label: "Project details (optiona
 
 function initialValue(field) {
   if (field.value !== undefined) return field.value;
-  if (field.type === "select") return field.options[0];
+  if (field.type === "select" || field.type === "chips") return field.options[0];
   if (field.type === "checks") return [];
   if (field.type === "check") return false;
   return "";
 }
 
 function Field({ field, value, onChange }) {
+  if (field.type === "chips") {
+    return (
+      <div role="group" aria-label={field.label}>
+        <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 10 }}>{field.label}</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {field.options.map((option) => (
+            <button key={option} type="button" className="rf-filter rf-filter-small" aria-pressed={option === value} onClick={() => onChange(option)}>
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (field.type === "checks") {
     return (
       <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
@@ -86,26 +101,34 @@ function Field({ field, value, onChange }) {
   );
 }
 
-const NAME_ROW = [
+export const NAME_ROW = [
   { name: "name", label: "Your name", summary: "Name", autoComplete: "name" },
   { name: "phone", label: "WhatsApp number", summary: "Phone", type: "tel", placeholder: "+971", autoComplete: "tel" },
 ];
 
 /**
- * The contact section that closes every page.
+ * The enquiry form. Sending it opens WhatsApp with the message written out.
  *
- * fields   list of fields; an inner array puts its fields side by side
- * service  named in the message, unless a field has isService
- * prefill  { fieldName: value } sets fields from outside, e.g. a "Check" button
+ * rows      list of fields; an inner array puts its fields side by side.
+ *           A field's optionsFor(values) can narrow a select by the other answers.
+ * service   named in the message, unless a field has isService
+ * prefill   { fieldName: value } sets fields from outside, e.g. a "Check" button
+ * footnote  (values) => content under the button
  */
-export default function ContactBlock({ title, formTitle, service, fields = [SERVICE_FIELD, DETAILS_FIELD], prefill }) {
-  const rows = [NAME_ROW, ...fields];
+export function EnquiryForm({ rows, service, prefill, className = "", footnote, children }) {
   const all = rows.flat();
-  const [values, setValues] = useState(() => Object.fromEntries(all.map((field) => [field.name, initialValue(field)])));
+  const [entered, setEntered] = useState(() => Object.fromEntries(all.map((field) => [field.name, initialValue(field)])));
 
   useEffect(() => {
-    if (prefill) setValues((current) => ({ ...current, ...prefill }));
+    if (prefill) setEntered((current) => ({ ...current, ...prefill }));
   }, [prefill]);
+
+  // A choice that is no longer on offer falls back to the first one that is
+  const values = { ...entered };
+  const optionsOf = (field) => (field.optionsFor ? field.optionsFor(entered) : field.options);
+  all.forEach((field) => {
+    if (field.optionsFor && !optionsOf(field).includes(values[field.name])) values[field.name] = optionsOf(field)[0];
+  });
 
   const submit = (event) => {
     event.preventDefault();
@@ -119,12 +142,30 @@ export default function ContactBlock({ title, formTitle, service, fields = [SERV
   const renderField = (field) => (
     <Field
       key={field.name}
-      field={field}
+      field={{ ...field, options: optionsOf(field) }}
       value={values[field.name]}
-      onChange={(value) => setValues((current) => ({ ...current, [field.name]: value }))}
+      onChange={(value) => setEntered((current) => ({ ...current, [field.name]: value }))}
     />
   );
 
+  return (
+    <form className={`rf-form ${className}`} onSubmit={submit}>
+      {children}
+      {rows.map((row) =>
+        Array.isArray(row) ? (
+          <div key={row[0].name} className="rf-form-row">{row.map(renderField)}</div>
+        ) : (
+          renderField(row)
+        )
+      )}
+      <button type="submit" className="rf-btn rf-submit">Send via WhatsApp</button>
+      {footnote?.(values)}
+    </form>
+  );
+}
+
+// The contact section that closes every page. fields follow the name and number.
+export default function ContactBlock({ title, formTitle, service, fields = [SERVICE_FIELD, DETAILS_FIELD], prefill }) {
   return (
     <section
       id="contact"
@@ -144,18 +185,10 @@ export default function ContactBlock({ title, formTitle, service, fields = [SERV
             ))}
           </div>
         </div>
-        <form className="rf-form" onSubmit={submit}>
+        <EnquiryForm rows={[NAME_ROW, ...fields]} service={service} prefill={prefill}>
           <h3 style={{ fontSize: 30 }}>{formTitle}</h3>
           <p style={{ margin: "-6px 0 6px", fontSize: 14, color: color.textMuted }}>We reply on WhatsApp within 2 hours.</p>
-          {rows.map((row) =>
-            Array.isArray(row) ? (
-              <div key={row[0].name} className="rf-form-row">{row.map(renderField)}</div>
-            ) : (
-              renderField(row)
-            )
-          )}
-          <button type="submit" className="rf-btn rf-submit">Send via WhatsApp</button>
-        </form>
+        </EnquiryForm>
       </div>
     </section>
   );

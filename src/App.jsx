@@ -31,7 +31,7 @@ import "./styles/App.css";
 
 // Pages on the new design: they sit below the fixed header and leave out the
 // Jan Group strip, which the footer covers.
-const REFRESHED = new Set(["home", "villa-construction", "g1-buildings", "rentals", "dewatering-shoring", "epoxy-flooring", "interior-doors"]);
+const REFRESHED = new Set(["home", "villa-construction", "g1-buildings", "rentals", "dewatering-shoring", "epoxy-flooring", "interior-doors", "services", "projects", "about", "contact"]);
 
 export default function App() {
   const route = resolveRoute(window.location.pathname);
@@ -48,7 +48,7 @@ export default function App() {
 
   let page = <HomePage />;
   if (route.type === "services") {
-    page = <ServicesPage onContact={openContact} />;
+    page = <ServicesPage />;
   } else if (route.type === "villa-construction") {
     page = <VillaConstructionPage />;
   } else if (route.type === "g1-buildings") {
@@ -68,9 +68,9 @@ export default function App() {
       </>
     );
   } else if (route.type === "about") {
-    page = <AboutPage onContact={openContact} />;
+    page = <AboutPage />;
   } else if (route.type === "projects") {
-    page = <ProjectsPage onContact={openContact} />;
+    page = <ProjectsPage />;
   } else if (route.type === "contact") {
     page = <ContactPage />;
   } else if (route.type === "bunker") {
