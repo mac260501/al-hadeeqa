@@ -1,28 +1,71 @@
-# Al Hadeeqa Contracting — Website
+# Al Hadeeqa Contracting website
 
-## Deployment Options
+The site at [alhadeeqacontracting.com](https://alhadeeqacontracting.com).
 
-### Option 1: Deploy the build folder (simplest)
-The `build/` folder (or this folder's contents minus source files) is a ready-to-deploy static site.
-Upload to: Netlify, Vercel, or any static host by dragging the build folder.
+React 18 on Create React App 5. After each build, `react-snap` pre-renders every route to static HTML so search engines and link previews see the full page.
 
-### Option 2: Run locally or develop further
+## Run it
+
 ```bash
-npm install
-npm start       # dev server
-npm run build   # production build
+npm ci
+npm start              # dev server on http://localhost:3000
+npm run build          # production build plus pre-rendering, into build/
+npm run check:assets   # fails if a page points at a missing image, video or PDF
 ```
 
-## Contacts in Code
-- WhatsApp: +971 54 441 9854
-- Phone: +971 54 441 9854
-- Email: alhadeeqallc@gmail.com
+To check that a change leaves pages untouched, build before and after and compare:
 
-## Pages / Routes
-- `/` → Main website (index.html)
-- `/bunker` → Keep existing bunker.html page as-is
+```bash
+node scripts/snapshot-routes.mjs /tmp/before
+node scripts/snapshot-routes.mjs /tmp/after
+diff -r /tmp/before /tmp/after
+```
 
-## To deploy on Netlify (same as current setup)
-1. Drag the `build/` folder to Netlify dashboard
-2. Add redirect: `/* /index.html 200` in `_redirects` file
-3. Point custom domain as before
+## Deploys
+
+Netlify builds and publishes **`main` straight to the live site**. Work on a branch and open a pull request: Netlify builds a deploy preview to check before merging.
+
+## Routes
+
+| URL | Page |
+|---|---|
+| `/` | `pages/HomePage.jsx` |
+| `/services` | `pages/ServicesPage.jsx` |
+| `/services/<id>` | `pages/ServiceLandingPage.jsx`, content from `data/services.js` |
+| `/rentals` | `pages/RentalsPage.jsx` |
+| `/rentals/<id>` | `pages/EquipmentFleetPage.jsx`, content from `data/equipmentCategories.js` |
+| `/projects`, `/about`, `/contact`, `/faq` | the matching file in `pages/` |
+| `/bunkers` | redirects to the static page `public/bunker.html` |
+| `/bunkers/emergency-pod`, `/bunkers/compact-shelter`, `/bunkers/shelter` | `pages/BunkerTierPage.jsx` |
+| `/the-vault` | redirects to the static page `public/vault.html` |
+| `/blog/dubai-floods-march-2026-villa-waterproofing-checklist` | `pages/BlogWaterproofingChecklist.jsx` |
+
+A new route goes in `src/routes.js` and `src/App.jsx`, and in `reactSnap.include` (`package.json`), `public/sitemap.xml` and `public/llms.txt`.
+
+## Where things live
+
+```
+src/
+  App.jsx       picks the page for the current URL and wraps it in the layout
+  routes.js     URL matching and page titles
+  components/   header, footer, contact forms, icons
+  sections/     blocks that pages are assembled from
+  pages/        one file per page
+  data/         services, equipment, projects, FAQs, schema.org data
+  constants/    contact.js: the phone number and WhatsApp links
+  hooks/        page meta tags, scroll helpers
+  styles/       shared style objects and App.css
+public/
+  assets/       images, PDFs and videos (see ASSETS.md)
+  _redirects    Netlify redirects
+```
+
+The phone number for the React pages is set in `src/constants/contact.js`. The static files in `public/` carry their own copies.
+
+## Add a project photo
+
+See [ASSETS.md](ASSETS.md).
+
+## Tracking
+
+`src/index.js` sends the GA4 events `whatsapp_click` and `phone_click`. Google Ads conversions depend on those names, so do not rename them.

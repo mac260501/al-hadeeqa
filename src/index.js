@@ -8,7 +8,7 @@ document.addEventListener("click", (e) => {
   if (!anchor) return;
   const href = anchor.href || "";
   if (/wa\.me|whatsapp/i.test(href)) {
-    window.gtag?.("event", "whatsapp_click", { event_category: "contact", event_label: "waterproofing" });
+    window.gtag?.("event", "whatsapp_click", { event_category: "contact", event_label: window.location.pathname });
   } else if (href.includes("tel:")) {
     window.gtag?.("event", "phone_click", { event_category: "contact", event_label: "phone" });
   }

@@ -1,40 +1,33 @@
-# Managing Assets
+# Managing assets
 
-## How it works
+There is one library: **`public/assets/`**. Whatever is in it goes live as is, so there is nothing to sync.
 
-The site serves images from **`public/assets/images/`** — this is the only folder the live site reads from.
+## Where things go
 
-The **`assets/images/`** folder is your source library (where you make changes). After editing there, you need to sync to `public/`.
+| Folder | What it holds |
+|---|---|
+| `public/assets/brand/` | Logo artwork |
+| `public/assets/docs/` | PDFs |
+| `public/assets/images/<area>/` | Images, one folder per area: `heroes`, `services`, `projects`, `rentals`, `glass-aluminium`, `shelters`, `vault` |
+| `public/assets/videos/` | Videos |
 
-## Syncing assets
+`public/logo.jpeg` stays at the top level. The favicon, the schema and the social preview image use it.
 
-Whenever you add, edit, or delete any image in `assets/images/`, run:
+## File names
 
-```bash
-npm run sync-assets
-```
+Lowercase, with hyphens instead of spaces or underscores: `pool-villa-jumeirah.jpg`.
 
-This copies everything across and removes any files you've deleted. Then commit and push as normal.
+## Adding a project photo
 
-## Adding new project photos
-
-1. Add your image to `assets/images/projects/` — name it `proj-XX.jpg` (use the next available number)
-2. Run `npm run sync-assets`
-3. Add an entry to `PROJECT_IMGS` in `src/App.jsx`:
+1. Save it as `public/assets/images/projects/proj-NN.jpg`, using the next free number.
+2. Add an entry to `PROJECT_IMGS` in `src/data/projects.js`:
    ```js
-   { src: "/assets/images/projects/proj-XX.jpg", label: "Your Label — Location" }
+   { src: "/assets/images/projects/proj-NN.jpg", label: "Your Label — Location" }
    ```
-4. Commit and push
+3. Run `npm run check:assets`, then commit.
 
-## Removing a project photo
+## Replacing or removing a file
 
-1. Delete it from `assets/images/projects/`
-2. Run `npm run sync-assets` (automatically removes it from `public/` too)
-3. Remove its entry from `PROJECT_IMGS` in `src/App.jsx`
-4. Commit and push
-
-## Updating an existing image
-
-1. Replace the file in `assets/images/` (keep the same filename)
-2. Run `npm run sync-assets`
-3. Commit and push — no code changes needed
+- To replace an image, overwrite the file and keep its name.
+- To remove or rename one, update every reference to it first. `npm run check:assets` fails if a page still points at a missing file.
+- If a renamed file was public, add a 301 from its old URL to `public/_redirects`, above the catch-all line.

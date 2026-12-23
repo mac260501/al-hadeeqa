@@ -13,7 +13,7 @@ export const organizationSchema = {
   alternateName: ["Al Hadeeqa Contracting", "Al Hadeeqa Construction"],
   url: BASE_URL,
   logo: `${BASE_URL}/logo.jpeg`,
-  image: `${BASE_URL}/assets/images/bunker-bg.jpeg`,
+  image: `${BASE_URL}/assets/images/shelters/bunker-bg.jpeg`,
   description:
     "Al Hadeeqa Contracting is a Dubai-based construction company specialising in pergolas, carports, dewatering, underground bunkers, boundary walls, and general contracting. Established in 2009, ISO 9001 and ISO 14001 certified, with 50+ crew and 15+ years of experience across UAE residential and commercial projects.",
   foundingDate: "2009",
