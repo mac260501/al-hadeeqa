@@ -5,6 +5,8 @@ const SERVICE_PAGES = {
   "/services/construction": "villa-construction",
   "/services/g1-buildings": "g1-buildings",
   "/services/dewatering-shoring": "dewatering-shoring",
+  "/services/epoxy-flooring": "epoxy-flooring",
+  "/services/doors": "interior-doors",
 };
 
 function normalizePath(pathname) {
@@ -165,6 +167,14 @@ export function getDocumentTitle(route) {
 
   if (route.type === "dewatering-shoring") {
     return "Dewatering & Shoring in Sharjah and Ajman | Al Hadeeqa Contracting";
+  }
+
+  if (route.type === "epoxy-flooring") {
+    return "Epoxy Flooring in Dubai | Al Hadeeqa Contracting";
+  }
+
+  if (route.type === "interior-doors") {
+    return "WPC Interior Doors, Supplied and Fitted | Al Hadeeqa Contracting";
   }
 
   return "Villa Construction in Dubai, Built by One Team | Al Hadeeqa Contracting";
