@@ -8,7 +8,13 @@ import ContactBlock, { DETAILS_FIELD } from "../sections/ContactBlock";
 import { HeroEyebrow } from "../sections/Heroes";
 import { color, container, type } from "../styles/tokens";
 
-const HERO_PHOTOS = ["01", "07", "03", "11", "27"].map((number) => `/assets/images/projects/proj-${number}.jpg`);
+const HERO_PHOTOS = [
+  "/assets/images/projects/proj-01.jpg",
+  "/assets/images/projects/proj-07.jpg",
+  "/assets/images/projects/proj-03.jpg",
+  "/assets/images/projects/proj-11.jpg",
+  "/assets/images/projects/proj-27.jpg",
+];
 
 const FIGURES = [
   { value: "500+", label: "Projects delivered" },

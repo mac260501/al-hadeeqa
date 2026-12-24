@@ -5,7 +5,7 @@
 //   rates     { daily, weekly, monthly, operator } in AED, as numbers
 const IMAGES = "/assets/images";
 
-// Path of the rate card PDF, e.g. "/assets/docs/rate-card.pdf"
+// Path of the rate card once the PDF is added to the docs folder. Empty hides the link.
 export const rateCardPdf = "";
 
 export const fleet = [

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { buildWhatsAppUrl } from "../constants/contact";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { faqSchema, breadcrumbSchema, organizationSchema } from "../data/schemas";
+import { faqSchema, breadcrumbSchema } from "../data/schemas";
 import { ALL_FAQS, ALL_FAQS_FLAT } from "../data/faqs";
 
 const BASE = "https://alhadeeqacontracting.com";
@@ -129,13 +129,12 @@ function FAQItem({ faq }) {
 
 export default function FAQPage() {
   const meta = usePageMeta({
-    title: "Frequently Asked Questions | Al Hadeeqa Contracting — Dubai Construction, Bunkers & The Vault",
+    title: "Frequently Asked Questions | Al Hadeeqa Contracting",
     description:
       "Complete FAQ for Al Hadeeqa Contracting covering pergolas, carports, dewatering, underground bunkers, and The Vault. Pricing, timelines, permits, and specifications answered. Updated March 2026.",
     canonical: `${BASE}/faq`,
     schemas: [
       faqSchema(ALL_FAQS_FLAT),
-      organizationSchema,
       breadcrumbSchema([
         { name: "Home", url: BASE },
         { name: "FAQ", url: `${BASE}/faq` },

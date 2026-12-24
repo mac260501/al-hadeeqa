@@ -781,7 +781,6 @@ export const styles = {
   projectLabel: { color: "#fff", fontSize: 15, fontWeight: 500, letterSpacing: "0.04em" },
 
   contactSection: { background: "#0f1f12", position: "relative", overflow: "hidden" },
-  contactPageSection: { paddingTop: 104 },
   contactBg: {
     position: "absolute",
     top: 0, right: 0, bottom: 0, left: 0,

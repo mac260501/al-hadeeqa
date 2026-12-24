@@ -1,6 +1,6 @@
 const DOORS = "/assets/images/doors";
 
-// Path of the full catalogue, e.g. "/assets/docs/doors-catalogue.pdf". Empty hides the link.
+// Path of the full catalogue once the PDF is added to the docs folder. Empty hides the link.
 export const doorCataloguePdf = "";
 
 export const doorCollections = [

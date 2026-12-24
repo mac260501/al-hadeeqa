@@ -1,4 +1,4 @@
-// photo: a portrait, e.g. "/assets/images/team/founder.jpg". Empty shows the name and title only.
+// photo: path of a portrait. Empty shows the name and title only.
 export const founder = {
   name: "Engr. Muhammad Ashraf Jan",
   title: "Founder",

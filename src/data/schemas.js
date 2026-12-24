@@ -4,7 +4,7 @@ const BASE_URL = "https://alhadeeqacontracting.com";
 
 export const ORG_ID = `${BASE_URL}/#organization`;
 
-// ─── ORGANISATION (global) ────────────────────────────────────────────────────
+// ─── ORGANISATION (added to every page by usePageMeta; the only copy) ────────────────────────────────────────────────────
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "HomeAndConstructionBusiness"],
@@ -17,7 +17,7 @@ export const organizationSchema = {
   logo: `${BASE_URL}/logo.jpeg`,
   image: `${BASE_URL}/assets/images/shelters/bunker-bg.jpeg`,
   description:
-    "Al Hadeeqa Contracting is a Dubai-based construction company specialising in pergolas, carports, dewatering, underground bunkers, boundary walls, and general contracting. Established in 2009, ISO 9001 and ISO 14001 certified, with 50+ crew and 15+ years of experience across UAE residential and commercial projects.",
+    "Al Hadeeqa Contracting is a licensed Dubai contractor established in 2009. Villa construction, G+1 buildings, equipment rental, epoxy flooring and interior doors in Dubai; dewatering and shoring in Sharjah and Ajman. ISO 9001 and ISO 14001 certified, with an in-house crew of 50+ and 500+ projects delivered.",
   foundingDate: "2009",
   founder: {
     "@type": "Person",
@@ -39,13 +39,7 @@ export const organizationSchema = {
   },
   telephone: `+${CONTACT_PHONE_E164}`,
   email: "alhadeeqallc@gmail.com",
-  areaServed: [
-    { "@type": "City", name: "Dubai" },
-    { "@type": "City", name: "Abu Dhabi" },
-    { "@type": "City", name: "Sharjah" },
-    { "@type": "City", name: "Ajman" },
-    { "@type": "Country", name: "United Arab Emirates" },
-  ],
+  areaServed: ["Dubai", "Sharjah", "Ajman"].map((name) => ({ "@type": "City", name })),
   hasCredential: [
     {
       "@type": "EducationalOccupationalCredential",
@@ -91,6 +85,25 @@ export const organizationSchema = {
       availableLanguage: ["English", "Arabic", "Urdu"],
     },
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Construction Services",
+    itemListElement: [
+      ["Villa Construction", "/services/construction"],
+      ["G+1 Buildings", "/services/g1-buildings"],
+      ["Equipment Rental", "/rentals"],
+      ["Dewatering & Shoring", "/services/dewatering-shoring"],
+      ["Epoxy Flooring", "/services/epoxy-flooring"],
+      ["Interior Doors", "/services/doors"],
+      ["Pergolas", "/services/pergolas"],
+      ["Carports", "/services/carports"],
+      ["Underground Shelters", "/bunkers"],
+      ["The Vault", "/the-vault"],
+    ].map(([name, path]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, url: `${BASE_URL}${path}` },
+    })),
+  },
 };
 
 // ─── BREADCRUMB HELPER ────────────────────────────────────────────────────────

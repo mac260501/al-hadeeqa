@@ -1,6 +1,6 @@
 import { addons } from "../data/addons";
 import { fleet } from "../data/fleet";
-import { breadcrumbSchema, organizationSchema, websiteSchema } from "../data/schemas";
+import { breadcrumbSchema, websiteSchema } from "../data/schemas";
 import { HEADLINE_STATS } from "../data/stats";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { FocusTile, Mosaic, SectionHead, StatBand } from "../sections/Blocks";
@@ -247,7 +247,6 @@ export default function HomePage() {
     canonical: "https://alhadeeqacontracting.com/",
     ogImage: `https://alhadeeqacontracting.com${PROJECTS}/proj-28.jpg`,
     schemas: [
-      organizationSchema,
       websiteSchema,
       breadcrumbSchema([{ name: "Al Hadeeqa Contracting", url: "https://alhadeeqacontracting.com" }]),
     ],

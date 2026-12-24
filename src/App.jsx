@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Contact from "./components/Contact";
 import ContactModal from "./components/ContactModal";
 import FloatingWa from "./components/FloatingWa";
@@ -23,7 +23,7 @@ import RentalsPage from "./pages/RentalsPage";
 import ServiceLandingPage from "./pages/ServiceLandingPage";
 import ServicesPage from "./pages/ServicesPage";
 import VillaConstructionPage from "./pages/VillaConstructionPage";
-import { getDocumentTitle, resolveRoute } from "./routes";
+import { resolveRoute } from "./routes";
 import CompanyProfileStrip from "./sections/CompanyProfileStrip";
 import JanGroupSection from "./sections/JanGroupSection";
 import { styles } from "./styles/styles";
@@ -38,10 +38,6 @@ export default function App() {
   const [modal, setModal] = useState(null);
 
   useScrollToHash(route.pathname);
-
-  useEffect(() => {
-    document.title = getDocumentTitle(route);
-  }, [route.type, route.type === "service" ? route.service.title : ""]);
 
   const openContact = (service = "") => setModal(service || "General Enquiry");
   const closeContact = () => setModal(null);
