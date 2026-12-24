@@ -1044,7 +1044,7 @@ export const SERVICES = [
     heroDescription: "Reliable maintenance support for owners who want one contractor handling recurring property issues and upkeep.",
     metaTitle: "Building Maintenance Services in Dubai | Al Hadeeqa Contracting",
     metaDescription: "Villa & commercial property maintenance in Dubai. Painting, repairs, waterproofing upkeep, annual contracts. Responds within 2 hrs. Al Hadeeqa — 35+ years in UAE.",
-    image: "/assets/images/services/maintenance.jpg",
+    image: "/assets/images/fleet/service-van.jpg",
     tags: ["Annual Contracts", "Painting", "Repairs", "Handyman Services"],
     summary: [
       "Properties in Dubai age faster than in most climates. UV exposure degrades paint and sealants in 2–3 years. Roof membranes crack under thermal cycling. AC condensation causes moisture damage at penetrations. Tile grout fails in wet areas. Maintenance is not optional — it is the difference between a property that retains its value and one that deteriorates steadily.",
