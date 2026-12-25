@@ -56,7 +56,7 @@ const STEPS = [
 const PHOTOS = [
   { image: `${IMAGES}/projects/proj-27.jpg`, caption: "Excavation & shoring" },
   { image: `${IMAGES}/projects/proj-26.jpg`, caption: "Shoring works" },
-  { image: `${IMAGES}/services/shoring.jpeg`, caption: "Shored basement excavation" },
+  { image: `${IMAGES}/rentals/shoring-1.webp`, caption: "Shoring beside an existing building" },
 ];
 
 const FORM_FIELDS = [
@@ -167,8 +167,9 @@ export default function DewateringShoringPage() {
     <>
       {meta}
       <PhotoHero
-        image={`${IMAGES}/services/dewatering.png`}
-        alt="Dewatering pumps drawing groundwater out of an excavation"
+        image={`${IMAGES}/services/shoring.jpeg`}
+        alt="Dry basement excavation held open by steel and concrete panel shoring"
+        position="70% 50%"
         eyebrow="Dewatering & shoring · Sharjah & Ajman"
         title={<>Dry, stable excavations <em>in Sharjah and Ajman.</em></>}
         lead="Groundwater control and excavation support for basements, pools and deep foundations, designed together and run by one crew."
