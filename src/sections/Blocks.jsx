@@ -97,7 +97,7 @@ const TILES = {
   landscape: { basis: 440, ratio: "16 / 10", titleSize: 38 },
 };
 
-export function FocusTile({ number, title, sub, href, image, alt, variant = "tall" }) {
+export function FocusTile({ number, title, sub, href, image, alt, position = "50% 50%", variant = "tall" }) {
   const { basis, ratio, titleSize } = TILES[variant];
   return (
     <a
@@ -105,7 +105,7 @@ export function FocusTile({ number, title, sub, href, image, alt, variant = "tal
       href={href}
       style={{ flex: `1 1 ${basis}px`, minWidth: 0, position: "relative", display: "block", color: "#ffffff", background: color.dark, boxShadow: "0 24px 56px rgba(9,17,11,0.30)" }}
     >
-      <img src={image} alt={alt} loading={variant === "tall" ? undefined : "lazy"} style={{ ...cover, aspectRatio: ratio }} />
+      <img src={image} alt={alt} loading={variant === "tall" ? undefined : "lazy"} style={{ ...cover, aspectRatio: ratio, objectPosition: position }} />
       <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(9,17,11,0.94) 0%, rgba(9,17,11,0.30) 52%, rgba(9,17,11,0) 100%)" }} />
       <span style={{ position: "absolute", left: 24, right: 24, bottom: 22, display: "block" }}>
         {number && <span style={{ display: "block", fontFamily: font.heading, fontSize: 18, fontWeight: 700, color: color.mint }}>{number}</span>}
@@ -215,13 +215,13 @@ export function PhotoBand({ image, alt, position = "50% 50%", eyebrow, title, te
   );
 }
 
-// Photo grid. The first photo is twice the size. photos: { image, caption, alt? }
+// Photo grid. The first photo is twice the size. photos: { image, caption, alt?, position? }
 export function Mosaic({ photos, marginTop = 52 }) {
   return (
     <div className="rf-mosaic" style={{ marginTop }}>
       {photos.map((photo, i) => (
         <figure key={photo.image} className="rf-zoom" style={{ margin: 0, position: "relative", ...(i === 0 ? { gridColumn: "span 2", gridRow: "span 2" } : {}) }}>
-          <img src={photo.image} alt={photo.alt || photo.caption} loading="lazy" style={{ ...cover, height: "100%" }} />
+          <img src={photo.image} alt={photo.alt || photo.caption} loading="lazy" style={{ ...cover, height: "100%", objectPosition: photo.position }} />
           <figcaption style={captionStyle}>{photo.caption}</figcaption>
         </figure>
       ))}

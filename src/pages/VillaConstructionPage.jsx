@@ -106,10 +106,12 @@ function AddOnCard({ addon }) {
   return (
     <article style={{ flex: "1 1 520px", minWidth: 0, boxSizing: "border-box", background: "#162219", border: `1px solid ${color.lineDark}`, display: "flex", flexWrap: "wrap" }}>
       {addon.image && (
-        <div style={{ flex: "1 1 200px", minWidth: 0 }}>
-          <div className="rf-zoom" style={{ height: "100%" }}>
-            <img src={addon.image} alt={addon.alt} loading="lazy" style={{ width: "100%", height: "100%", minHeight: 260, objectFit: "cover", display: "block" }} />
-          </div>
+        <div style={{ flex: "1 1 200px", minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}>
+          {[addon, addon.second].filter(Boolean).map((photo) => (
+            <div key={photo.image} className="rf-zoom" style={{ flex: "1 1 0", minHeight: addon.second ? 200 : 260, position: "relative" }}>
+              <img src={photo.image} alt={photo.alt} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: photo.position, display: "block" }} />
+            </div>
+          ))}
         </div>
       )}
       <div style={{ flex: "1.4 1 280px", minWidth: 0, padding: "32px 32px 34px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 14 }}>
