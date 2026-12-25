@@ -4,7 +4,7 @@ Each empty field below is hidden on the site until it is filled in. Fill the fie
 
 | Field | File | Shown on | While empty |
 |---|---|---|---|
-| `spec` for 9 of 12 machines (make, model, key figure). The skid-steer loader has only its make | `fleet.js` | Home (4 machines), Equipment Rental | Card shows no spec line; Home shows "Operator available" only |
+| `spec` for 8 of 12 machines (make, model, key figure). The skid-steer loader has only its make. The wheel loader is named as the Volvo L110F; its key figures are still to come | `fleet.js` | Home (4 machines), Equipment Rental | Card shows no spec line; Home shows "Operator available" only |
 | `dayRate` for all 12 machines | `fleet.js` | Equipment Rental | Card says "Rate on request" |
 | `rates` (`daily`, `weekly`, `monthly`, `operator`) | `fleet.js` | Equipment Rental | The rate card section is hidden |
 | `rateCardPdf` | `fleet.js` | Equipment Rental | Download link hidden |

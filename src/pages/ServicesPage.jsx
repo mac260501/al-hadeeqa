@@ -25,7 +25,7 @@ const HERO_PHOTOS = [
 const CORE = [
   { title: "Villa Construction", sub: "Dubai", href: "/services/construction", image: `${IMAGES}/projects/proj-01.jpg`, alt: "Completed villa in Jumeirah" },
   { title: "G+1 Buildings", sub: "Dubai", href: "/services/g1-buildings", image: `${IMAGES}/projects/proj-07.jpg`, alt: "Two-storey commercial building" },
-  { title: "Equipment Rental", sub: "Day · Week · Month", href: "/rentals", image: `${IMAGES}/fleet/wheel-loader.jpg`, alt: "Al Hadeeqa wheel loader" },
+  { title: "Equipment Rental", sub: "Day · Week · Month", href: "/rentals", image: `${IMAGES}/fleet/volvo-l110f-wheel-loader.jpg`, alt: "Al Hadeeqa's Volvo L110F wheel loader with its operator", position: "50% 25%" },
   { title: "Dewatering & Shoring", sub: "Sharjah & Ajman", href: "/services/dewatering-shoring", image: `${IMAGES}/projects/proj-27.jpg`, alt: "Shored excavation" },
 ];
 

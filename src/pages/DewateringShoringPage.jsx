@@ -1,7 +1,8 @@
+import SiteVideo from "../components/SiteVideo";
 import { dewateringShoringFAQs } from "../data/faqs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { answeredFaqs, CrossLinkBand, FaqSection, OverlapCard, PhotoRow, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import { answeredFaqs, CrossLinkBand, FaqSection, Mosaic, OverlapCard, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
 import { PhotoHero } from "../sections/Heroes";
 import { color, container, font, type } from "../styles/tokens";
@@ -195,7 +196,15 @@ export default function DewateringShoringPage() {
       </Section>
       <Section padding="112px 5%">
         <SectionHead eyebrow="On site" title="Excavations we have held open." />
-        <PhotoRow photos={PHOTOS} />
+        <div className="rf-video-side">
+          <SiteVideo
+            src="/assets/videos/shoring-wall-walkthrough.mp4"
+            poster={`${IMAGES}/services/shoring-wall-poster.jpg`}
+            label="Walk along a steel shoring wall holding back an excavation"
+            ratio="9 / 16"
+          />
+          <Mosaic photos={PHOTOS} marginTop={0} />
+        </div>
       </Section>
       <CrossLinkBand
         title={<>Working in Dubai? <em>Hire the pumps.</em></>}

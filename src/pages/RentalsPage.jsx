@@ -1,5 +1,6 @@
 import { useState } from "react";
 import FilterChips from "../components/FilterChips";
+import SiteVideo from "../components/SiteVideo";
 import { rentalFAQs } from "../data/faqs";
 import { fleet, rateCardPdf } from "../data/fleet";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
@@ -7,7 +8,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, DashList, FaqSection, OverlapCard, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
 import { PhotoHero } from "../sections/Heroes";
-import { color, type } from "../styles/tokens";
+import { color, container, type } from "../styles/tokens";
 
 const URL = "https://alhadeeqacontracting.com/rentals";
 const DESCRIPTION =
@@ -47,11 +48,11 @@ function MachineCard({ machine, onCheck }) {
   return (
     <article className="rf-card" style={{ background: "#ffffff", border: `1px solid ${color.line}`, display: "flex", flexDirection: "column", minWidth: 0 }}>
       <div className="rf-zoom">
-        <img src={machine.image} alt={machine.name} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
+        <img src={machine.image} alt={machine.name} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", objectPosition: machine.position, display: "block" }} />
       </div>
       <div style={{ padding: "20px 22px 22px", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
         <div style={type.tag}>{machine.category}</div>
-        <h3 style={{ fontSize: 26, lineHeight: 1.12 }}>
+        <h3 className="rf-digits" style={{ fontSize: 26, lineHeight: 1.12 }}>
           {machine.categoryPage ? <a href={machine.categoryPage} style={{ color: "inherit" }}>{machine.name}</a> : machine.name}
         </h3>
         {machine.spec && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: color.textMuted }}>{machine.spec}</p>}
@@ -97,6 +98,30 @@ function Fleet({ onCheck }) {
         ))}
       </div>
     </Section>
+  );
+}
+
+const LOADER = fleet.find((machine) => machine.video);
+
+function AtWork({ onCheck }) {
+  return (
+    <section className="rf rf-dark" style={{ background: color.dark, color: "#ffffff", padding: "112px 5%" }}>
+      <div style={{ ...container, display: "flex", flexWrap: "wrap", gap: "48px 72px", alignItems: "center" }}>
+        <div style={{ flex: "1.4 1 440px", minWidth: 0 }}>
+          <SiteVideo {...LOADER.video} label={`${LOADER.name} moving sand on site`} ratio="16 / 10" />
+        </div>
+        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
+          <div style={type.heroEyebrow}>At work</div>
+          <h2 className="rf-digits" style={{ ...type.h2, color: "#ffffff", marginTop: 16 }}>The Volvo L110F. <em>One of our own.</em></h2>
+          <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.6, color: color.heroLead }}>
+            Our wheel loader digging and carrying sand. Hire it by the day, week or month, with our operator or yours.
+          </p>
+          <a className="rf-btn-light rf-btn-light-small" href="#contact" onClick={() => onCheck(LOADER.name)} style={{ marginTop: 28 }}>
+            Check availability
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -224,6 +249,7 @@ export default function RentalsPage() {
       />
       <OverlapCard cells={FACTS} />
       <Fleet onCheck={(equipment) => setPrefill({ equipment })} />
+      <AtWork onCheck={(equipment) => setPrefill({ equipment })} />
       <Section background={color.soft} padding="104px 5% 96px">
         <SectionHead eyebrow="How hiring works" title={<>Four steps, <em>usually done in a day.</em></>} />
         <StepsRow steps={STEPS} />

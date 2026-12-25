@@ -1,5 +1,7 @@
 // One entry per machine for hire. To add a machine, add one object here and one
 // image. Leave a value empty until it is confirmed: the page hides it.
+//   position  optional, which part of the photo to keep when it is cropped
+//   video     optional { src, poster }, shown in place of the photo on the home page
 //   spec      key facts, e.g. "Volvo L90 · 2.5 m³ bucket"
 //   dayRate   AED per day, as a number
 //   rates     { daily, weekly, monthly, operator } in AED, as numbers
@@ -9,7 +11,16 @@ const IMAGES = "/assets/images";
 export const rateCardPdf = "";
 
 export const fleet = [
-  { name: "Wheel loader", category: "Earthmoving", image: `${IMAGES}/fleet/wheel-loader.jpg`, spec: "", dayRate: null, rates: null },
+  {
+    name: "Volvo L110F wheel loader",
+    category: "Earthmoving",
+    image: `${IMAGES}/fleet/volvo-l110f-wheel-loader.jpg`,
+    position: "50% 30%",
+    video: { src: "/assets/videos/volvo-l110f-at-work.mp4", poster: `${IMAGES}/fleet/volvo-l110f-at-work-poster.jpg` },
+    spec: "",
+    dayRate: null,
+    rates: null,
+  },
   { name: "Skid-steer loader", category: "Earthmoving", image: `${IMAGES}/fleet/skid-steer-loader.jpg`, spec: "Bobcat", dayRate: null, rates: null },
   { name: "Excavator", category: "Earthmoving", image: `${IMAGES}/rentals/excavator.jpg`, spec: "", dayRate: null, rates: null, categoryPage: "/rentals/excavators" },
   { name: "Roller compactor", category: "Earthmoving", image: `${IMAGES}/rentals/compactor.jpg`, spec: "", dayRate: null, rates: null, categoryPage: "/rentals/compactors" },

@@ -1,3 +1,4 @@
+import SiteVideo from "../components/SiteVideo";
 import { addons } from "../data/addons";
 import { fleet } from "../data/fleet";
 import { breadcrumbSchema, websiteSchema } from "../data/schemas";
@@ -13,11 +14,11 @@ const PROJECTS = "/assets/images/projects";
 const FOCUS = [
   { title: "Villa Construction", sub: "Dubai", href: "/services/construction", image: `${PROJECTS}/proj-01.jpg`, alt: "Completed villa in Jumeirah" },
   { title: "G+1 Buildings", sub: "Dubai", href: "/services/g1-buildings", image: `${PROJECTS}/proj-07.jpg`, alt: "Commercial building built by Al Hadeeqa" },
-  { title: "Equipment Rental", sub: "Day · Week · Month", href: "/rentals", image: "/assets/images/fleet/wheel-loader.jpg", alt: "Al Hadeeqa wheel loader" },
+  { title: "Equipment Rental", sub: "Day · Week · Month", href: "/rentals", image: "/assets/images/fleet/volvo-l110f-wheel-loader.jpg", alt: "Al Hadeeqa's Volvo L110F wheel loader with its operator", position: "50% 0%" },
   { title: "Dewatering & Shoring", sub: "Sharjah & Ajman", href: "/services/dewatering-shoring", image: `${PROJECTS}/proj-27.jpg`, alt: "Shored excavation" },
 ];
 
-const HOME_FLEET = ["Wheel loader", "Skid-steer loader", "Concrete pump truck", "Tipper truck"].map((name) =>
+const HOME_FLEET = ["Volvo L110F wheel loader", "Skid-steer loader", "Concrete pump truck", "Tipper truck"].map((name) =>
   fleet.find((machine) => machine.name === name)
 );
 
@@ -158,15 +159,19 @@ function FleetPreview() {
               style={{ flex: "1 1 250px", minWidth: 0, background: "#ffffff", border: `1px solid ${color.line}`, display: "flex", flexDirection: "column" }}
             >
               <div className="rf-zoom">
-                <img
-                  src={machine.image}
-                  alt={`${titleCase(machine.name)} owned by Al Hadeeqa`}
-                  loading="lazy"
-                  style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
-                />
+                {machine.video ? (
+                  <SiteVideo {...machine.video} label={`${titleCase(machine.name)} at work`} ratio="4 / 3" />
+                ) : (
+                  <img
+                    src={machine.image}
+                    alt={`${titleCase(machine.name)} owned by Al Hadeeqa`}
+                    loading="lazy"
+                    style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
+                  />
+                )}
               </div>
               <div style={{ padding: "22px 22px 24px", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
-                <h3 style={{ fontSize: 26 }}>{titleCase(machine.name)}</h3>
+                <h3 className="rf-digits" style={{ fontSize: 26 }}>{titleCase(machine.name)}</h3>
                 <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: color.textMuted }}>
                   {[machine.spec, "Operator available"].filter(Boolean).join(" · ")}
                 </p>

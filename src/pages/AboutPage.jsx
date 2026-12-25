@@ -25,7 +25,7 @@ const CREDENTIALS = [
 ];
 
 const PLANT = [
-  { image: `${FLEET}/wheel-loader.jpg`, caption: "Wheel loader" },
+  { image: `${FLEET}/volvo-l110f-wheel-loader.jpg`, caption: "Volvo L110F wheel loader", position: "50% 25%" },
   { image: `${FLEET}/tipper-truck.jpg`, caption: "Tipper truck" },
   { image: `${FLEET}/concrete-pump-truck.jpg`, caption: "Concrete pump truck" },
   { image: `${FLEET}/skid-steer-loader.jpg`, caption: "Skid-steer loader" },
