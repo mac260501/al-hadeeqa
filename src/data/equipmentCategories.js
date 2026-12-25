@@ -66,19 +66,19 @@ const equipmentCategories = [
     h1: 'Dewatering Pump Rental in Dubai — Wellpoint Systems & Submersible Pumps',
     intro: [
       'Al Hadeeqa Contracting rents dewatering pumps and complete wellpoint systems for construction sites across Dubai. Our pump fleet covers submersible pumps for sump and shaft dewatering, centrifugal pumps for surface water removal, and complete wellpoint header systems for active groundwater drawdown during excavation.',
-      'Dewatering pump rental is available standalone or as part of a managed dewatering service where Al Hadeeqa installs and operates the system throughout your project. If you need equipment only, we supply the pump. If you need groundwater control managed end-to-end, we provide that too.',
+      'In Dubai, dewatering pumps are available to hire, with or without an operator. In Sharjah and Ajman, we also provide a managed dewatering service, where Al Hadeeqa installs and operates the system throughout your project.',
     ],
     useCases: [
       { title: 'Basement & Excavation Dewatering', description: 'Submersible pumps and wellpoint systems to lower the water table ahead of and during basement excavations in Dubai\'s coastal zones.' },
       { title: 'Swimming Pool Construction', description: 'Sump pumps and submersible units to keep pool excavations dry during shell construction on villa plots with high groundwater.' },
       { title: 'Flood & Surface Water Removal', description: 'High-capacity centrifugal pumps for rapid removal of surface flooding, rainwater accumulation, or water ingress events on site.' },
-      { title: 'Underground Shelter Construction', description: 'Continuous dewatering systems for shelter excavations — typically a wellpoint header system running alongside shoring installation.' },
+      { title: 'Underground Shelter Construction', description: 'Continuous dewatering systems for shelter excavations — typically a wellpoint header system running throughout the dig.' },
     ],
     faqs: [
       { q: 'How much does dewatering pump rental cost in Dubai?', a: 'Dewatering pump rental rates vary by pump type, flow capacity, and rental duration. Submersible sump pumps start at lower daily rates; complete wellpoint header systems with vacuum pump are priced as a full system. Contact Al Hadeeqa on WhatsApp with your site depth, area, and required drawdown, and we will provide a quote the same day.' },
       { q: 'What pump do I need for basement dewatering?', a: 'For active groundwater drawdown during a basement excavation in Dubai, a wellpoint system (header pipe, wellpoints, and vacuum pump) is typically required. For pumping out standing water or managing seepage once the structure is in, submersible sump pumps are sufficient. Al Hadeeqa can advise on the right approach for your site depth and soil conditions.' },
       { q: 'Can I rent a complete wellpoint system?', a: 'Yes. Al Hadeeqa rents complete wellpoint dewatering systems including the header pipe, wellpoint rods, swing connections, and vacuum pump. We can also supply a generator to power the system if required. Contact us for availability and system sizing for your project.' },
-      { q: 'Do you provide pump operators or installation?', a: 'Pump rental is available dry (equipment only). If you need Al Hadeeqa to install and operate the dewatering system throughout your project, that is also available as a managed dewatering service. See our dewatering services page for full details.' },
+      { q: 'Do you provide pump operators or installation?', a: 'Pumps can be hired with or without an operator. In Sharjah and Ajman, Al Hadeeqa can also design, install and run the whole system as a managed dewatering service. See our Dewatering & Shoring page for details.' },
       { q: 'How long does dewatering take for a typical Dubai basement?', a: 'Wellpoints typically begin drawing the water table down within 24–48 hours of installation. Active dewatering continues for the duration of the excavation and foundation phase — commonly 2–8 weeks on residential projects. The system is decommissioned once the structure is waterproofed and backfilled.' },
     ],
     gallery: [

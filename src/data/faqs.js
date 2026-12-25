@@ -2,7 +2,7 @@
 export const generalFAQs = [
   {
     q: "What services does Al Hadeeqa Contracting offer?",
-    a: "Al Hadeeqa Contracting offers pergola construction, carport construction, dewatering, excavation, shoring, demolition, glass rooms, roof waterproofing, and general construction in Dubai. The company also builds underground shelters (bunkers) starting from AED 100,000 and The Vault, an underground luxury residence from AED 5,000,000.",
+    a: "Al Hadeeqa Contracting offers villa and general construction, pergolas, carports, excavation, demolition, glass rooms, and roof waterproofing in Dubai. Dewatering and shoring are carried out in Sharjah and Ajman. The company also builds underground shelters (bunkers) starting from AED 100,000 and The Vault, an underground luxury residence from AED 5,000,000.",
   },
   {
     q: "Where is Al Hadeeqa Contracting located?",
@@ -30,7 +30,7 @@ export const generalFAQs = [
   },
   {
     q: "Does Al Hadeeqa offer free site assessments?",
-    a: "Yes, Al Hadeeqa Contracting provides free site assessments for all projects including pergolas, carports, dewatering, and underground shelters. Contact the team via WhatsApp at +971 54 554 6341 to schedule a visit.",
+    a: "Yes, Al Hadeeqa Contracting provides free site assessments for all projects including pergolas, carports, underground shelters, and dewatering in Sharjah and Ajman. Contact the team via WhatsApp at +971 54 554 6341 to schedule a visit.",
   },
 ];
 
@@ -105,16 +105,16 @@ export const dewateringFAQs = [
     a: "Dewatering in construction is the process of removing or controlling groundwater from an excavation or construction site. It keeps the working area dry, stable, and safe during foundation, basement, and underground works. Common methods include wellpoint systems, deepwell dewatering, and sump pumping.",
   },
   {
-    q: "How much does dewatering cost in Dubai?",
-    a: "Dewatering costs in Dubai vary based on site depth, soil conditions, groundwater levels, and project duration. Residential dewatering projects typically range from AED 15,000 to AED 80,000. Large commercial or deep excavation projects can cost significantly more. Al Hadeeqa Contracting provides site-specific dewatering assessments and quotes.",
+    q: "How much does dewatering cost in Sharjah and Ajman?",
+    a: "The cost depends on the depth of the excavation, soil conditions, groundwater level and how long the pumps need to run. Al Hadeeqa Contracting assesses the site first and then gives a quote for that site.",
   },
   {
     q: "When is dewatering required on a construction site?",
-    a: "Dewatering is required when excavation depth reaches groundwater levels, which in Dubai commonly occurs at 1.5–3m below ground surface in coastal and low-lying areas. It is also required when soil instability from water poses a safety risk or when basement construction requires a consistently dry working environment.",
+    a: "Dewatering is required when an excavation goes below the groundwater level, which is often close to the surface in coastal and low-lying areas. It is also required when soil instability from water poses a safety risk or when basement construction requires a consistently dry working environment.",
   },
   {
     q: "What dewatering methods does Al Hadeeqa use?",
-    a: "Al Hadeeqa Contracting uses wellpoint dewatering (shallow systems for depths up to 6m), deepwell dewatering (for deeper excavations), and sump pumping (reactive removal of water entering the excavation). The appropriate method depends on site depth, soil permeability, and groundwater pressure.",
+    a: "In Sharjah and Ajman, Al Hadeeqa Contracting uses wellpoint dewatering (shallow systems for depths up to 6m), deepwell dewatering (for deeper excavations), and sump pumping (reactive removal of water entering the excavation). The appropriate method depends on site depth, soil permeability, and groundwater pressure.",
   },
   {
     q: "How long does a dewatering project take?",
@@ -122,7 +122,7 @@ export const dewateringFAQs = [
   },
   {
     q: "Does Al Hadeeqa provide dewatering for residential projects?",
-    a: "Yes, Al Hadeeqa Contracting provides dewatering services for residential projects including villa basements, swimming pool excavations, and foundation works. The company manages dewatering as part of a coordinated enabling works package alongside excavation and shoring.",
+    a: "Yes, in Sharjah and Ajman. This includes villa basements, swimming pool excavations, and foundation works, planned together with excavation and shoring. In Dubai, Al Hadeeqa Contracting's dewatering pumps are available to hire.",
   },
 ];
 
@@ -206,43 +206,19 @@ export const vaultFAQs = [
   },
 ];
 
-// ─── SHORING ──────────────────────────────────────────────────────────────────
-export const shoringFAQs = [
-  {
-    q: "What is shoring in construction?",
-    a: "Shoring is a temporary or permanent support system used to stabilise an excavation, trench, or adjacent structure during construction. In Dubai, shoring is commonly required for basement construction, underground shelter installation, and deep foundation works where soil conditions or proximity to neighbouring structures require lateral support.",
-  },
-  {
-    q: "When is shoring required in Dubai?",
-    a: "Shoring is required in Dubai when excavation depth exceeds safe open-cut limits — typically beyond 1.5–2m in loose or granular soils. It is also required when excavating close to existing structures, boundary walls, or roads. Dubai Municipality and DEWA require shoring plans as part of building permit submissions for basement and deep excavation projects.",
-  },
-  {
-    q: "What shoring methods does Al Hadeeqa use?",
-    a: "Al Hadeeqa Contracting uses sheet piling, soldier piles with timber lagging, and trench boxes depending on depth, soil conditions, and site access. For urban Dubai projects with tight boundaries, sheet piling is the most common method as it minimises soil disturbance and provides immediate lateral support.",
-  },
-  {
-    q: "Does shoring work alongside dewatering?",
-    a: "Yes. Shoring and dewatering are complementary enabling works that are best planned together. Al Hadeeqa Contracting provides coordinated shoring and dewatering packages for Dubai construction projects. This combined approach ensures excavations stay stable and dry so the main construction can proceed on schedule.",
-  },
-  {
-    q: "How long does shoring installation take?",
-    a: "Shoring installation typically takes 3–7 days for a residential basement project and 1–3 weeks for larger commercial sites. Timeline depends on depth, soil conditions, and the shoring method used. Al Hadeeqa Contracting coordinates shoring installation with the broader excavation programme.",
-  },
-];
-
 // ─── EXCAVATION ───────────────────────────────────────────────────────────────
 export const excavationFAQs = [
   {
     q: "What excavation services does Al Hadeeqa provide?",
-    a: "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, underground shelter installation, and general earthworks. The company coordinates excavation with shoring and dewatering where required.",
+    a: "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, underground shelter installation, and general earthworks. In Sharjah and Ajman, excavation can be combined with shoring and dewatering.",
   },
   {
     q: "How deep can you excavate in Dubai?",
-    a: "Excavation depth in Dubai depends on soil conditions, groundwater level, and structural requirements. Residential basement projects typically go 3–5m deep. Underground shelter projects go 3–6m. Deeper excavations require shoring and dewatering. Al Hadeeqa Contracting conducts site assessments to determine the safest and most practical excavation approach.",
+    a: "Excavation depth in Dubai depends on soil conditions, groundwater level, and structural requirements. Residential basement projects typically go 3–5m deep. Underground shelter projects go 3–6m. Deeper excavations may need shoring and dewatering. Al Hadeeqa Contracting conducts site assessments to determine the safest and most practical excavation approach.",
   },
   {
     q: "Do you provide shoring for excavation in Dubai?",
-    a: "Yes, Al Hadeeqa Contracting provides shoring as part of its coordinated excavation service for projects that require lateral earth support. This includes sheet piling, soldier piles, and trench boxes depending on site conditions. Shoring and excavation are planned together to avoid delays and ensure site safety.",
+    a: "Not at present. Al Hadeeqa Contracting carries out shoring and dewatering in Sharjah and Ajman. In Dubai, it provides excavation, and its dewatering pumps are available to hire.",
   },
   {
     q: "What is the difference between open-cut excavation and shored excavation?",

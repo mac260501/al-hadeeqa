@@ -179,21 +179,6 @@ export const carportServiceSchema = serviceSchema({
   ],
 });
 
-export const dewateringServiceSchema = serviceSchema({
-  serviceType: "Dewatering Services",
-  name: "Construction Dewatering Services in Dubai & UAE",
-  description:
-    "Al Hadeeqa Contracting provides professional dewatering services for construction sites across Dubai and the UAE. Services include wellpoint systems, deepwell dewatering, and sump pumping for basements, foundations, and deep excavations.",
-  serviceUrl: `${BASE_URL}/services/dewatering`,
-  catalog: [
-    "Wellpoint Dewatering Systems",
-    "Deepwell Dewatering",
-    "Sump Pumping",
-    "Groundwater Management",
-    "Basement Dewatering",
-  ],
-});
-
 export const constructionServiceSchema = serviceSchema({
   serviceType: "General Contracting",
   name: "Construction & Remodeling in Dubai | Al Hadeeqa Contracting",
@@ -218,26 +203,11 @@ export const websiteSchema = {
 };
 
 // ─── ADDITIONAL SERVICE SCHEMAS ───────────────────────────────────────────────
-export const shoringServiceSchema = serviceSchema({
-  serviceType: "Shoring & Excavation Support",
-  name: "Shoring Services in Dubai | Al Hadeeqa Contracting",
-  description:
-    "Al Hadeeqa Contracting provides excavation shoring services for residential and commercial construction in Dubai. Services include sheet piling, soldier piles, and trench boxes coordinated with dewatering and excavation packages.",
-  serviceUrl: `${BASE_URL}/services/shoring`,
-  catalog: [
-    "Sheet Piling",
-    "Soldier Piles & Timber Lagging",
-    "Trench Boxes",
-    "Basement Shoring",
-    "Coordinated Dewatering & Shoring Packages",
-  ],
-});
-
 export const excavationServiceSchema = serviceSchema({
   serviceType: "Excavation Services",
   name: "Excavation Services in Dubai | Al Hadeeqa Contracting",
   description:
-    "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, and general earthworks. Coordinated with shoring and dewatering where required.",
+    "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, and general earthworks.",
   serviceUrl: `${BASE_URL}/services/excavation`,
   catalog: [
     "Foundation & Basement Excavation",
