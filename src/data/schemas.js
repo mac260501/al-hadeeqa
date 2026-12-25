@@ -183,7 +183,7 @@ export const constructionServiceSchema = serviceSchema({
   serviceType: "General Contracting",
   name: "Construction & Remodeling in Dubai | Al Hadeeqa Contracting",
   description:
-    "Al Hadeeqa Contracting delivers full-scope residential and commercial construction in Dubai. Services include villa extensions, interior fit-outs, remodeling, and complete build projects. 15+ years experience, ISO certified, 50+ crew.",
+    "Al Hadeeqa Contracting delivers full-scope residential and commercial construction in Dubai. Services include villa extensions, interior fit-outs, remodeling, and complete build projects. 35+ years on UAE sites, ISO certified, 50+ crew.",
   serviceUrl: `${BASE_URL}/services/construction`,
   catalog: [
     "Villa Construction & Extensions",

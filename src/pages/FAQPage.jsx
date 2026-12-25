@@ -152,7 +152,7 @@ export default function FAQPage() {
           <h1 style={S.h1}>Frequently Asked Questions</h1>
           <p style={S.lead}>
             Everything you need to know about Al Hadeeqa Contracting's services, pricing, timelines, permits, and
-            underground shelter specifications. Written by Al Hadeeqa Contracting — 15+ years of construction experience
+            underground shelter specifications. Written by Al Hadeeqa Contracting — 35+ years on UAE sites
             in Dubai.
           </p>
         </div>

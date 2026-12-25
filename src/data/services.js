@@ -6,11 +6,11 @@ export const SERVICES = [
     desc: "Full-scope residential and commercial construction. From villa extensions to complete fit-outs, we deliver precision builds that stand for decades.",
     heroDescription: "End-to-end residential and commercial construction delivered by one accountable contractor in Dubai.",
     metaTitle: "Villa Construction & Remodeling in Dubai | Al Hadeeqa",
-    metaDescription: "Full-scope villa construction, extensions & fit-outs in Dubai. 35+ years experience, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
+    metaDescription: "Full-scope villa construction, extensions & fit-outs in Dubai. 35+ years on UAE sites, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
     image: "/assets/images/services/construction.jpg",
     tags: ["Villa Construction", "Extensions", "Fit-Out", "Remodeling"],
     summary: [
-      "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With over 35 years of combined experience and 50+ in-house crew members, we handle new villa builds, extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor — no subcontracting chains.",
+      "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With 35+ years on UAE sites and 50+ in-house crew members, we handle new villa builds, extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor — no subcontracting chains.",
       "Whether the brief is a full new build, an additional floor, or a complete internal renovation, the approach is the same: disciplined site management, properly sequenced trades, and durable workmanship. We coordinate structural works, MEP, finishes, and authority approvals in-house so timelines stay clean and communication stays direct.",
     ],
     inclusions: [
@@ -68,8 +68,8 @@ export const SERVICES = [
     trustHeading: "Why use a single contractor for your build?",
     trustPoints: [
       {
-        title: "35+ years of UAE construction experience",
-        body: "Al Hadeeqa was founded by Engr. Muhammad Ashraf Jan, who has been working in UAE construction since the 1990s. The company has delivered 500+ projects across Dubai, Abu Dhabi, Sharjah, and Ajman.",
+        title: "35+ years on UAE sites",
+        body: "Al Hadeeqa was founded by Engr. Muhammad Ashraf Jan, who has been working in UAE construction since the 1990s. The company has delivered 500+ projects across Dubai, Sharjah, and Ajman.",
       },
       {
         title: "50+ in-house crew — no subcontracting",
@@ -126,11 +126,11 @@ export const SERVICES = [
     desc: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems built to last 10–25 years.",
     heroDescription: "Al Hadeeqa delivers construction-grade waterproofing for villas, basements, wet areas, and metal roofs across Dubai. Systems built to last 10–25 years — not just until the next rain.",
     metaTitle: "Waterproofing Dubai | Al Hadeeqa Contracting",
-    metaDescription: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems with 10-year warranty. Free inspection. Al Hadeeqa Contracting — 35+ years in UAE.",
+    metaDescription: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems with 10-year warranty. Free inspection. Al Hadeeqa Contracting — 35+ years on UAE sites.",
     image: "/assets/images/services/waterproofing.jpg",
     tags: ["Villa Roofs", "Basements", "Wet Areas", "Metal Roofs", "10-Year Warranty"],
     summary: [
-      "Most waterproofing companies apply surface treatments. Al Hadeeqa is a licensed construction contractor with 35+ years in the UAE. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
+      "Most waterproofing companies apply surface treatments. Al Hadeeqa is a licensed construction contractor with 35+ years on UAE sites. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
       "Our service covers all four primary waterproofing needs: villa flat roofs, basement and below-slab systems, bathroom and wet area tanking, and metal roof sealing. One company, one warranty, done properly.",
     ],
     inclusions: [
@@ -209,7 +209,7 @@ export const SERVICES = [
     trustPoints: [
       {
         title: "We understand structure, not just coatings",
-        body: "Most waterproofing companies apply surface treatments. We're a licensed construction contractor with 35+ years in the UAE. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
+        body: "Most waterproofing companies apply surface treatments. We're a licensed construction contractor with 35+ years on UAE sites. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
       },
       {
         title: "One team, no subcontracting",
@@ -819,7 +819,7 @@ export const SERVICES = [
     desc: "Planned and reactive maintenance for residential and commercial properties. Painting, repairs, fixture replacement, and day-to-day upkeep handled by one trusted team.",
     heroDescription: "Reliable maintenance support for owners who want one contractor handling recurring property issues and upkeep.",
     metaTitle: "Building Maintenance Services in Dubai | Al Hadeeqa Contracting",
-    metaDescription: "Villa & commercial property maintenance in Dubai. Painting, repairs, waterproofing upkeep, annual contracts. Responds within 2 hrs. Al Hadeeqa — 35+ years in UAE.",
+    metaDescription: "Villa & commercial property maintenance in Dubai. Painting, repairs, waterproofing upkeep, annual contracts. Responds within 2 hrs. Al Hadeeqa — 35+ years on UAE sites.",
     image: "/assets/images/fleet/service-van.jpg",
     tags: ["Annual Contracts", "Painting", "Repairs", "Handyman Services"],
     summary: [

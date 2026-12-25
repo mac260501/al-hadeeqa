@@ -6,7 +6,7 @@ export const generalFAQs = [
   },
   {
     q: "Where is Al Hadeeqa Contracting located?",
-    a: "Al Hadeeqa Contracting is located at Office 404, PTC Building, Al Qusais Industrial First, Dubai, UAE. The company has served residential and commercial clients across Dubai, Abu Dhabi, Sharjah, and Ajman since 2009.",
+    a: "Al Hadeeqa Contracting is located at Office 404, PTC Building, Al Qusais Industrial First, Dubai, UAE. The company has served residential and commercial clients across Dubai, Sharjah, and Ajman since 2009.",
   },
   {
     q: "Is Al Hadeeqa Contracting licensed in Dubai?",
@@ -18,11 +18,11 @@ export const generalFAQs = [
   },
   {
     q: "How long has Al Hadeeqa Contracting been operating?",
-    a: "Al Hadeeqa Contracting was founded in 2009 by Engr. Muhammad Ashraf Jan, who has been working in the UAE construction market since the 1990s. The company has over 35 years of combined experience and 500+ completed projects across Dubai and the UAE.",
+    a: "Al Hadeeqa Contracting was founded in 2009 by Engr. Muhammad Ashraf Jan, who has been working in the UAE construction market since the 1990s. The company has 35+ years on UAE sites and 500+ completed projects.",
   },
   {
     q: "Does Al Hadeeqa work outside Dubai?",
-    a: "Yes, Al Hadeeqa Contracting serves clients across the UAE including Abu Dhabi, Sharjah, and Ajman. The company's Ajman facility manufactures precast underground shelters for delivery and installation anywhere in the UAE.",
+    a: "Yes, Al Hadeeqa Contracting also works in Sharjah and Ajman. The company's Ajman facility manufactures precast underground shelters for delivery and installation in Dubai, Sharjah, and Ajman.",
   },
   {
     q: "How do I get a quote from Al Hadeeqa Contracting?",
