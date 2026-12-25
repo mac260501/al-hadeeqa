@@ -31,6 +31,7 @@ Netlify builds and publishes **`main` straight to the live site**. Work on a bra
 |---|---|
 | `/` | `pages/HomePage.jsx` |
 | `/services` | `pages/ServicesPage.jsx` |
+| `/services/construction`, `/services/g1-buildings`, `/services/dewatering-shoring`, `/services/epoxy-flooring`, `/services/doors` | a page of their own in `pages/` |
 | `/services/<id>` | `pages/ServiceLandingPage.jsx`, content from `data/services.js` |
 | `/rentals` | `pages/RentalsPage.jsx` |
 | `/rentals/<id>` | `pages/EquipmentFleetPage.jsx`, content from `data/equipmentCategories.js` |
@@ -47,20 +48,26 @@ A new route goes in `src/routes.js` and `src/App.jsx`, and in `reactSnap.include
 ```
 src/
   App.jsx       picks the page for the current URL and wraps it in the layout
-  routes.js     URL matching and page titles
+  routes.js     URL matching
   components/   header, footer, contact forms, icons
-  sections/     blocks that pages are assembled from
+  diagrams/     the two drawings, inlined as SVG
+  sections/     blocks that pages are assembled from (Heroes, Blocks and ContactBlock are the refreshed set)
   pages/        one file per page
   data/         services, equipment, projects, FAQs, schema.org data
   constants/    contact.js: the phone number and WhatsApp links
-  hooks/        page meta tags, scroll helpers
-  styles/       shared style objects and App.css
+  hooks/        page titles, meta tags and search data (usePageMeta), scroll helpers
+  utils/        enquiry.js builds and sends the WhatsApp messages from every form
+  styles/       tokens.js (colours, type), older shared styles and App.css
 public/
   assets/       images, PDFs and videos (see ASSETS.md)
   _redirects    Netlify redirects
 ```
 
 The phone number for the React pages is set in `src/constants/contact.js`. The static files in `public/` carry their own copies.
+
+## Information still to come
+
+`src/data/PLACEHOLDERS.md` lists every empty field that is hidden until Jan supplies it, and where to fill it in.
 
 ## Add a project photo
 

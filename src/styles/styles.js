@@ -781,7 +781,6 @@ export const styles = {
   projectLabel: { color: "#fff", fontSize: 15, fontWeight: 500, letterSpacing: "0.04em" },
 
   contactSection: { background: "#0f1f12", position: "relative", overflow: "hidden" },
-  contactPageSection: { paddingTop: 104 },
   contactBg: {
     position: "absolute",
     top: 0, right: 0, bottom: 0, left: 0,
@@ -800,6 +799,7 @@ export const styles = {
   formGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 14 },
   input: {
     width: "100%",
+    boxSizing: "border-box",
     padding: "13px 16px",
     border: `1px solid ${GREEN_BORDER}`,
     background: "#f4f8f5",
@@ -821,7 +821,7 @@ export const styles = {
     justifyContent: "center",
     padding: 20,
   },
-  modalBox: { background: "#fff", padding: "40px 36px", maxWidth: 480, width: "100%", position: "relative" },
+  modalBox: { background: "#fff", padding: "40px 36px", maxWidth: 480, width: "100%", boxSizing: "border-box", position: "relative" },
   modalClose: { position: "absolute", top: 16, right: 16, background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "#6b876f" },
   modalEyebrow: { fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: GREEN, marginBottom: 8 },
   modalTitle: { fontFamily: "'Cormorant Garamond', serif", fontSize: 30, fontWeight: 700, marginBottom: 8 },

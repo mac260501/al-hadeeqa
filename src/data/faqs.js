@@ -2,11 +2,11 @@
 export const generalFAQs = [
   {
     q: "What services does Al Hadeeqa Contracting offer?",
-    a: "Al Hadeeqa Contracting offers pergola construction, carport construction, dewatering, excavation, shoring, demolition, glass rooms, roof waterproofing, and general construction in Dubai. The company also builds underground shelters (bunkers) starting from AED 100,000 and The Vault, an underground luxury residence from AED 5,000,000.",
+    a: "Al Hadeeqa Contracting offers villa and general construction, pergolas, carports, excavation, demolition, glass rooms, and roof waterproofing in Dubai. Dewatering and shoring are carried out in Sharjah and Ajman. The company also builds underground shelters (bunkers) starting from AED 100,000 and The Vault, an underground luxury residence from AED 5,000,000.",
   },
   {
     q: "Where is Al Hadeeqa Contracting located?",
-    a: "Al Hadeeqa Contracting is located at Office 404, PTC Building, Al Qusais Industrial First, Dubai, UAE. The company has served residential and commercial clients across Dubai, Abu Dhabi, Sharjah, and Ajman since 2009.",
+    a: "Al Hadeeqa Contracting is located at Office 404, PTC Building, Al Qusais Industrial First, Dubai, UAE. The company has served residential and commercial clients across Dubai, Sharjah, and Ajman since 2009.",
   },
   {
     q: "Is Al Hadeeqa Contracting licensed in Dubai?",
@@ -18,11 +18,11 @@ export const generalFAQs = [
   },
   {
     q: "How long has Al Hadeeqa Contracting been operating?",
-    a: "Al Hadeeqa Contracting was founded in 2009 by Engr. Muhammad Ashraf Jan, who has been working in the UAE construction market since the 1990s. The company has over 35 years of combined experience and 500+ completed projects across Dubai and the UAE.",
+    a: "Al Hadeeqa Contracting was founded in 2009 by Engr. Muhammad Ashraf Jan, who has been working in the UAE construction market since the 1990s. The company has 35+ years on UAE sites and 500+ completed projects.",
   },
   {
     q: "Does Al Hadeeqa work outside Dubai?",
-    a: "Yes, Al Hadeeqa Contracting serves clients across the UAE including Abu Dhabi, Sharjah, and Ajman. The company's Ajman facility manufactures precast underground shelters for delivery and installation anywhere in the UAE.",
+    a: "Yes, Al Hadeeqa Contracting also works in Sharjah and Ajman. The company's Ajman facility manufactures precast underground shelters for delivery and installation in Dubai, Sharjah, and Ajman.",
   },
   {
     q: "How do I get a quote from Al Hadeeqa Contracting?",
@@ -30,7 +30,7 @@ export const generalFAQs = [
   },
   {
     q: "Does Al Hadeeqa offer free site assessments?",
-    a: "Yes, Al Hadeeqa Contracting provides free site assessments for all projects including pergolas, carports, dewatering, and underground shelters. Contact the team via WhatsApp at +971 54 554 6341 to schedule a visit.",
+    a: "Yes, Al Hadeeqa Contracting provides free site assessments for all projects including pergolas, carports, underground shelters, and dewatering in Sharjah and Ajman. Contact the team via WhatsApp at +971 54 554 6341 to schedule a visit.",
   },
 ];
 
@@ -105,16 +105,16 @@ export const dewateringFAQs = [
     a: "Dewatering in construction is the process of removing or controlling groundwater from an excavation or construction site. It keeps the working area dry, stable, and safe during foundation, basement, and underground works. Common methods include wellpoint systems, deepwell dewatering, and sump pumping.",
   },
   {
-    q: "How much does dewatering cost in Dubai?",
-    a: "Dewatering costs in Dubai vary based on site depth, soil conditions, groundwater levels, and project duration. Residential dewatering projects typically range from AED 15,000 to AED 80,000. Large commercial or deep excavation projects can cost significantly more. Al Hadeeqa Contracting provides site-specific dewatering assessments and quotes.",
+    q: "How much does dewatering cost in Sharjah and Ajman?",
+    a: "The cost depends on the depth of the excavation, soil conditions, groundwater level and how long the pumps need to run. Al Hadeeqa Contracting assesses the site first and then gives a quote for that site.",
   },
   {
     q: "When is dewatering required on a construction site?",
-    a: "Dewatering is required when excavation depth reaches groundwater levels, which in Dubai commonly occurs at 1.5–3m below ground surface in coastal and low-lying areas. It is also required when soil instability from water poses a safety risk or when basement construction requires a consistently dry working environment.",
+    a: "Dewatering is required when an excavation goes below the groundwater level, which is often close to the surface in coastal and low-lying areas. It is also required when soil instability from water poses a safety risk or when basement construction requires a consistently dry working environment.",
   },
   {
     q: "What dewatering methods does Al Hadeeqa use?",
-    a: "Al Hadeeqa Contracting uses wellpoint dewatering (shallow systems for depths up to 6m), deepwell dewatering (for deeper excavations), and sump pumping (reactive removal of water entering the excavation). The appropriate method depends on site depth, soil permeability, and groundwater pressure.",
+    a: "In Sharjah and Ajman, Al Hadeeqa Contracting uses wellpoint dewatering (shallow systems for depths up to 6m), deepwell dewatering (for deeper excavations), and sump pumping (reactive removal of water entering the excavation). The appropriate method depends on site depth, soil permeability, and groundwater pressure.",
   },
   {
     q: "How long does a dewatering project take?",
@@ -122,7 +122,7 @@ export const dewateringFAQs = [
   },
   {
     q: "Does Al Hadeeqa provide dewatering for residential projects?",
-    a: "Yes, Al Hadeeqa Contracting provides dewatering services for residential projects including villa basements, swimming pool excavations, and foundation works. The company manages dewatering as part of a coordinated enabling works package alongside excavation and shoring.",
+    a: "Yes, in Sharjah and Ajman. This includes villa basements, swimming pool excavations, and foundation works, planned together with excavation and shoring. In Dubai, Al Hadeeqa Contracting's dewatering pumps are available to hire.",
   },
 ];
 
@@ -206,43 +206,19 @@ export const vaultFAQs = [
   },
 ];
 
-// ─── SHORING ──────────────────────────────────────────────────────────────────
-export const shoringFAQs = [
-  {
-    q: "What is shoring in construction?",
-    a: "Shoring is a temporary or permanent support system used to stabilise an excavation, trench, or adjacent structure during construction. In Dubai, shoring is commonly required for basement construction, underground shelter installation, and deep foundation works where soil conditions or proximity to neighbouring structures require lateral support.",
-  },
-  {
-    q: "When is shoring required in Dubai?",
-    a: "Shoring is required in Dubai when excavation depth exceeds safe open-cut limits — typically beyond 1.5–2m in loose or granular soils. It is also required when excavating close to existing structures, boundary walls, or roads. Dubai Municipality and DEWA require shoring plans as part of building permit submissions for basement and deep excavation projects.",
-  },
-  {
-    q: "What shoring methods does Al Hadeeqa use?",
-    a: "Al Hadeeqa Contracting uses sheet piling, soldier piles with timber lagging, and trench boxes depending on depth, soil conditions, and site access. For urban Dubai projects with tight boundaries, sheet piling is the most common method as it minimises soil disturbance and provides immediate lateral support.",
-  },
-  {
-    q: "Does shoring work alongside dewatering?",
-    a: "Yes. Shoring and dewatering are complementary enabling works that are best planned together. Al Hadeeqa Contracting provides coordinated shoring and dewatering packages for Dubai construction projects. This combined approach ensures excavations stay stable and dry so the main construction can proceed on schedule.",
-  },
-  {
-    q: "How long does shoring installation take?",
-    a: "Shoring installation typically takes 3–7 days for a residential basement project and 1–3 weeks for larger commercial sites. Timeline depends on depth, soil conditions, and the shoring method used. Al Hadeeqa Contracting coordinates shoring installation with the broader excavation programme.",
-  },
-];
-
 // ─── EXCAVATION ───────────────────────────────────────────────────────────────
 export const excavationFAQs = [
   {
     q: "What excavation services does Al Hadeeqa provide?",
-    a: "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, underground shelter installation, and general earthworks. The company coordinates excavation with shoring and dewatering where required.",
+    a: "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, underground shelter installation, and general earthworks. In Sharjah and Ajman, excavation can be combined with shoring and dewatering.",
   },
   {
     q: "How deep can you excavate in Dubai?",
-    a: "Excavation depth in Dubai depends on soil conditions, groundwater level, and structural requirements. Residential basement projects typically go 3–5m deep. Underground shelter projects go 3–6m. Deeper excavations require shoring and dewatering. Al Hadeeqa Contracting conducts site assessments to determine the safest and most practical excavation approach.",
+    a: "Excavation depth in Dubai depends on soil conditions, groundwater level, and structural requirements. Residential basement projects typically go 3–5m deep. Underground shelter projects go 3–6m. Deeper excavations may need shoring and dewatering. Al Hadeeqa Contracting conducts site assessments to determine the safest and most practical excavation approach.",
   },
   {
     q: "Do you provide shoring for excavation in Dubai?",
-    a: "Yes, Al Hadeeqa Contracting provides shoring as part of its coordinated excavation service for projects that require lateral earth support. This includes sheet piling, soldier piles, and trench boxes depending on site conditions. Shoring and excavation are planned together to avoid delays and ensure site safety.",
+    a: "Not at present. Al Hadeeqa Contracting carries out shoring and dewatering in Sharjah and Ajman. In Dubai, it provides excavation, and its dewatering pumps are available to hire.",
   },
   {
     q: "What is the difference between open-cut excavation and shored excavation?",
@@ -388,6 +364,111 @@ export const constructionFAQs = [
     q: "Is Al Hadeeqa licensed for construction in Dubai?",
     a: "Yes, Al Hadeeqa Contracting Co. L.L.C is a Dubai Municipality licensed contractor, registration number 1064775. The company is ISO 9001:2015 certified for quality management, ISO 14001:2015 for environmental management, and OHSAS 18001:2007 for health and safety. All construction works are carried out under the appropriate permits.",
   },
+];
+
+// ─── REFRESHED SERVICE PAGES ──────────────────────────────────────────────────
+// An empty answer hides the question on the page and in its FAQ schema until
+// the answer is confirmed. See PLACEHOLDERS.md.
+export const villaFAQs = [
+  {
+    q: "Do you handle Dubai Municipality approvals?",
+    a: "Yes. We prepare and submit the drawing packages for Dubai Municipality, DEWA and the other authorities as part of the build, so you do not need to manage separate consultants.",
+  },
+  {
+    q: "Is any of the work subcontracted?",
+    a: "Only two items. Interior doors and car lifts come through specialist partners. Everything else is carried out by Al Hadeeqa's own crew, and we stay your one point of contact throughout.",
+  },
+  {
+    q: "When do I have to decide on a safe room, car lift or pool?",
+    a: "Before the foundation design is finalised. Each one changes the excavation and the structure, which is why they cost far less at this stage than as a later addition.",
+  },
+  { q: "Can you build from my own architect's drawings?", a: "" },
+  { q: "How much does it cost to build a villa in Dubai?", a: "" },
+];
+
+export const g1FAQs = [
+  {
+    q: "What does G+1 mean?",
+    a: "Ground floor plus one upper floor. It is the usual format for townhouses, small apartment and retail blocks, and showrooms with offices above.",
+  },
+  {
+    q: "Do you handle the approvals?",
+    a: "Yes. We prepare and submit the drawing packages for Dubai Municipality, DEWA and the other authorities as part of the build.",
+  },
+  {
+    q: "Can the ground floor be commercial and the first floor residential?",
+    a: "That depends on the zoning of the plot. We check it during the site assessment, before any design money is spent.",
+  },
+  { q: "How long does a G+1 take to build?", a: "" },
+  { q: "How is a G+1 priced?", a: "" },
+];
+
+export const rentalFAQs = [
+  {
+    q: "Do you supply an operator?",
+    a: "Yes. Hire with an operator is available on every machine. Hire without one is for contractors who have their own licensed operators.",
+  },
+  { q: "Can I hire for a single day?", a: "Yes. Machines are hired by the day, the week or the month." },
+  { q: "Do you deliver to site?", a: "Yes. Delivery and collection anywhere in Dubai are included in the rate." },
+  { q: "Are the machines yours?", a: "Yes. Everything listed is owned and maintained by Al Hadeeqa and used on our own sites." },
+  { q: "How much does it cost to hire an excavator in Dubai?", a: "" },
+];
+
+export const dewateringShoringFAQs = [
+  {
+    q: "Do you offer dewatering and shoring in Dubai?",
+    a: "Not at present. Both are carried out in Sharjah and Ajman. In Dubai, our dewatering pumps are available to hire, with or without an operator.",
+  },
+  {
+    q: "When does an excavation need dewatering?",
+    a: "Whenever it goes below the water table. Near the coast, groundwater is often only a few metres below the surface, so most basements and pools need it.",
+  },
+  {
+    q: "How long do the pumps run?",
+    a: "Continuously, for as long as the excavation is open. The systems are generator-backed so that a power cut does not flood the dig.",
+  },
+  { q: "Do you handle the discharge permits?", a: "" },
+  {
+    q: "Can you take on the excavation as well?",
+    a: "Yes. Excavation, dewatering and shoring are usually priced as one enabling package, with our own plant and operators.",
+  },
+];
+
+export const epoxyFAQs = [
+  {
+    q: "How soon can I use the floor?",
+    a: "Most systems take foot traffic the next day and vehicles after about a week. We confirm the exact times for your system and the time of year before we start.",
+  },
+  {
+    q: "Will hot tyres lift it?",
+    a: "Not on a slab that has been ground and primed properly. Hot-tyre pickup is nearly always a preparation problem, which is why we grind every floor.",
+  },
+  {
+    q: "Can epoxy go over tiles or an old painted floor?",
+    a: "Usually, after grinding. We test the adhesion of the existing surface first and tell you plainly if it has to come off.",
+  },
+  {
+    q: "Does it cope with Dubai heat and sun?",
+    a: "Indoors, yes. For areas in direct sun we finish with a UV-stable polyurethane topcoat, because standard epoxy yellows outdoors.",
+  },
+  { q: "How is it cleaned?", a: "A dust mop and a neutral cleaner. There is no waxing or polishing." },
+];
+
+export const doorFAQs = [
+  {
+    q: "What is a WPC door?",
+    a: "WPC stands for wood-plastic composite: wood fibre bound with polymer and formed into a solid door. It looks and feels like timber but does not absorb water, swell or attract termites.",
+  },
+  {
+    q: "Can they be used in bathrooms?",
+    a: "Yes. Bathrooms and kitchens are where they make the most sense, because the door is not affected by water or steam.",
+  },
+  {
+    q: "Can you match my existing doors or make unusual sizes?",
+    a: "Doors are made to your opening sizes, including arched tops and double doors. Bring a photo of what you have and we will show you the closest finishes.",
+  },
+  { q: "Do you supply only, or supply and fit?", a: "" },
+  { q: "How long does an order take?", a: "" },
 ];
 
 // ─── ALL FAQs COMBINED ────────────────────────────────────────────────────────

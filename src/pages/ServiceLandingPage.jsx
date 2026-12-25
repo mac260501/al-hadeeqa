@@ -21,7 +21,7 @@ export default function ServiceLandingPage({ service, onContact }) {
 
   const meta = usePageMeta({
     title: service.metaTitle || `${service.title} in Dubai | Al Hadeeqa Contracting — ${service.subtitle}`,
-    description: service.metaDescription || `${service.heroDescription} Al Hadeeqa Contracting — established 2009, ISO 9001 certified, 50+ crew, 15+ years experience in Dubai. Free site assessment.`,
+    description: service.metaDescription || `${service.heroDescription} Al Hadeeqa Contracting — established 2009, ISO 9001 certified, 50+ crew, 35+ years on UAE sites. Free site assessment.`,
     canonical: serviceUrl,
     ogImage: service.image ? `https://alhadeeqacontracting.com${service.image}` : undefined,
     schemas: [

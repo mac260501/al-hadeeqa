@@ -6,11 +6,11 @@ export const SERVICES = [
     desc: "Full-scope residential and commercial construction. From villa extensions to complete fit-outs, we deliver precision builds that stand for decades.",
     heroDescription: "End-to-end residential and commercial construction delivered by one accountable contractor in Dubai.",
     metaTitle: "Villa Construction & Remodeling in Dubai | Al Hadeeqa",
-    metaDescription: "Full-scope villa construction, extensions & fit-outs in Dubai. 35+ years experience, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
+    metaDescription: "Full-scope villa construction, extensions & fit-outs in Dubai. 35+ years on UAE sites, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
     image: "/assets/images/services/construction.jpg",
     tags: ["Villa Construction", "Extensions", "Fit-Out", "Remodeling"],
     summary: [
-      "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With over 35 years of combined experience and 50+ in-house crew members, we handle new villa builds, extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor — no subcontracting chains.",
+      "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With 35+ years on UAE sites and 50+ in-house crew members, we handle new villa builds, extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor — no subcontracting chains.",
       "Whether the brief is a full new build, an additional floor, or a complete internal renovation, the approach is the same: disciplined site management, properly sequenced trades, and durable workmanship. We coordinate structural works, MEP, finishes, and authority approvals in-house so timelines stay clean and communication stays direct.",
     ],
     inclusions: [
@@ -56,25 +56,24 @@ export const SERVICES = [
       {
         title: "Basement Conversions",
         eyebrow: "Turn unused space into valuable floor area.",
-        description: "Basement conversions require careful coordination of excavation, shoring, waterproofing, and structural works. Because Al Hadeeqa provides all four in-house, the sequencing is controlled from the start — which reduces surprises and keeps the project on programme.",
+        description: "Basement conversions require careful coordination of excavation, waterproofing, and structural works. Because Al Hadeeqa provides all three in-house, the sequencing is controlled from the start — which reduces surprises and keeps the project on programme.",
         bullets: [
           "New basement excavation and structural works",
           "Conversion of existing basements to habitable use",
           "Waterproofing and drainage integrated from day one",
-          "Combined shoring and dewatering where required",
         ],
-        bestFor: "Villa owners wanting additional liveable space, projects requiring below-grade construction, or clients who want dewatering, shoring, and build managed by one team.",
+        bestFor: "Villa owners wanting additional liveable space, projects requiring below-grade construction, or clients who want the dig and the build managed by one team.",
       },
     ],
     trustHeading: "Why use a single contractor for your build?",
     trustPoints: [
       {
-        title: "35+ years of UAE construction experience",
-        body: "Al Hadeeqa was founded by Engr. Muhammad Ashraf Jan, who has been working in UAE construction since the 1990s. The company has delivered 500+ projects across Dubai, Abu Dhabi, Sharjah, and Ajman.",
+        title: "35+ years on UAE sites",
+        body: "Al Hadeeqa was founded by Engr. Muhammad Ashraf Jan, who has been working in UAE construction since the 1990s. The company has delivered 500+ projects across Dubai, Sharjah, and Ajman.",
       },
       {
-        title: "50+ in-house crew — no subcontracting",
-        body: "Every trade on your project is carried out by Al Hadeeqa's own licensed team. The people who quote are the people who build. No middlemen, no finger-pointing when something needs fixing.",
+        title: "50+ in-house crew",
+        body: "Your project is run and built by Al Hadeeqa's own licensed team, with one point of contact throughout.",
       },
       {
         title: "ISO certified and Dubai Municipality licensed",
@@ -110,121 +109,15 @@ export const SERVICES = [
     ],
     relatedIds: ["glassrooms", "waterproofing", "maintenance"],
   },
+  // Used for related cards and the enquiry form. The page itself is DewateringShoringPage.
   {
-    id: "shoring",
-    title: "Shoring",
-    subtitle: "Excavation support engineered for stability",
-    desc: "Excavation support systems that stabilize open cuts and basement works safely. We coordinate shoring with dewatering and excavation so structural support is in place before the heavy work begins.",
-    heroDescription: "Excavation support solutions that stabilize the dig, protect adjacent conditions, and prepare the site for safe progress.",
-    metaTitle: "Shoring & Earth Retention in Dubai | Al Hadeeqa",
-    metaDescription: "Sheet piling, soldier piles & shoring systems for deep excavations in Dubai. Combined shoring, dewatering & excavation from one contractor. Free site assessment.",
+    id: "dewatering-shoring",
+    title: "Dewatering & Shoring",
+    subtitle: "Sharjah and Ajman",
+    desc: "Groundwater control and excavation support in Sharjah and Ajman. Wellpoint, deep well and sump pumping, with sheet piling and retaining systems.",
     image: "/assets/images/services/shoring.jpeg",
-    gallery: [
-      "/assets/images/rentals/shoring-1.webp",
-      "/assets/images/rentals/shoring-2.webp",
-      "/assets/images/rentals/shoring-3.webp",
-    ],
-    tags: ["Sheet Piling", "Retaining Systems", "Basement Support", "Excavation Safety"],
-    summary: [
-      "In Dubai's urban environment, any excavation deeper than 1.5–2m in granular soils — or any dig close to an adjacent structure — requires a properly engineered shoring system. Without it, walls collapse, neighbouring buildings settle, and utility lines shift. Shoring is not a precaution; it is a safety and legal requirement.",
-      "Al Hadeeqa provides shoring as part of a coordinated enabling package alongside dewatering and excavation. Planning all three together — rather than sourcing them separately — is what keeps sites stable, dry, and on programme throughout the groundworks phase.",
-    ],
-    inclusions: [
-      "Sheet piling installation and extraction",
-      "Soldier pile and timber lagging systems",
-      "Trench box systems for utility works",
-      "Shotcrete wall installation",
-      "Structural engineer coordination and monitoring",
-      "Combined shoring, dewatering, and excavation packages",
-    ],
-    idealFor: [
-      "Basement construction requiring vertical cut support",
-      "Excavations adjacent to existing villa boundary walls or buildings",
-      "Underground shelter and swimming pool construction",
-      "Urban sites where open-cut excavation is not viable",
-    ],
-    serviceCardsHeading: "Shoring methods we use.",
-    serviceCards: [
-      {
-        title: "Sheet Piling",
-        eyebrow: "The most common method for urban Dubai sites.",
-        description: "Steel sheet piles are driven into the ground to create an interlocking retaining wall before excavation begins. This method is ideal for sites with constrained boundaries, high water tables, and adjacent structures. Piles can be extracted and reused after construction, or left in place as permanent retention.",
-        bullets: [
-          "Vibratory hammer installation",
-          "Suitable for sandy and silty soils typical of Dubai",
-          "Can be used alongside dewatering systems",
-          "Works well in coastal and high water table areas",
-        ],
-        bestFor: "Basement construction, underground shelter installation, and any excavation within 3m of a neighbouring structure or boundary wall.",
-      },
-      {
-        title: "Soldier Piles & Timber Lagging",
-        eyebrow: "Flexible support for varied site conditions.",
-        description: "Steel H-piles are drilled or driven at regular intervals, with horizontal timber planks (lagging) inserted between them as excavation proceeds. This method offers flexibility for sites with variable soil conditions or where sheet piling access is restricted.",
-        bullets: [
-          "Suitable for sites with obstructions at depth",
-          "Flexible panel-by-panel installation as dig proceeds",
-          "Lower noise than vibratory piling on sensitive sites",
-          "Can be combined with ground anchors for additional support",
-        ],
-        bestFor: "Sites with mixed soil conditions, restricted access for piling equipment, or where step-by-step installation is preferred.",
-      },
-      {
-        title: "Combined Shoring & Dewatering",
-        eyebrow: "One team for both — cleaner sequencing, fewer surprises.",
-        description: "Shoring and dewatering work best when planned together. Al Hadeeqa provides both services in-house, which means groundwater drawdown and lateral earth support are designed to complement each other. This prevents the coordination gaps that commonly cause delays when the two services are sourced separately.",
-        bullets: [
-          "Integrated shoring and wellpoint dewatering",
-          "Single programme for all enabling groundworks",
-          "Dewatering started before shoring to reduce groundwater pressure",
-          "Continuous coordination between shoring and excavation crews",
-        ],
-        bestFor: "Basement and underground shelter projects in coastal Dubai zones (Jumeirah, Palm, Marina) where both groundwater and lateral earth support must be managed simultaneously.",
-      },
-    ],
-    trustHeading: "Why one contractor for shoring and dewatering matters.",
-    trustPoints: [
-      {
-        title: "Shoring and dewatering planned as one package",
-        body: "Most shoring problems are water problems. Al Hadeeqa designs both systems together — groundwater drawdown reduces soil pressure on the shoring, which means lighter, faster, and more cost-effective retention. Separate contractors don't do this.",
-      },
-      {
-        title: "In-house equipment and operators",
-        body: "We own our piling and dewatering equipment and operate it with trained crews. No third-party plant hire delays, no unfamiliar equipment on your site.",
-      },
-      {
-        title: "Structural engineer coordination included",
-        body: "Shoring designs are reviewed and approved by a qualified structural engineer. We manage the coordination as part of the project scope — not as an add-on you need to procure separately.",
-      },
-      {
-        title: "Combined with excavation for single mobilisation",
-        body: "Shoring, dewatering, and excavation in one package means one mobilisation, one programme, and one point of contact. Less coordination, less downtime between phases.",
-      },
-    ],
-    processHeading: "From site assessment to safe excavation.",
-    processSteps: [
-      {
-        number: "01",
-        title: "Site Assessment",
-        body: "We assess excavation depth, proximity to existing structures, soil conditions, and groundwater level to determine the appropriate shoring method and whether dewatering is required.",
-      },
-      {
-        number: "02",
-        title: "Design & Engineering",
-        body: "Shoring layout and structural calculations are prepared and reviewed. We coordinate with the structural engineer and prepare any drawings required for authority submission.",
-      },
-      {
-        number: "03",
-        title: "Installation",
-        body: "Sheet piles or soldier piles are installed before excavation begins. Dewatering system is set up in parallel. The sequence is controlled so the site is stable and dry before any open dig.",
-      },
-      {
-        number: "04",
-        title: "Monitor & Handover",
-        body: "Shoring is monitored throughout the excavation phase. Once the structure is complete and backfilled, temporary piles are extracted if specified. Site is handed over ready for next phase.",
-      },
-    ],
-    relatedIds: ["dewatering", "excavation", "demolition"],
+    tags: ["Sharjah", "Ajman", "Groundwater Control", "Excavation Support"],
+    relatedIds: ["excavation", "demolition", "construction"],
   },
   {
     id: "waterproofing",
@@ -233,11 +126,11 @@ export const SERVICES = [
     desc: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems built to last 10–25 years.",
     heroDescription: "Al Hadeeqa delivers construction-grade waterproofing for villas, basements, wet areas, and metal roofs across Dubai. Systems built to last 10–25 years — not just until the next rain.",
     metaTitle: "Waterproofing Dubai | Al Hadeeqa Contracting",
-    metaDescription: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems with 10-year warranty. Free inspection. Al Hadeeqa Contracting — 35+ years in UAE.",
+    metaDescription: "Villa roof, basement, bathroom & metal roof waterproofing in Dubai. Construction-grade systems with 10-year warranty. Free inspection. Al Hadeeqa Contracting — 35+ years on UAE sites.",
     image: "/assets/images/services/waterproofing.jpg",
     tags: ["Villa Roofs", "Basements", "Wet Areas", "Metal Roofs", "10-Year Warranty"],
     summary: [
-      "Most waterproofing companies apply surface treatments. Al Hadeeqa is a licensed construction contractor with 35+ years in the UAE. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
+      "Most waterproofing companies apply surface treatments. Al Hadeeqa is a licensed construction contractor with 35+ years on UAE sites. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
       "Our service covers all four primary waterproofing needs: villa flat roofs, basement and below-slab systems, bathroom and wet area tanking, and metal roof sealing. One company, one warranty, done properly.",
     ],
     inclusions: [
@@ -316,7 +209,7 @@ export const SERVICES = [
     trustPoints: [
       {
         title: "We understand structure, not just coatings",
-        body: "Most waterproofing companies apply surface treatments. We're a licensed construction contractor with 35+ years in the UAE. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
+        body: "Most waterproofing companies apply surface treatments. We're a licensed construction contractor with 35+ years on UAE sites. We understand concrete, steel, drainage, and structural movement — so we fix the cause, not just the symptom.",
       },
       {
         title: "One team, no subcontracting",
@@ -368,12 +261,12 @@ export const SERVICES = [
     desc: "Controlled excavation for foundations, basements, utilities, and civil works. Our experienced operators handle complex sites with precision and disciplined safety protocols.",
     heroDescription: "Controlled excavation works that prepare the ground properly for structure, utilities, and next-stage construction.",
     metaTitle: "Excavation Services in Dubai | Foundation & Basement | Al Hadeeqa",
-    metaDescription: "Foundation, basement & utility excavation in Dubai. In-house operators and equipment, combined with shoring & dewatering. ISO certified. Free site assessment.",
+    metaDescription: "Foundation, basement & utility excavation in Dubai. In-house operators and equipment, spoil removal included. ISO certified. Free site assessment.",
     image: "/assets/images/services/excavation.jpg",
     tags: ["Basement Dig", "Foundation Work", "Utility Trenching", "Site Prep"],
     summary: [
       "Al Hadeeqa provides controlled excavation services across Dubai using in-house equipment and experienced operators. From single-basement residential digs to deep underground shelter excavations, we handle the full scope — site clearing, bulk earthworks, precise foundation trenching, and spoil removal.",
-      "Excavation on urban Dubai plots is rarely straightforward. High groundwater, tight boundaries, adjacent structures, and hard coral rock layers all create challenges that require proper planning and the right equipment. We assess each site and coordinate excavation with shoring and dewatering where required, so the dig proceeds safely and without delay.",
+      "Excavation on urban Dubai plots is rarely straightforward. High groundwater, tight boundaries, adjacent structures, and hard coral rock layers all create challenges that require proper planning and the right equipment. We assess each site before the dig starts and plan access, depth and edge protection around it. Our dewatering and shoring services are carried out in Sharjah and Ajman; in Dubai, our dewatering pumps are available to hire.",
     ],
     inclusions: [
       "Bulk and mass excavation",
@@ -384,22 +277,21 @@ export const SERVICES = [
       "Spoil removal and disposal to approved sites",
     ],
     idealFor: [
-      "Villa basement construction requiring a clean, shored excavation",
+      "Villa basement construction requiring a clean, accurate excavation",
       "Swimming pool and underground shelter projects",
       "Foundation preparation for new builds and extensions",
-      "Projects requiring integrated excavation, shoring, and dewatering",
+      "Projects in Sharjah and Ajman requiring excavation, shoring, and dewatering together",
     ],
     serviceCardsHeading: "Excavation types we handle.",
     serviceCards: [
       {
         title: "Basement & Foundation Excavation",
         eyebrow: "The most common residential scope.",
-        description: "Basement excavations in Dubai require accurate levels, controlled edges, and coordination with shoring and dewatering systems. We use tracked excavators and bobcats to work within villa plot constraints, maintaining safe open faces and correct formation levels throughout.",
+        description: "Basement excavations in Dubai require accurate levels, controlled edges, and careful planning around groundwater. We use tracked excavators and bobcats to work within villa plot constraints, maintaining safe open faces and correct formation levels throughout.",
         bullets: [
           "Single and double basement levels",
           "Accurate formation levels for structural slabs",
-          "Coordination with shoring where required",
-          "Combined dewatering to maintain dry working conditions",
+          "Dewatering pumps available to hire",
         ],
         bestFor: "New villa basements, underground shelter construction, and foundation preparation for extensions and new builds.",
       },
@@ -410,7 +302,7 @@ export const SERVICES = [
         bullets: [
           "Precise excavation to pool and shelter dimensions",
           "Clean, flat formation levels for base slab",
-          "Dewatering as required for coastal villa sites",
+          "Dewatering pumps available to hire for coastal villa sites",
           "Minimal site disturbance to surrounding landscaping",
         ],
         bestFor: "Residential swimming pools, underground shelter projects, and any excavation requiring precise dimensional control in a constrained villa plot.",
@@ -435,8 +327,8 @@ export const SERVICES = [
         body: "Al Hadeeqa owns its excavator fleet, dump trucks, and compaction equipment. No dependency on external plant hire, no mobilisation delays waiting for third-party contractors.",
       },
       {
-        title: "Combined dewatering and shoring capability",
-        body: "We provide excavation, dewatering, and shoring in-house. When all three are planned together, sites stay drier, edges stay stable, and the dig proceeds without coordination gaps.",
+        title: "Dewatering and shoring in Sharjah and Ajman",
+        body: "In Sharjah and Ajman, we provide excavation, dewatering, and shoring in-house. When all three are planned together, sites stay drier, edges stay stable, and the dig proceeds without coordination gaps.",
       },
       {
         title: "Experienced operators on complex sites",
@@ -452,12 +344,12 @@ export const SERVICES = [
       {
         number: "01",
         title: "Site Assessment",
-        body: "We assess soil conditions, groundwater depth, access for plant, proximity to structures, and whether shoring or dewatering is required before excavation can begin.",
+        body: "We assess soil conditions, groundwater depth, access for plant, proximity to structures, and whether the dig will need shoring or dewatering.",
       },
       {
         number: "02",
         title: "Planning & Coordination",
-        body: "Excavation programme is set. Shoring and dewatering are designed in parallel where required. Equipment is confirmed and access routes planned.",
+        body: "Excavation programme is set. In Sharjah and Ajman, any shoring and dewatering are designed in parallel. Equipment is confirmed and access routes planned.",
       },
       {
         number: "03",
@@ -467,126 +359,10 @@ export const SERVICES = [
       {
         number: "04",
         title: "Handover to Next Trade",
-        body: "Excavation handed over with correct levels, clean formation, and dewatered conditions maintained. Site is ready for structural slab, foundation, or next-phase construction.",
+        body: "Excavation handed over with correct levels and a clean formation. Site is ready for structural slab, foundation, or next-phase construction.",
       },
     ],
-    relatedIds: ["dewatering", "shoring", "construction"],
-  },
-  {
-    id: "dewatering",
-    title: "Dewatering",
-    subtitle: "Groundwater control from day one",
-    desc: "Professional dewatering systems for basements, foundations, and deep excavations. We keep sites dry, safe, and productive with wellpoint systems, pumping setups, and active groundwater management.",
-    heroDescription: "Groundwater control systems that keep excavation work moving safely and reduce downstream site risk.",
-    metaTitle: "Dewatering Services in Dubai | Construction Dewatering | Al Hadeeqa",
-    metaDescription: "Professional dewatering for basements, foundations & deep excavations in Dubai. Wellpoint systems, deep well & sump pumping. Combined with shoring & excavation. Free assessment.",
-    image: "/assets/images/services/dewatering.png",
-    gallery: [
-      "/assets/images/rentals/dewatering-1.webp",
-      "/assets/images/rentals/dewatering-2.webp",
-      "/assets/images/rentals/dewatering-3.webp",
-    ],
-    tags: ["Wellpoint Systems", "Groundwater Control", "Deep Excavation", "Site Pumping"],
-    summary: [
-      "In Dubai's coastal and low-lying areas — Jumeirah, Palm Jumeirah, Dubai Marina, and Business Bay — groundwater is encountered at 1.5–3m below surface. Without active dewatering, any excavation into that zone becomes unstable, unsafe, and unworkable. Al Hadeeqa has been managing groundwater on Dubai construction sites for 15+ years.",
-      "We provide wellpoint systems, deep well dewatering, and sump pumping as a standalone service or as part of a combined enabling package with shoring and excavation. Handling all three in-house means the dewatering system is designed to complement the shoring design — which reduces soil pressure on the retaining system and keeps the whole dig more stable.",
-    ],
-    inclusions: [
-      "Wellpoint dewatering systems for shallow to medium depths",
-      "Deep well dewatering for excavations below 6m",
-      "Sump pumping for open excavations",
-      "Generator-backed systems for continuous operation",
-      "Discharge management and environmental compliance",
-      "Combined dewatering with shoring and excavation packages",
-    ],
-    idealFor: [
-      "Basement and foundation excavations in high water table areas",
-      "Underground shelter construction in coastal Dubai zones",
-      "Swimming pool excavations on coastal villa plots",
-      "Projects requiring combined dewatering, shoring, and excavation from one contractor",
-    ],
-    serviceCardsHeading: "Dewatering methods we use.",
-    serviceCards: [
-      {
-        title: "Wellpoint Dewatering",
-        eyebrow: "The most widely used method for Dubai residential sites.",
-        description: "Wellpoint systems use closely spaced small-diameter wells connected to a header pipe and vacuum pump. They draw groundwater down uniformly across the excavation area, typically achieving a 4–6m drawdown. This is the standard method for residential basement and pool excavations in Dubai's sandy coastal soils.",
-        bullets: [
-          "Effective to 4–6m drawdown depth",
-          "Well-suited to Dubai's sandy and silty soils",
-          "Quick to install (1–2 days) and remove",
-          "Generator-backed for continuous 24hr operation",
-        ],
-        bestFor: "Residential basement excavations, swimming pool construction, and underground shelter projects in coastal Dubai areas with a high water table.",
-      },
-      {
-        title: "Deep Well Dewatering",
-        eyebrow: "For excavations requiring drawdown beyond 6m.",
-        description: "Where wellpoints cannot achieve the required drawdown, deep well systems use larger-diameter boreholes with submersible pumps to extract groundwater from deeper aquifer layers. Each well operates independently, providing robust and reliable dewatering for deep basement and underground structure projects.",
-        bullets: [
-          "Suitable for drawdowns beyond 6m",
-          "Each well independently pumped",
-          "Lower noise and vibration than vibratory wellpoints",
-          "Monitoring data available for engineer review",
-        ],
-        bestFor: "Commercial basement projects, multi-level underground structures, and any excavation requiring drawdown below the reach of conventional wellpoint systems.",
-      },
-      {
-        title: "Combined Dewatering, Shoring & Excavation",
-        eyebrow: "One team for all three — no coordination gaps.",
-        description: "Al Hadeeqa provides dewatering, shoring, and excavation in-house. On most Dubai basement and underground structure projects, these three scopes are interdependent — dewatering reduces groundwater pressure on the shoring, shoring allows vertical cuts without battering, and excavation proceeds with a consistently dry formation. Sourcing them separately introduces coordination gaps that delay programmes.",
-        bullets: [
-          "Integrated design — dewatering and shoring planned together",
-          "Single point of contact for all enabling groundworks",
-          "One mobilisation, one programme, one invoice",
-          "Faster handover to structural contractor",
-        ],
-        bestFor: "Any Dubai project requiring basement construction, underground shelter, or deep excavation in areas with a high water table.",
-      },
-    ],
-    trustHeading: "Why Al Hadeeqa for dewatering in Dubai.",
-    trustPoints: [
-      {
-        title: "15+ years in Dubai's groundwater conditions",
-        body: "We have dewatered sites across Jumeirah, Palm Jumeirah, Dubai Marina, JBR, Business Bay, and other coastal areas. We know the soil profiles, typical water table levels, and the right systems for each zone.",
-      },
-      {
-        title: "Own equipment fleet — no third-party dependency",
-        body: "Al Hadeeqa owns its wellpoint pumps, header pipes, submersible pumps, and generators. Equipment is maintained in-house and mobilises on our programme — not on a hire company's schedule.",
-      },
-      {
-        title: "Combined with shoring and excavation in-house",
-        body: "Dewatering works best when the shoring designer knows the dewatering plan. Because we provide both, the two systems are designed to complement each other — which improves stability and reduces the total cost of enabling works.",
-      },
-      {
-        title: "Discharge management and compliance",
-        body: "All dewatering discharge is managed in accordance with Dubai Municipality environmental requirements. We handle discharge point coordination and any necessary compliance documentation.",
-      },
-    ],
-    processHeading: "From groundwater assessment to dry site.",
-    processSteps: [
-      {
-        number: "01",
-        title: "Site Review",
-        body: "We assess the excavation depth, soil type, proximity to the coast, and available data on local groundwater levels. This determines whether wellpoint, deep well, or sump pumping is appropriate.",
-      },
-      {
-        number: "02",
-        title: "System Design",
-        body: "Wellpoint spacing, pump capacity, and discharge route are designed. If shoring is also required, the two systems are designed together so they complement each other.",
-      },
-      {
-        number: "03",
-        title: "Installation & Activation",
-        body: "Wellpoints or deep wells are installed. Header pipes and pumps are connected and tested. Drawdown begins 24–48 hours before excavation starts to allow groundwater to stabilise at the target level.",
-      },
-      {
-        number: "04",
-        title: "Active Management & Handover",
-        body: "System runs continuously throughout excavation and foundation phases. Pump performance is monitored. Once the structure is waterproofed and backfilled, the system is decommissioned and equipment removed.",
-      },
-    ],
-    relatedIds: ["shoring", "excavation", "construction"],
+    relatedIds: ["dewatering-shoring", "demolition", "construction"],
   },
   {
     id: "carports",
@@ -922,7 +698,7 @@ export const SERVICES = [
         body: "All debris removed from site. Ground is cleared to the agreed level. Site is photographed and handed over ready for the next phase — excavation, new construction, or development.",
       },
     ],
-    relatedIds: ["excavation", "shoring", "construction"],
+    relatedIds: ["excavation", "dewatering-shoring", "construction"],
   },
   {
     id: "glassrooms",
@@ -1043,8 +819,8 @@ export const SERVICES = [
     desc: "Planned and reactive maintenance for residential and commercial properties. Painting, repairs, fixture replacement, and day-to-day upkeep handled by one trusted team.",
     heroDescription: "Reliable maintenance support for owners who want one contractor handling recurring property issues and upkeep.",
     metaTitle: "Building Maintenance Services in Dubai | Al Hadeeqa Contracting",
-    metaDescription: "Villa & commercial property maintenance in Dubai. Painting, repairs, waterproofing upkeep, annual contracts. Responds within 2 hrs. Al Hadeeqa — 35+ years in UAE.",
-    image: "/assets/images/services/maintenance.jpg",
+    metaDescription: "Villa & commercial property maintenance in Dubai. Painting, repairs, waterproofing upkeep, annual contracts. Responds within 2 hrs. Al Hadeeqa — 35+ years on UAE sites.",
+    image: "/assets/images/fleet/service-van.jpg",
     tags: ["Annual Contracts", "Painting", "Repairs", "Handyman Services"],
     summary: [
       "Properties in Dubai age faster than in most climates. UV exposure degrades paint and sealants in 2–3 years. Roof membranes crack under thermal cycling. AC condensation causes moisture damage at penetrations. Tile grout fails in wet areas. Maintenance is not optional — it is the difference between a property that retains its value and one that deteriorates steadily.",
@@ -1174,7 +950,7 @@ export const SERVICES = [
       "Teams needing flexible daily, weekly or monthly periods",
       "Contractors who need operators supplied with equipment",
     ],
-    relatedIds: ["dewatering", "excavation", "construction"],
+    relatedIds: ["dewatering-shoring", "excavation", "construction"],
   },
   {
     id: "glass-aluminium",
@@ -1355,7 +1131,7 @@ export function getServiceById(serviceId) {
 
 // Services display order for grids/nav
 export const SERVICES_ORDERED = [
-  "construction", "glass-aluminium", "shoring", "pergolas", "carports",
-  "equipment-rentals", "waterproofing", "excavation", "dewatering", "demolition",
+  "construction", "glass-aluminium", "dewatering-shoring", "pergolas", "carports",
+  "equipment-rentals", "waterproofing", "excavation", "demolition",
   "glassrooms", "maintenance",
 ].map((id) => SERVICES.find((s) => s.id === id)).filter(Boolean);

@@ -220,7 +220,7 @@ export default function EquipmentFleetPage({ category }) {
       <section style={{ background: "#1a4a26", padding: "40px 64px" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 32, flexWrap: "wrap" }}>
           <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.7, margin: 0, fontWeight: 300, maxWidth: 580 }}>
-            Need the full package? Al Hadeeqa handles excavation, dewatering, shoring and construction — with our own fleet on site.
+            Need the full package? Al Hadeeqa handles excavation, demolition and construction in Dubai, and dewatering and shoring in Sharjah and Ajman — with our own fleet on site.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <a href="/rentals" style={{ ...styles.btnPrimaryLink, background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)" }}>← All Equipment</a>

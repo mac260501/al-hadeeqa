@@ -1,6 +1,14 @@
 import equipmentCategories from "./data/equipmentCategories";
 import { getServiceById } from "./data/services";
 
+const SERVICE_PAGES = {
+  "/services/construction": "villa-construction",
+  "/services/g1-buildings": "g1-buildings",
+  "/services/dewatering-shoring": "dewatering-shoring",
+  "/services/epoxy-flooring": "epoxy-flooring",
+  "/services/doors": "interior-doors",
+};
+
 function normalizePath(pathname) {
   const trimmed = pathname.replace(/\/+$/, "");
   return trimmed || "/";
@@ -70,6 +78,11 @@ export function resolveRoute(pathname) {
     return { type: "blog-waterproofing-checklist", pathname: normalizedPath };
   }
 
+  // Services with a page of their own, matched before the generic service template
+  if (SERVICE_PAGES[normalizedPath]) {
+    return { type: SERVICE_PAGES[normalizedPath], pathname: normalizedPath };
+  }
+
   const serviceMatch = normalizedPath.match(/^\/services\/([^/]+)$/);
   if (serviceMatch) {
     const serviceId = decodeURIComponent(serviceMatch[1]);
@@ -81,68 +94,4 @@ export function resolveRoute(pathname) {
   }
 
   return { type: "not-found", pathname: normalizedPath };
-}
-
-export function getDocumentTitle(route) {
-  if (route.type === "services") {
-    return "Services | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "service") {
-    return route.service.metaTitle || `${route.service.title} | Al Hadeeqa Contracting`;
-  }
-
-  if (route.type === "about") {
-    return "About | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "projects") {
-    return "Projects | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "contact") {
-    return "Contact | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "bunker") {
-    return "Underground Shelters Dubai | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "bunker-emergency-pod") {
-    return "Emergency Pod — Precast Underground Shelter | AED 100,000 | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "bunker-compact-shelter") {
-    return "Compact Shelter — Precast Underground Shelter | AED 200,000 | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "bunker-shelter") {
-    return "Shelter — Poured-in-Place Underground Shelter | From AED 500,000 | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "vault") {
-    return "The Vault — Underground Luxury Residence | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "rentals") {
-    return "Equipment Rentals Dubai | Al Hadeeqa Contracting — Excavators, Pumps, Cranes";
-  }
-
-  if (route.type === "rentals-category") {
-    return route.category.metaTitle || `${route.category.name} Rental in Dubai | Al Hadeeqa Contracting`;
-  }
-
-  if (route.type === "faq") {
-    return "Frequently Asked Questions | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "blog-waterproofing-checklist") {
-    return "Dubai's March 2026 Floods: What Villa Owners Should Inspect Right Now | Al Hadeeqa Contracting";
-  }
-
-  if (route.type === "not-found") {
-    return "Page Not Found | Al Hadeeqa Contracting";
-  }
-
-  return "Al Hadeeqa Contracting — Dubai Construction, Pergolas, Carports & Underground Shelters";
 }

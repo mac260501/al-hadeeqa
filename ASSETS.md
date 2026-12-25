@@ -8,7 +8,7 @@ There is one library: **`public/assets/`**. Whatever is in it goes live as is, s
 |---|---|
 | `public/assets/brand/` | Logo artwork |
 | `public/assets/docs/` | PDFs |
-| `public/assets/images/<area>/` | Images, one folder per area: `heroes`, `services`, `projects`, `rentals`, `glass-aluminium`, `shelters`, `vault` |
+| `public/assets/images/<area>/` | Images, one folder per area: `heroes`, `services`, `projects`, `fleet`, `rentals`, `doors`, `epoxy`, `glass-aluminium`, `shelters`, `vault` |
 | `public/assets/videos/` | Videos |
 
 `public/logo.jpeg` stays at the top level. The favicon, the schema and the social preview image use it.
@@ -20,9 +20,9 @@ Lowercase, with hyphens instead of spaces or underscores: `pool-villa-jumeirah.j
 ## Adding a project photo
 
 1. Save it as `public/assets/images/projects/proj-NN.jpg`, using the next free number.
-2. Add an entry to `PROJECT_IMGS` in `src/data/projects.js`:
+2. Add an entry to `projects` in `src/data/projects.js`:
    ```js
-   { src: "/assets/images/projects/proj-NN.jpg", label: "Your Label — Location" }
+   { image: "/assets/images/projects/proj-NN.jpg", caption: "Your Label · Location", category: "Villas", width: 1600, height: 1067 }
    ```
 3. Run `npm run check:assets`, then commit.
 

@@ -3,16 +3,14 @@ import { useInView } from "../hooks/useInView";
 import { styles } from "../styles/styles";
 import ContactFormInline from "./ContactFormInline";
 
-export default function Contact({ pageOffset = false, defaultService = "" }) {
+export default function Contact({ defaultService = "" }) {
   const [ref, inView] = useInView();
 
   return (
     <section
       id="contact"
-      className={pageOffset ? "page-contact-section" : undefined}
       style={{
         ...styles.contactSection,
-        ...(pageOffset ? styles.contactPageSection : {}),
         scrollMarginTop: 96,
       }}
     >

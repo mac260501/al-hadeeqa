@@ -4,7 +4,7 @@ const BASE_URL = "https://alhadeeqacontracting.com";
 
 export const ORG_ID = `${BASE_URL}/#organization`;
 
-// ─── ORGANISATION (global) ────────────────────────────────────────────────────
+// ─── ORGANISATION (added to every page by usePageMeta; the only copy) ────────────────────────────────────────────────────
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "HomeAndConstructionBusiness"],
@@ -17,7 +17,7 @@ export const organizationSchema = {
   logo: `${BASE_URL}/logo.jpeg`,
   image: `${BASE_URL}/assets/images/shelters/bunker-bg.jpeg`,
   description:
-    "Al Hadeeqa Contracting is a Dubai-based construction company specialising in pergolas, carports, dewatering, underground bunkers, boundary walls, and general contracting. Established in 2009, ISO 9001 and ISO 14001 certified, with 50+ crew and 15+ years of experience across UAE residential and commercial projects.",
+    "Al Hadeeqa Contracting is a licensed Dubai contractor established in 2009. Villa construction, G+1 buildings, equipment rental, epoxy flooring and interior doors in Dubai; dewatering and shoring in Sharjah and Ajman. ISO 9001 and ISO 14001 certified, with an in-house crew of 50+ and 500+ projects delivered.",
   foundingDate: "2009",
   founder: {
     "@type": "Person",
@@ -39,13 +39,7 @@ export const organizationSchema = {
   },
   telephone: `+${CONTACT_PHONE_E164}`,
   email: "alhadeeqallc@gmail.com",
-  areaServed: [
-    { "@type": "City", name: "Dubai" },
-    { "@type": "City", name: "Abu Dhabi" },
-    { "@type": "City", name: "Sharjah" },
-    { "@type": "City", name: "Ajman" },
-    { "@type": "Country", name: "United Arab Emirates" },
-  ],
+  areaServed: ["Dubai", "Sharjah", "Ajman"].map((name) => ({ "@type": "City", name })),
   hasCredential: [
     {
       "@type": "EducationalOccupationalCredential",
@@ -91,6 +85,25 @@ export const organizationSchema = {
       availableLanguage: ["English", "Arabic", "Urdu"],
     },
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Construction Services",
+    itemListElement: [
+      ["Villa Construction", "/services/construction"],
+      ["G+1 Buildings", "/services/g1-buildings"],
+      ["Equipment Rental", "/rentals"],
+      ["Dewatering & Shoring", "/services/dewatering-shoring"],
+      ["Epoxy Flooring", "/services/epoxy-flooring"],
+      ["Interior Doors", "/services/doors"],
+      ["Pergolas", "/services/pergolas"],
+      ["Carports", "/services/carports"],
+      ["Underground Shelters", "/bunkers"],
+      ["The Vault", "/the-vault"],
+    ].map(([name, path]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, url: `${BASE_URL}${path}` },
+    })),
+  },
 };
 
 // ─── BREADCRUMB HELPER ────────────────────────────────────────────────────────
@@ -108,7 +121,7 @@ export function breadcrumbSchema(items) {
 }
 
 // ─── SERVICE SCHEMAS ──────────────────────────────────────────────────────────
-export function serviceSchema({ serviceType, name, description, serviceUrl, catalog = [] }) {
+export function serviceSchema({ serviceType, name, description, serviceUrl, catalog = [], areas = ["Dubai"] }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -119,7 +132,7 @@ export function serviceSchema({ serviceType, name, description, serviceUrl, cata
       "@type": "HomeAndConstructionBusiness",
       "@id": ORG_ID,
     },
-    areaServed: { "@type": "City", name: "Dubai" },
+    areaServed: areas.length === 1 ? { "@type": "City", name: areas[0] } : areas.map((name) => ({ "@type": "City", name })),
     url: serviceUrl,
     hasOfferCatalog:
       catalog.length > 0
@@ -166,26 +179,11 @@ export const carportServiceSchema = serviceSchema({
   ],
 });
 
-export const dewateringServiceSchema = serviceSchema({
-  serviceType: "Dewatering Services",
-  name: "Construction Dewatering Services in Dubai & UAE",
-  description:
-    "Al Hadeeqa Contracting provides professional dewatering services for construction sites across Dubai and the UAE. Services include wellpoint systems, deepwell dewatering, and sump pumping for basements, foundations, and deep excavations.",
-  serviceUrl: `${BASE_URL}/services/dewatering`,
-  catalog: [
-    "Wellpoint Dewatering Systems",
-    "Deepwell Dewatering",
-    "Sump Pumping",
-    "Groundwater Management",
-    "Basement Dewatering",
-  ],
-});
-
 export const constructionServiceSchema = serviceSchema({
   serviceType: "General Contracting",
   name: "Construction & Remodeling in Dubai | Al Hadeeqa Contracting",
   description:
-    "Al Hadeeqa Contracting delivers full-scope residential and commercial construction in Dubai. Services include villa extensions, interior fit-outs, remodeling, and complete build projects. 15+ years experience, ISO certified, 50+ crew.",
+    "Al Hadeeqa Contracting delivers full-scope residential and commercial construction in Dubai. Services include villa extensions, interior fit-outs, remodeling, and complete build projects. 35+ years on UAE sites, ISO certified, 50+ crew.",
   serviceUrl: `${BASE_URL}/services/construction`,
   catalog: [
     "Villa Construction & Extensions",
@@ -205,26 +203,11 @@ export const websiteSchema = {
 };
 
 // ─── ADDITIONAL SERVICE SCHEMAS ───────────────────────────────────────────────
-export const shoringServiceSchema = serviceSchema({
-  serviceType: "Shoring & Excavation Support",
-  name: "Shoring Services in Dubai | Al Hadeeqa Contracting",
-  description:
-    "Al Hadeeqa Contracting provides excavation shoring services for residential and commercial construction in Dubai. Services include sheet piling, soldier piles, and trench boxes coordinated with dewatering and excavation packages.",
-  serviceUrl: `${BASE_URL}/services/shoring`,
-  catalog: [
-    "Sheet Piling",
-    "Soldier Piles & Timber Lagging",
-    "Trench Boxes",
-    "Basement Shoring",
-    "Coordinated Dewatering & Shoring Packages",
-  ],
-});
-
 export const excavationServiceSchema = serviceSchema({
   serviceType: "Excavation Services",
   name: "Excavation Services in Dubai | Al Hadeeqa Contracting",
   description:
-    "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, and general earthworks. Coordinated with shoring and dewatering where required.",
+    "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, and general earthworks.",
   serviceUrl: `${BASE_URL}/services/excavation`,
   catalog: [
     "Foundation & Basement Excavation",
