@@ -266,7 +266,7 @@ export default function HomePage() {
         eyebrow="Building villas in Dubai since 2009"
         title={<>Villa construction in Dubai. <em>Built by one team.</em></>}
         titleStyle={{ fontSize: "clamp(54px, 7.6vw, 116px)", lineHeight: 0.95, marginTop: 24, maxWidth: 1040 }}
-        lead="From the first excavation to the keys in your hand. Al Hadeeqa builds villas and G+1 buildings with its own crew, so nothing is passed down a chain of subcontractors."
+        lead="From the first excavation to the keys in your hand. Al Hadeeqa builds villas and G+1 buildings with its own crew, not a chain of subcontractors."
         leadStyle={{ fontSize: 20, marginTop: 28, maxWidth: 580 }}
         actionsStyle={{ marginTop: 38 }}
         primary={{ label: "Plan Your Villa", href: "#contact", style: { padding: "20px 32px" } }}

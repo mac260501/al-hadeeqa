@@ -376,7 +376,7 @@ export const villaFAQs = [
   },
   {
     q: "Is any of the work subcontracted?",
-    a: "No. Every trade is carried out by Al Hadeeqa's own crew. The people who quote the villa are the people who build it.",
+    a: "Only two items. Interior doors and car lifts come through specialist partners. Everything else is carried out by Al Hadeeqa's own crew, and we stay your one point of contact throughout.",
   },
   {
     q: "When do I have to decide on a safe room, car lift or pool?",

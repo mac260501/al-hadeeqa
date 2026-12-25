@@ -25,7 +25,7 @@ const STEPS = [
   { title: "Measure", text: "We visit and measure every opening, including wall thickness for the frames." },
   { title: "Choose", text: "Pick a style, finish and handle for each room from the catalogue or samples." },
   { title: "Made to size", text: "Doors and frames are produced to your opening sizes." },
-  { title: "Fitted", text: "Our carpenters hang the doors and fit the hardware, architraves and stops." },
+  { title: "Fitted", text: "Our partner's fitters hang the doors and fit the hardware, architraves and stops." },
 ];
 
 const FORM_FIELDS = [

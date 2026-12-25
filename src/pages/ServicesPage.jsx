@@ -84,7 +84,7 @@ export default function ServicesPage() {
   const meta = usePageMeta({
     title: "All Services | Al Hadeeqa Contracting",
     description:
-      "Villa construction, G+1 buildings, equipment rental, dewatering and shoring, epoxy flooring, interior doors and site works, delivered by Al Hadeeqa's own crew.",
+      "Villa construction, G+1 buildings, equipment rental, dewatering and shoring, epoxy flooring, interior doors and site works, all from one contractor.",
     canonical: "https://alhadeeqacontracting.com/services",
     ogImage: "https://alhadeeqacontracting.com/assets/images/heroes/services.jpg",
     schemas: [
@@ -101,7 +101,7 @@ export default function ServicesPage() {
       <TypeHero
         eyebrow="All services"
         title={<>One contractor. <em>Every stage of the job.</em></>}
-        lead="Everything here is delivered by Al Hadeeqa's own crew, from the first excavation to the last coat of paint."
+        lead="Al Hadeeqa's own crew takes the job from the first excavation to the last coat of paint, with specialist partners for interior doors and car lifts."
         chips={CHIPS}
       >
         <div style={{ flex: "1 1 440px", minWidth: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>

@@ -72,8 +72,8 @@ export const SERVICES = [
         body: "Al Hadeeqa was founded by Engr. Muhammad Ashraf Jan, who has been working in UAE construction since the 1990s. The company has delivered 500+ projects across Dubai, Sharjah, and Ajman.",
       },
       {
-        title: "50+ in-house crew — no subcontracting",
-        body: "Every trade on your project is carried out by Al Hadeeqa's own licensed team. The people who quote are the people who build. No middlemen, no finger-pointing when something needs fixing.",
+        title: "50+ in-house crew",
+        body: "Your project is run and built by Al Hadeeqa's own licensed team, with one point of contact throughout.",
       },
       {
         title: "ISO certified and Dubai Municipality licensed",
