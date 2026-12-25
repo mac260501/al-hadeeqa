@@ -1,10 +1,13 @@
 // Villa add-ons. Without an image the card shows text only.
+// second is an optional extra photo, shown on the villa page only.
 // text is the home page line; detail, points and decideBefore are for the villa page.
 export const addons = [
   {
     title: "Safe Rooms",
-    image: "",
-    alt: "",
+    image: "/assets/images/addons/safe-room-door.jpg",
+    alt: "Open steel security door leading into a finished safe room",
+    position: "60% 50%",
+    second: { image: "/assets/images/addons/safe-room-concrete.jpg", alt: "Bare concrete safe room before finishing" },
     text: "A reinforced concrete basement room the family uses every day, as a cinema, gym or store, that doubles as shelter in an emergency.",
     detail: "A reinforced concrete room in the basement that the family uses every day and can shelter in during an emergency.",
     points: [
@@ -16,8 +19,10 @@ export const addons = [
   },
   {
     title: "Car Lifts",
-    image: "",
-    alt: "",
+    image: "/assets/images/addons/car-lift.jpg",
+    alt: "Car on a platform lift at the end of a paved driveway",
+    position: "65% 60%",
+    second: { image: "/assets/images/addons/car-turntable.jpg", alt: "Car on a turntable in an underground garage" },
     text: "Bring cars down to a basement garage, or turn them in a tight driveway. Custom lifts and turntables from a specialist European maker.",
     detail: "Take cars down to a basement garage without giving up half the plot to a ramp.",
     points: [

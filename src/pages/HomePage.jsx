@@ -126,7 +126,7 @@ function AddOns() {
             >
               {addon.image && (
                 <div className="rf-zoom">
-                  <img src={addon.image} alt={addon.alt} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
+                  <img src={addon.image} alt={addon.alt} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", objectPosition: addon.position, display: "block" }} />
                 </div>
               )}
               <h3 style={{ fontSize: 30, color: "#ffffff", marginTop: 8 }}>{addon.title}</h3>

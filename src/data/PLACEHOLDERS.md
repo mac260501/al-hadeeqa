@@ -8,7 +8,6 @@ Each empty field below is hidden on the site until it is filled in. Fill the fie
 | `dayRate` for all 12 machines | `fleet.js` | Equipment Rental | Card says "Rate on request" |
 | `rates` (`daily`, `weekly`, `monthly`, `operator`) | `fleet.js` | Equipment Rental | The rate card section is hidden |
 | `rateCardPdf` | `fleet.js` | Equipment Rental | Download link hidden |
-| `image` for Safe Rooms and Car Lifts | `addons.js` | Home, Villa Construction | Card shows text only |
 | `fromPrice` for the five systems | `epoxy.js` | Epoxy Flooring | Price column and the note under the table hidden |
 | `epoxyProjects` | `epoxy.js` | Epoxy Flooring | "Finished work" section hidden |
 | `doorCataloguePdf` | `doors.js` | Interior Doors | Download link hidden |
