@@ -4,6 +4,7 @@ import { ReactComponent as G1Section } from "../diagrams/g1-section.svg";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, FaqSection, Mosaic, PhotoBand, Section, SectionHead, ServiceCard, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
@@ -183,6 +184,7 @@ export default function G1BuildingsPage() {
         <Mosaic photos={PHOTOS} />
       </Section>
       <FaqSection title="Asked before most G+1 builds." faqs={g1FAQs} />
+      <RelatedServices serviceId="g1-buildings" phrase="a G+1 build" />
       <ContactBlock
         service="G+1 building"
         title={<>Planning a G+1? <em>Start with a site visit.</em></>}

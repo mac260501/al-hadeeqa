@@ -1,11 +1,10 @@
 import { buildWhatsAppUrl } from "../constants/contact";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
-import { getServiceById } from "../data/services";
 import { SERVICE_FAQS, SERVICE_SCHEMAS } from "../data/serviceSeo";
 import { usePageMeta } from "../hooks/usePageMeta";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceFAQItem from "../sections/ServiceFAQItem";
 import ServiceHero from "../sections/ServiceHero";
-import ServicePreviewCard from "../sections/ServicePreviewCard";
 import { styles } from "../styles/styles";
 
 export default function ServiceLandingPage({ service, onContact }) {
@@ -34,10 +33,6 @@ export default function ServiceLandingPage({ service, onContact }) {
       ]),
     ],
   });
-
-  const relatedServices = service.relatedIds
-    .map((serviceId) => getServiceById(serviceId))
-    .filter(Boolean);
 
   return (
     <>
@@ -304,23 +299,7 @@ export default function ServiceLandingPage({ service, onContact }) {
         </section>
       )}
 
-      {relatedServices.length > 0 && (
-        <section style={{ ...styles.section, paddingTop: 0 }} className="section-main">
-          <div style={styles.sectionHeader}>
-            <div style={styles.sectionEyebrow}>Related Services</div>
-            <div style={styles.greenRule} />
-            <h2 style={styles.sectionH2}>Often paired with {service.title.toLowerCase()}.</h2>
-            <p style={styles.sectionSub}>
-              Many clients use Al Hadeeqa across more than one scope. Here are the services most commonly combined with this one.
-            </p>
-          </div>
-          <div style={styles.servicesGrid} className="services-grid">
-            {relatedServices.map((relatedService, index) => (
-              <ServicePreviewCard key={relatedService.id} service={relatedService} index={index} />
-            ))}
-          </div>
-        </section>
-      )}
+      <RelatedServices serviceId={service.id} phrase={service.title.toLowerCase()} />
     </>
   );
 }

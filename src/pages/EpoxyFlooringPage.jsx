@@ -6,6 +6,7 @@ import { ReactComponent as EpoxyLayers } from "../diagrams/epoxy-layers.svg";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, FaqSection, FactStrip, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
@@ -317,6 +318,7 @@ export default function EpoxyFlooringPage() {
       <ColourPicker />
       <FinishedWork />
       <FaqSection title="What people ask before coating a floor." faqs={epoxyFAQs} />
+      <RelatedServices serviceId="epoxy-flooring" phrase="epoxy flooring" />
       <ContactBlock
         service="Epoxy flooring"
         title={<>Send us the size. <em>We will come and look at the slab.</em></>}

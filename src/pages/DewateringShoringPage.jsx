@@ -4,6 +4,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, CrossLinkBand, FaqSection, Mosaic, FactStrip, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
@@ -214,6 +215,7 @@ export default function DewateringShoringPage() {
         link={{ label: "Equipment rental →", href: "/rentals" }}
       />
       <FaqSection title="Asked before most digs." faqs={dewateringShoringFAQs} />
+      <RelatedServices serviceId="dewatering-shoring" phrase="dewatering and shoring" />
       <ContactBlock
         service="Dewatering & shoring"
         title={<>Send us the depth and the location. <em>We will come and look.</em></>}

@@ -4,6 +4,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, CrossLinkBand, FaqSection, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
@@ -152,6 +153,7 @@ export default function InteriorDoorsPage() {
         link={{ label: "Villa construction →", href: "/services/construction" }}
       />
       <FaqSection title="About the doors." faqs={doorFAQs} />
+      <RelatedServices serviceId="doors" phrase="interior doors" />
       <ContactBlock
         service="Interior doors"
         title={<>Tell us how many doors. <em>We will bring samples.</em></>}

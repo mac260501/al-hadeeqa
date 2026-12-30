@@ -7,6 +7,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, DashList, FaqSection, FactStrip, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceHero from "../sections/ServiceHero";
 import { color, container, type } from "../styles/tokens";
 
@@ -266,6 +267,7 @@ export default function RentalsPage() {
         link={{ label: "Dewatering & shoring →", href: "/services/dewatering-shoring" }}
       />
       <FaqSection title="Asked before most hires." faqs={rentalFAQs} />
+      <RelatedServices serviceId="equipment-rentals" phrase="equipment hire" />
       <ContactBlock
         service="Equipment rental"
         title={<>Tell us the machine and the dates. <em>We confirm the same day.</em></>}

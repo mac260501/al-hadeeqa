@@ -4,6 +4,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, CrossLinkBand, FaqSection, FactStrip, PhotoBand, PhotoRow, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
@@ -211,6 +212,7 @@ export default function VillaConstructionPage() {
         link={{ label: "G+1 Buildings →", href: "/services/g1-buildings" }}
       />
       <FaqSection title="Asked before most villa builds." faqs={villaFAQs} />
+      <RelatedServices serviceId="construction" phrase="villa construction" />
       <ContactBlock
         service="Villa construction"
         title={<>Planning a villa? <em>Start with a site visit.</em></>}
