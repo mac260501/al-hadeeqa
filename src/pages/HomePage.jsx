@@ -109,7 +109,7 @@ export default function HomePage({ onContact }) {
       </section>
       <HomeServiceSpotlight {...VILLA} onContact={onContact} />
       <HomeServiceSpotlight {...G1} onContact={onContact} />
-      <HomeEquipmentCarousel />
+      <HomeEquipmentCarousel onContact={onContact} />
       <HomeServiceSpotlight {...DEWATERING} onContact={onContact} />
       <HomeNewServices />
       <HomeServicesPreview />

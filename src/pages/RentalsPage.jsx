@@ -106,7 +106,7 @@ const LOADER = fleet.find((machine) => machine.video);
 
 function AtWork({ onCheck }) {
   return (
-    <section className="rf rf-dark" style={{ background: color.dark, color: "#ffffff", padding: "112px 5%" }}>
+    <section id="volvo" className="rf rf-dark" style={{ background: color.dark, color: "#ffffff", padding: "112px 5%", scrollMarginTop: 104 }}>
       <div style={{ ...container, display: "flex", flexWrap: "wrap", gap: "48px 72px", alignItems: "center" }}>
         <div style={{ flex: "1.4 1 440px", minWidth: 0 }}>
           <SiteVideo {...LOADER.video} label={`${LOADER.name} moving sand on site`} ratio="16 / 10" />

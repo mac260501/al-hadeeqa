@@ -467,6 +467,79 @@ html, body {
   }
 }
 
+/* ── MAIN MACHINE CARD ── */
+.featured-machine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #fff;
+  border: 1px solid rgba(26,74,38,0.14);
+  border-top: 3px solid #1a4a26;
+  box-shadow: 0 14px 48px rgba(20,31,22,0.08);
+}
+
+.featured-machine-photo { position: relative; min-height: 440px; }
+
+.featured-machine-photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+.featured-machine-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #1a4a26;
+  color: #fff;
+  padding: 11px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.featured-machine-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 52px;
+  min-width: 0;
+}
+
+.featured-machine-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-variant-numeric: lining-nums;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #141f16;
+  margin: 14px 0 16px;
+}
+
+.featured-machine-points { list-style: none; padding: 0; margin: 0 0 30px; }
+.featured-machine-points li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.6; color: #3d5c42; margin-bottom: 8px; }
+.featured-machine-points li::before { content: "◆"; position: absolute; left: 0; top: 3px; font-size: 11px; color: #1a4a26; }
+
+.featured-machine-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+
+@media (max-width: 1024px) {
+  .featured-machine-copy { padding: 36px 32px; }
+  .featured-machine-title { font-size: 36px; }
+}
+
+@media (max-width: 768px) {
+  .featured-machine { grid-template-columns: minmax(0, 1fr); }
+  .featured-machine-photo { min-height: 0; height: 0; padding-bottom: 78%; }
+  .featured-machine-copy { padding: 28px 22px 32px; }
+  .featured-machine-title { font-size: 32px; }
+}
+
 /* ── EQUIPMENT CAROUSEL ── */
 .equipment-carousel::-webkit-scrollbar {
   display: none;

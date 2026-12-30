@@ -2,8 +2,9 @@ import { useRef } from "react";
 import equipmentCategories from "../data/equipmentCategories";
 import { useInView } from "../hooks/useInView";
 import { styles } from "../styles/styles";
+import FeaturedMachine from "./FeaturedMachine";
 
-export default function HomeEquipmentCarousel() {
+export default function HomeEquipmentCarousel({ onContact }) {
   const [ref, inView] = useInView();
   const carouselRef = useRef(null);
   const SCROLL_BY = 238; // card width (220) + gap (18)
@@ -37,9 +38,15 @@ export default function HomeEquipmentCarousel() {
               <em style={{ fontStyle: "italic", color: "#1a4a26" }}>Ready when you are.</em>
             </h2>
             <p style={{ fontSize: 16, color: "#6b876f", lineHeight: 1.8, fontWeight: 300, maxWidth: 520, marginTop: 14, marginBottom: 0 }}>
-              Excavators, pumps, cranes and specialist plant available for daily, weekly, or monthly hire across Dubai.
+              Wheel loaders, excavators, pumps, cranes and specialist plant available for daily, weekly, or monthly hire across Dubai.
             </p>
           </div>
+        </div>
+
+        <FeaturedMachine onContact={onContact} />
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "44px 0 22px", flexWrap: "wrap", gap: "14px 20px" }}>
+          <div style={{ fontSize: 17, fontWeight: 700, color: "#141f16" }}>More equipment for hire</div>
           <div style={{ display: "flex", alignItems: "center", gap: 20, flexShrink: 0 }}>
             {/* Desktop arrows — hidden on mobile via CSS */}
             <div className="carousel-arrows" style={{ display: "flex", gap: 8 }}>
