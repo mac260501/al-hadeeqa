@@ -2,7 +2,7 @@
 export const generalFAQs = [
   {
     q: "What services does Al Hadeeqa Contracting offer?",
-    a: "Al Hadeeqa Contracting offers villa and general construction, pergolas, carports, excavation, demolition, glass rooms, and roof waterproofing in Dubai. Dewatering and shoring are carried out in Sharjah and Ajman. The company also builds underground shelters (bunkers) starting from AED 100,000 and The Vault, an underground luxury residence from AED 5,000,000.",
+    a: "Al Hadeeqa Contracting offers villa construction, remodeling and extensions, G+1 buildings, equipment rental, epoxy flooring, interior doors, glass and aluminium, pergolas, carports, waterproofing, excavation, demolition, glass rooms, and maintenance in Dubai. Dewatering and shoring are carried out in Sharjah and Ajman.",
   },
   {
     q: "Where is Al Hadeeqa Contracting located?",
@@ -22,15 +22,15 @@ export const generalFAQs = [
   },
   {
     q: "Does Al Hadeeqa work outside Dubai?",
-    a: "Yes, Al Hadeeqa Contracting also works in Sharjah and Ajman. The company's Ajman facility manufactures precast underground shelters for delivery and installation in Dubai, Sharjah, and Ajman.",
+    a: "Yes, Al Hadeeqa Contracting also works in Sharjah and Ajman, where it carries out dewatering and shoring.",
   },
   {
     q: "How do I get a quote from Al Hadeeqa Contracting?",
-    a: "You can request a quote from Al Hadeeqa Contracting by calling or messaging +971 54 554 6341 on WhatsApp, or emailing alhadeeqallc@gmail.com. Al Hadeeqa offers free site assessments for all construction and shelter projects.",
+    a: "You can request a quote from Al Hadeeqa Contracting by calling or messaging +971 54 554 6341 on WhatsApp, or emailing alhadeeqallc@gmail.com. Al Hadeeqa offers free site assessments for all construction projects.",
   },
   {
     q: "Does Al Hadeeqa offer free site assessments?",
-    a: "Yes, Al Hadeeqa Contracting provides free site assessments for all projects including pergolas, carports, underground shelters, and dewatering in Sharjah and Ajman. Contact the team via WhatsApp at +971 54 554 6341 to schedule a visit.",
+    a: "Yes, Al Hadeeqa Contracting provides free site assessments for all projects including pergolas, carports, and dewatering in Sharjah and Ajman. Contact the team via WhatsApp at +971 54 554 6341 to schedule a visit.",
   },
 ];
 
@@ -126,6 +126,7 @@ export const dewateringFAQs = [
   },
 ];
 
+// Only the shelter pages use these. They stay out of ALL_FAQS below.
 // ─── BUNKER / UNDERGROUND SHELTER ────────────────────────────────────────────
 export const bunkerFAQs = [
   {
@@ -182,39 +183,15 @@ export const bunkerFAQs = [
   },
 ];
 
-// ─── THE VAULT ────────────────────────────────────────────────────────────────
-export const vaultFAQs = [
-  {
-    q: "What is The Vault by Al Hadeeqa?",
-    a: "The Vault is an underground luxury residence built by Al Hadeeqa Contracting in Dubai. Starting from AED 5,000,000, it combines bunker-grade reinforced concrete construction (500mm walls, 5–6m depth) with premium luxury finishes. Features include an underground garage with car ramp, home cinema, gym, lounge bar, bedrooms, and a full kitchen. Each Vault is custom designed to the owner's brief.",
-  },
-  {
-    q: "How much does an underground luxury residence cost in Dubai?",
-    a: "Al Hadeeqa Contracting's Vault — Dubai's first purpose-built underground luxury residence — starts from AED 5,000,000. Final pricing depends on size (300–500+ sqm), specification, and the scope of luxury finishes. Al Hadeeqa offers private consultations to discuss requirements and provide a tailored proposal.",
-  },
-  {
-    q: "Can you drive a car into an underground bunker?",
-    a: "Yes. The Vault by Al Hadeeqa Contracting includes a car ramp that allows direct vehicle access to an underground garage. The ramp is engineered into the reinforced concrete structure, creating a seamless transition from the surface driveway to the underground level. This is a defining feature of The Vault, distinguishing it from standard underground shelters.",
-  },
-  {
-    q: "How is The Vault different from a standard underground shelter?",
-    a: "The Vault is an underground luxury residence, not a basic shelter. While it is built to bunker-grade structural specifications (500mm reinforced concrete walls, 5–6m depth), all protection systems are concealed behind luxury interiors. It includes a car ramp, garage, cinema, gym, lounge, bedrooms, and kitchen. It is designed for lifestyle use, not just emergency protection.",
-  },
-  {
-    q: "How long does it take to build The Vault?",
-    a: "Al Hadeeqa Contracting's Vault takes approximately 3–6 months to complete depending on size (300–500+ sqm) and the level of interior specification. The process includes design, structural engineering, municipality approval, excavation, concrete construction, MEP installation, and luxury fit-out.",
-  },
-];
-
 // ─── EXCAVATION ───────────────────────────────────────────────────────────────
 export const excavationFAQs = [
   {
     q: "What excavation services does Al Hadeeqa provide?",
-    a: "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, underground shelter installation, and general earthworks. In Sharjah and Ajman, excavation can be combined with shoring and dewatering.",
+    a: "Al Hadeeqa Contracting provides residential and commercial excavation services in Dubai including foundation excavation, basement digging, utility trenching, swimming pool excavation, and general earthworks. In Sharjah and Ajman, excavation can be combined with shoring and dewatering.",
   },
   {
     q: "How deep can you excavate in Dubai?",
-    a: "Excavation depth in Dubai depends on soil conditions, groundwater level, and structural requirements. Residential basement projects typically go 3–5m deep. Underground shelter projects go 3–6m. Deeper excavations may need shoring and dewatering. Al Hadeeqa Contracting conducts site assessments to determine the safest and most practical excavation approach.",
+    a: "Excavation depth in Dubai depends on soil conditions, groundwater level, and structural requirements. Residential basement projects typically go 3–5m deep. Deeper excavations may need shoring and dewatering. Al Hadeeqa Contracting conducts site assessments to determine the safest and most practical excavation approach.",
   },
   {
     q: "Do you provide shoring for excavation in Dubai?",
@@ -226,7 +203,7 @@ export const excavationFAQs = [
   },
   {
     q: "How long does a residential excavation take in Dubai?",
-    a: "A standard residential plot excavation in Dubai typically takes 3–7 working days for a single-basement level. Swimming pool excavations take 2–4 days. Underground shelter excavations take 1–3 days. Larger commercial or multi-basement excavations can take several weeks. Al Hadeeqa Contracting provides site-specific timeline estimates before starting work.",
+    a: "A standard residential plot excavation in Dubai typically takes 3–7 working days for a single-basement level. Swimming pool excavations take 2–4 days. Larger commercial or multi-basement excavations can take several weeks. Al Hadeeqa Contracting provides site-specific timeline estimates before starting work.",
   },
 ];
 
@@ -477,8 +454,6 @@ export const ALL_FAQS = [
   { category: "Pergolas", items: pergolaFAQs },
   { category: "Carports", items: carportFAQs },
   { category: "Dewatering", items: dewateringFAQs },
-  { category: "Underground Shelters (Bunkers)", items: bunkerFAQs },
-  { category: "The Vault", items: vaultFAQs },
 ];
 
 // Flat array of all FAQs for schema injection
@@ -487,6 +462,4 @@ export const ALL_FAQS_FLAT = [
   ...pergolaFAQs,
   ...carportFAQs,
   ...dewateringFAQs,
-  ...bunkerFAQs,
-  ...vaultFAQs,
 ];

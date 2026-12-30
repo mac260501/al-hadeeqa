@@ -29,7 +29,7 @@ const FORM_FIELDS = [
     label: "What are you planning?",
     type: "select",
     isService: true,
-    options: ["A villa", "A G+1 building", "A warehouse or commercial building", "Groundworks only", "Something else"],
+    options: ["A villa", "An extension or remodel", "A G+1 building", "A warehouse or commercial building", "Groundworks only", "Something else"],
   },
   DETAILS_FIELD,
 ];

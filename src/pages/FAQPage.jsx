@@ -131,7 +131,7 @@ export default function FAQPage() {
   const meta = usePageMeta({
     title: "Frequently Asked Questions | Al Hadeeqa Contracting",
     description:
-      "Complete FAQ for Al Hadeeqa Contracting covering pergolas, carports, dewatering, underground bunkers, and The Vault. Pricing, timelines, permits, and specifications answered. Updated March 2026.",
+      "Complete FAQ for Al Hadeeqa Contracting covering pergolas, carports, and dewatering. Pricing, timelines, permits, and specifications answered. Updated March 2026.",
     canonical: `${BASE}/faq`,
     schemas: [
       faqSchema(ALL_FAQS_FLAT),
@@ -152,7 +152,7 @@ export default function FAQPage() {
           <h1 style={S.h1}>Frequently Asked Questions</h1>
           <p style={S.lead}>
             Everything you need to know about Al Hadeeqa Contracting's services, pricing, timelines, permits, and
-            underground shelter specifications. Written by Al Hadeeqa Contracting — 35+ years on UAE sites
+            specifications. Written by Al Hadeeqa Contracting — 35+ years on UAE sites
             in Dubai.
           </p>
         </div>

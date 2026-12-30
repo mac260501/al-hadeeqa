@@ -42,7 +42,7 @@ const equipmentCategories = [
     ],
     useCases: [
       { title: 'Steel & Structural Erection', description: 'Mobile cranes for lifting steel columns, beams, and frames during villa and commercial structure builds.' },
-      { title: 'Precast Placement', description: 'Precise positioning of precast concrete elements — panels, slabs, underground shelter units, and boundary wall sections.' },
+      { title: 'Precast Placement', description: 'Precise positioning of precast concrete elements — panels, slabs, and boundary wall sections.' },
       { title: 'Equipment Positioning', description: 'Lifting and placing heavy plant, generators, AC units, and machinery to roof or elevated positions.' },
       { title: 'Material & Tank Lifting', description: 'Handling of water tanks, large HVAC equipment, and bulk materials requiring controlled lift and placement.' },
     ],
@@ -72,7 +72,7 @@ const equipmentCategories = [
       { title: 'Basement & Excavation Dewatering', description: 'Submersible pumps and wellpoint systems to lower the water table ahead of and during basement excavations in Dubai\'s coastal zones.' },
       { title: 'Swimming Pool Construction', description: 'Sump pumps and submersible units to keep pool excavations dry during shell construction on villa plots with high groundwater.' },
       { title: 'Flood & Surface Water Removal', description: 'High-capacity centrifugal pumps for rapid removal of surface flooding, rainwater accumulation, or water ingress events on site.' },
-      { title: 'Underground Shelter Construction', description: 'Continuous dewatering systems for shelter excavations — typically a wellpoint header system running throughout the dig.' },
+      { title: 'Deep Foundations', description: 'Continuous dewatering systems for deep excavations — typically a wellpoint header system running throughout the dig.' },
     ],
     faqs: [
       { q: 'How much does dewatering pump rental cost in Dubai?', a: 'Dewatering pump rental rates vary by pump type, flow capacity, and rental duration. Submersible sump pumps start at lower daily rates; complete wellpoint header systems with vacuum pump are priced as a full system. Contact Al Hadeeqa on WhatsApp with your site depth, area, and required drawdown, and we will provide a quote the same day.' },

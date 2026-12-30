@@ -15,7 +15,7 @@ export const organizationSchema = {
   alternateName: ["Al Hadeeqa Contracting", "Al Hadeeqa Construction"],
   url: BASE_URL,
   logo: `${BASE_URL}/logo.jpeg`,
-  image: `${BASE_URL}/assets/images/shelters/bunker-bg.jpeg`,
+  image: `${BASE_URL}/assets/images/heroes/services.jpg`,
   description:
     "Al Hadeeqa Contracting is a licensed Dubai contractor established in 2009. Villa construction, G+1 buildings, equipment rental, epoxy flooring and interior doors in Dubai; dewatering and shoring in Sharjah and Ajman. ISO 9001 and ISO 14001 certified, with an in-house crew of 50+ and 500+ projects delivered.",
   foundingDate: "2009",
@@ -98,8 +98,6 @@ export const organizationSchema = {
       ["Interior Doors", "/services/doors"],
       ["Pergolas", "/services/pergolas"],
       ["Carports", "/services/carports"],
-      ["Underground Shelters", "/bunkers"],
-      ["The Vault", "/the-vault"],
     ].map(([name, path]) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name, url: `${BASE_URL}${path}` },
@@ -214,7 +212,6 @@ export const excavationServiceSchema = serviceSchema({
     "Foundation & Basement Excavation",
     "Swimming Pool Excavation",
     "Utility Trenching",
-    "Underground Shelter Installation",
     "Site Earthworks & Levelling",
   ],
 });

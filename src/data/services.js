@@ -205,7 +205,7 @@ export const SERVICES = [
       },
       {
         title: "Basement & Below-Slab Waterproofing",
-        eyebrow: "We build underground shelters. We know how to keep water out.",
+        eyebrow: "We build basements. We know how to keep water out.",
         description: "Basement waterproofing requires understanding hydrostatic pressure, soil conditions, and structural movement — not just surface coatings. Al Hadeeqa's experience in underground construction means your basement gets the same engineering attention.",
         bullets: [
           "External membrane application (new builds)",
@@ -300,20 +300,20 @@ export const SERVICES = [
     image: "/assets/images/services/excavation.jpg",
     tags: ["Basement Dig", "Foundation Work", "Utility Trenching", "Site Prep"],
     summary: [
-      "Al Hadeeqa provides controlled excavation services across Dubai using in-house equipment and experienced operators. From single-basement residential digs to deep underground shelter excavations, we handle the full scope — site clearing, bulk earthworks, precise foundation trenching, and spoil removal.",
+      "Al Hadeeqa provides controlled excavation services across Dubai using in-house equipment and experienced operators. From single-basement residential digs to double-level basement excavations, we handle the full scope — site clearing, bulk earthworks, precise foundation trenching, and spoil removal.",
       "Excavation on urban Dubai plots is rarely straightforward. High groundwater, tight boundaries, adjacent structures, and hard coral rock layers all create challenges that require proper planning and the right equipment. We assess each site before the dig starts and plan access, depth and edge protection around it. Our dewatering and shoring services are carried out in Sharjah and Ajman; in Dubai, our dewatering pumps are available to hire.",
     ],
     inclusions: [
       "Bulk and mass excavation",
       "Basement and foundation trenching",
-      "Swimming pool and underground shelter excavation",
+      "Swimming pool excavation",
       "Utility trenching and service corridors",
       "Site levelling and earthworks preparation",
       "Spoil removal and disposal to approved sites",
     ],
     idealFor: [
       "Villa basement construction requiring a clean, accurate excavation",
-      "Swimming pool and underground shelter projects",
+      "Swimming pool projects",
       "Foundation preparation for new builds and extensions",
       "Projects in Sharjah and Ajman requiring excavation, shoring, and dewatering together",
     ],
@@ -328,19 +328,19 @@ export const SERVICES = [
           "Accurate formation levels for structural slabs",
           "Dewatering pumps available to hire",
         ],
-        bestFor: "New villa basements, underground shelter construction, and foundation preparation for extensions and new builds.",
+        bestFor: "New villa basements and foundation preparation for extensions and new builds.",
       },
       {
-        title: "Swimming Pool & Shelter Excavation",
+        title: "Swimming Pool Excavation",
         eyebrow: "Tight tolerances, clean formation.",
-        description: "Pool and shelter excavations require tight dimensional control and careful bottom preparation. Over-excavation is costly; under-excavation delays the next trade. Our operators are experienced with villa-scale excavations where access is limited and working adjacent to existing structures.",
+        description: "Pool excavations require tight dimensional control and careful bottom preparation. Over-excavation is costly; under-excavation delays the next trade. Our operators are experienced with villa-scale excavations where access is limited and working adjacent to existing structures.",
         bullets: [
-          "Precise excavation to pool and shelter dimensions",
+          "Precise excavation to pool dimensions",
           "Clean, flat formation levels for base slab",
           "Dewatering pumps available to hire for coastal villa sites",
           "Minimal site disturbance to surrounding landscaping",
         ],
-        bestFor: "Residential swimming pools, underground shelter projects, and any excavation requiring precise dimensional control in a constrained villa plot.",
+        bestFor: "Residential swimming pools and any excavation requiring precise dimensional control in a constrained villa plot.",
       },
       {
         title: "Utility Trenching & Site Earthworks",
@@ -389,7 +389,7 @@ export const SERVICES = [
       {
         number: "03",
         title: "Excavation",
-        body: "Bulk dig, foundation trenching, or pool/shelter excavation carried out by our operators. Formation levels are checked throughout. Spoil is removed from site daily.",
+        body: "Bulk dig, foundation trenching, or pool excavation carried out by our operators. Formation levels are checked throughout. Spoil is removed from site daily.",
       },
       {
         number: "04",
