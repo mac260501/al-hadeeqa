@@ -90,6 +90,7 @@ export const organizationSchema = {
     name: "Construction Services",
     itemListElement: [
       ["Villa Construction", "/services/construction"],
+      ["Remodeling & Extensions", "/services/remodeling"],
       ["G+1 Buildings", "/services/g1-buildings"],
       ["Equipment Rental", "/rentals"],
       ["Dewatering & Shoring", "/services/dewatering-shoring"],
@@ -179,14 +180,14 @@ export const carportServiceSchema = serviceSchema({
   ],
 });
 
-export const constructionServiceSchema = serviceSchema({
-  serviceType: "General Contracting",
-  name: "Construction & Remodeling in Dubai | Al Hadeeqa Contracting",
+export const remodelingServiceSchema = serviceSchema({
+  serviceType: "Remodeling and Extensions",
+  name: "Remodeling & Extensions in Dubai | Al Hadeeqa Contracting",
   description:
-    "Al Hadeeqa Contracting delivers full-scope residential and commercial construction in Dubai. Services include villa extensions, interior fit-outs, remodeling, and complete build projects. 35+ years on UAE sites, ISO certified, 50+ crew.",
-  serviceUrl: `${BASE_URL}/services/construction`,
+    "Al Hadeeqa Contracting extends and remodels villas and commercial spaces in Dubai. Services include villa extensions, interior fit-outs, structural remodeling and basement conversions. 35+ years on UAE sites, ISO certified, 50+ crew.",
+  serviceUrl: `${BASE_URL}/services/remodeling`,
   catalog: [
-    "Villa Construction & Extensions",
+    "Villa Extensions",
     "Commercial Fit-Out",
     "Interior Remodeling",
     "Structural Works",

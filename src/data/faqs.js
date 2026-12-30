@@ -342,11 +342,11 @@ export const maintenanceFAQs = [
   },
 ];
 
-// ─── CONSTRUCTION & REMODELING ────────────────────────────────────────────────
-export const constructionFAQs = [
+// ─── REMODELING & EXTENSIONS ────────────────────────────────────────────────
+export const remodelingFAQs = [
   {
-    q: "What construction services does Al Hadeeqa provide?",
-    a: "Al Hadeeqa Contracting provides full-scope residential and commercial construction in Dubai including villa construction and extensions, structural works, interior fit-out, bathroom and kitchen remodeling, commercial interior fitout, partition works, flooring, painting, and complete property renovations. The company has been delivering construction projects in Dubai since 2009.",
+    q: "What remodeling and extension work does Al Hadeeqa do?",
+    a: "Al Hadeeqa Contracting extends and remodels homes and commercial spaces in Dubai, including villa extensions, structural works, interior fit-out, bathroom and kitchen remodeling, commercial interior fitout, partition works, flooring, painting, and complete property renovations. The company has been delivering construction projects in Dubai since 2009.",
   },
   {
     q: "How much does a villa extension cost in Dubai?",
