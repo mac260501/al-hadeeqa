@@ -47,6 +47,7 @@ export const SERVICES = [
     metaDescription: "Villa extensions, remodeling & fit-outs in Dubai. 35+ years on UAE sites, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
     image: "/assets/images/services/construction.jpg",
     tags: ["Villa Extensions", "Remodeling", "Fit-Out", "Basement Conversions"],
+    sidebarNote: "Your project is run and built by Al Hadeeqa's own licensed team, with one point of contact throughout.",
     summary: [
       "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With 35+ years on UAE sites and 50+ in-house crew members, we handle extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor.",
       "Whether the brief is an extra room, an additional floor, or a complete internal renovation, the approach is the same: disciplined site management, properly sequenced trades, and durable workmanship. We coordinate structural works, MEP, finishes, and authority approvals in-house so timelines stay clean and communication stays direct.",
