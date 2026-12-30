@@ -32,7 +32,7 @@ import "./styles/App.css";
 
 // Pages that need the space for the fixed header added above them. The others
 // start with a section that already includes it.
-const BELOW_HEADER = new Set(["villa-construction", "g1-buildings", "rentals", "dewatering-shoring", "epoxy-flooring", "interior-doors", "services", "projects", "about", "contact"]);
+const BELOW_HEADER = new Set(["services", "projects", "about", "contact"]);
 
 export default function App() {
   const route = resolveRoute(window.location.pathname);
@@ -96,7 +96,7 @@ export default function App() {
     <div style={styles.root}>
       <JanGroupBar />
       <Nav onContact={() => openContact()} route={route} />
-      {BELOW_HEADER.has(route.type) ? <main className="rf-page">{page}</main> : page}
+      <main className={BELOW_HEADER.has(route.type) ? "rf-page" : undefined}>{page}</main>
       <JanGroupSection />
       <Footer />
       <FloatingWa />

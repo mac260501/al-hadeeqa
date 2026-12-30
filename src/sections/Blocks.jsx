@@ -45,23 +45,13 @@ export function Section({ id, background, padding = "112px 5% 120px", dark = fal
   );
 }
 
-// White card pulled up over the bottom of a photo hero. Each cell is one of
+// White strip of facts under a service hero. Each cell is one of
 // { value, label } for a figure, { title, text } for a point, { tag, text } for a fact.
-// large sets the points in slightly bigger type, for a card of three.
-export function OverlapCard({ cells, large = false }) {
+// large sets the points in slightly bigger type, for a strip of three.
+export function FactStrip({ cells, large = false }) {
   return (
-    <section className="rf" style={{ padding: "0 5%", position: "relative" }}>
-      <div
-        style={{
-          maxWidth: 1240,
-          margin: "-84px auto 0",
-          position: "relative",
-          background: "#ffffff",
-          boxShadow: "0 28px 70px rgba(20,31,22,0.18)",
-          display: "flex",
-          flexWrap: "wrap",
-        }}
-      >
+    <section className="rf" style={{ padding: "0 5%", background: "#ffffff", borderBottom: `1px solid ${color.line}` }}>
+      <div style={{ ...container, display: "flex", flexWrap: "wrap" }}>
         {cells.map((cell) => (
           <div key={cell.label || cell.title || cell.tag} style={{ flex: "1 1 240px", minWidth: 0, padding: "34px 36px 36px", boxSizing: "border-box", borderLeft: "1px solid #e3e8e3" }}>
             {cell.value && (

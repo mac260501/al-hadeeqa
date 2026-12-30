@@ -5,9 +5,9 @@ import { rentalFAQs } from "../data/faqs";
 import { fleet, rateCardPdf } from "../data/fleet";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { answeredFaqs, DashList, FaqSection, OverlapCard, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import { answeredFaqs, DashList, FaqSection, FactStrip, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
-import { PhotoHero } from "../sections/Heroes";
+import ServiceHero from "../sections/ServiceHero";
 import { color, container, type } from "../styles/tokens";
 
 const URL = "https://alhadeeqacontracting.com/rentals";
@@ -237,17 +237,18 @@ export default function RentalsPage() {
   return (
     <>
       {meta}
-      <PhotoHero
+      <ServiceHero
+        title="Equipment Rental in Dubai"
+        subtitle="From our own yard"
+        description="Loaders, trucks, pumps and plant that we own, maintain and use on our own sites. Hired by the day, week or month, with or without an operator."
+        tags={["Day, Week or Month", "With or Without Operator", "Delivered to Site"]}
         image="/assets/images/heroes/equipment-rental.jpg"
         alt="Tracked excavator working on a site, seen from above"
         position="50% 55%"
-        eyebrow="Equipment rental · Dubai"
-        title={<>Construction equipment, <em>from our own yard.</em></>}
-        lead="Loaders, trucks, pumps and plant that we own, maintain and use on our own sites. Hired by the day, week or month, with or without an operator."
         primary={{ label: "Check availability", href: "#contact" }}
         secondary={{ label: "See the fleet ↓", href: "#fleet" }}
       />
-      <OverlapCard cells={FACTS} />
+      <FactStrip cells={FACTS} />
       <Fleet onCheck={(equipment) => setPrefill({ equipment })} />
       <AtWork onCheck={(equipment) => setPrefill({ equipment })} />
       <Section background={color.soft} padding="104px 5% 96px">

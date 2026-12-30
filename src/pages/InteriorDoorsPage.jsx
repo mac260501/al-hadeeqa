@@ -4,6 +4,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, CrossLinkBand, FaqSection, PhotoBandSide, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
+import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
 const DOORS = "/assets/images/doors";
@@ -35,50 +36,6 @@ const FORM_FIELDS = [
   ],
   { name: "catalogue", label: "Send me the full catalogue (PDF)", summary: "Send full catalogue", type: "check" },
 ];
-
-function DoorsHero() {
-  return (
-    <section className="rf" style={{ position: "relative", overflow: "hidden", background: "#1b1b1b", padding: "0 5%" }}>
-      <img
-        className="rf-kb"
-        src={`${DOORS}/room-scene-3.jpg`}
-        alt="Light oak door with a glazed panel set in a dark feature wall"
-        fetchpriority="high"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "62% 46%" }}
-      />
-      <div style={{ ...container, position: "relative", minHeight: 720, boxSizing: "border-box", padding: "72px 0 96px", display: "flex", alignItems: "center" }}>
-        <div
-          style={{
-            flex: "0 1 570px",
-            minWidth: 0,
-            boxSizing: "border-box",
-            background: "rgba(255,255,255,0.97)",
-            borderLeft: `3px solid ${color.green}`,
-            padding: "48px 48px 52px",
-            boxShadow: "0 28px 70px rgba(0,0,0,0.28)",
-          }}
-        >
-          <a href="/services" style={{ fontSize: 13, color: color.textMuted }}>← All services</a>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 26 }}>
-            <span style={{ width: 36, height: 2, background: color.green, flexShrink: 0 }} />
-            <span style={{ ...type.heroEyebrow, color: color.green }}>WPC doors · Supplied & fitted</span>
-          </div>
-          <h1 style={{ fontSize: "clamp(42px, 4.8vw, 66px)", lineHeight: 1, fontWeight: 700, marginTop: 20 }}>
-            Interior doors, <em>made for Gulf homes.</em>
-          </h1>
-          <p style={{ margin: "22px 0 0", fontSize: 18, lineHeight: 1.6, color: color.textMuted }}>
-            Wood-plastic composite doors that look like timber and ignore the things that ruin it here: water, humidity and
-            termites.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 26px", marginTop: 32 }}>
-            <a className="rf-btn" href="#contact" style={{ padding: "19px 30px", fontSize: 13 }}>Get a door quote</a>
-            <a className="rf-link" href="#collections">See the collections ↓</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Benefits() {
   return (
@@ -124,7 +81,17 @@ export default function InteriorDoorsPage() {
   return (
     <>
       {meta}
-      <DoorsHero />
+      <ServiceHero
+        title="Interior Doors"
+        subtitle="Made for Gulf homes"
+        description="Wood-plastic composite doors that look like timber and ignore the things that ruin it here: water, humidity and termites."
+        tags={["WPC Doors", "Supplied & Fitted"]}
+        image={`${DOORS}/room-scene-3.jpg`}
+        alt="Light oak door with a glazed panel set in a dark feature wall"
+        position="62% 46%"
+        primary={{ label: "Get a door quote", href: "#contact" }}
+        secondary={{ label: "See the collections ↓", href: "#collections" }}
+      />
       <Benefits />
       <Section id="collections" padding="112px 5%">
         <SectionHead

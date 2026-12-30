@@ -2,9 +2,9 @@ import SiteVideo from "../components/SiteVideo";
 import { dewateringShoringFAQs } from "../data/faqs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { answeredFaqs, CrossLinkBand, FaqSection, Mosaic, OverlapCard, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import { answeredFaqs, CrossLinkBand, FaqSection, Mosaic, FactStrip, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
-import { PhotoHero } from "../sections/Heroes";
+import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
 const IMAGES = "/assets/images";
@@ -166,17 +166,18 @@ export default function DewateringShoringPage() {
   return (
     <>
       {meta}
-      <PhotoHero
+      <ServiceHero
+        title="Dewatering & Shoring"
+        subtitle="Sharjah and Ajman"
+        description="Groundwater control and excavation support for basements, pools and deep foundations, designed together and run by one crew."
+        tags={["Sharjah", "Ajman", "Groundwater Control", "Excavation Support"]}
         image={`${IMAGES}/services/shoring.jpeg`}
         alt="Dry basement excavation held open by steel and concrete panel shoring"
         position="70% 50%"
-        eyebrow="Dewatering & shoring · Sharjah & Ajman"
-        title={<>Dry, stable excavations <em>in Sharjah and Ajman.</em></>}
-        lead="Groundwater control and excavation support for basements, pools and deep foundations, designed together and run by one crew."
         primary={{ label: "Request a site visit", href: "#contact" }}
         secondary={{ label: "See the methods ↓", href: "#methods" }}
       />
-      <OverlapCard cells={FACTS} />
+      <FactStrip cells={FACTS} />
       <OneSystem />
       <Methods />
       <Section padding="112px 5% 96px">
