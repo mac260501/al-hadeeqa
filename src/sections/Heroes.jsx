@@ -1,11 +1,5 @@
 import { color, container, type } from "../styles/tokens";
 
-const SHADES = {
-  // How dark the left side of the photo is, so the headline stays readable.
-  standard:
-    "linear-gradient(90deg, rgba(9,17,11,0.92) 0%, rgba(9,17,11,0.70) 38%, rgba(9,17,11,0.12) 72%, rgba(9,17,11,0) 100%), linear-gradient(0deg, rgba(9,17,11,0.62) 0%, rgba(9,17,11,0) 36%)",
-};
-
 export function HeroEyebrow({ children, style }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 14, ...style }}>
@@ -26,49 +20,6 @@ export function HeroActions({ primary, secondary, style }) {
 }
 
 const fill = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" };
-
-export function PhotoHero({
-  image,
-  alt,
-  position = "50% 50%",
-  shade = SHADES.standard,
-  eyebrow,
-  title,
-  lead,
-  primary,
-  secondary,
-  backLink = true,
-  minHeight = 720,
-  padding = "64px 0 168px",
-  titleStyle,
-  leadStyle,
-  actionsStyle,
-}) {
-  return (
-    <section className="rf rf-dark" style={{ position: "relative", overflow: "hidden", background: color.dark, color: "#ffffff", padding: "0 5%" }}>
-      <img className="rf-kb" src={image} alt={alt} fetchpriority="high" style={{ ...fill, objectPosition: position }} />
-      <div className="rf-shade" aria-hidden="true" style={{ position: "absolute", inset: 0, background: shade }} />
-      <div
-        style={{
-          ...container,
-          position: "relative",
-          minHeight,
-          boxSizing: "border-box",
-          padding,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "flex-end",
-        }}
-      >
-        {backLink && <a href="/services" style={{ fontSize: 13, color: color.bandLabel, marginBottom: "auto" }}>← All services</a>}
-        <HeroEyebrow style={backLink ? { marginTop: 48 } : undefined}>{eyebrow}</HeroEyebrow>
-        <h1 style={{ ...type.h1Photo, marginTop: 22, color: "#ffffff", maxWidth: 920, ...titleStyle }}>{title}</h1>
-        <p style={{ ...type.lead, margin: "26px 0 0", color: color.heroLead, maxWidth: 560, ...leadStyle }}>{lead}</p>
-        <HeroActions primary={primary} secondary={secondary} style={actionsStyle} />
-      </div>
-    </section>
-  );
-}
 
 export function SplitHero({ image, alt, position = "50% 50%", eyebrow, title, lead, tags = [], primary, secondary, backLink }) {
   return (

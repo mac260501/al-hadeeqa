@@ -2,9 +2,10 @@ import { addons } from "../data/addons";
 import { villaFAQs } from "../data/faqs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { answeredFaqs, CrossLinkBand, FaqSection, OverlapCard, PhotoBand, PhotoRow, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import { answeredFaqs, CrossLinkBand, FaqSection, FactStrip, PhotoBand, PhotoRow, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
-import { PhotoHero } from "../sections/Heroes";
+import RelatedServices from "../sections/RelatedServices";
+import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
 const PROJECTS = "/assets/images/projects";
@@ -153,18 +154,18 @@ export default function VillaConstructionPage() {
   return (
     <>
       {meta}
-      <PhotoHero
+      <ServiceHero
+        title="Villa Construction in Dubai"
+        subtitle="Foundation to handover"
+        description="New villas built by one accountable contractor, with our own crew on site from the first excavation to the final snag list."
+        tags={["New Villas", "Approvals", "Structure & MEP", "Finishes"]}
         image={`${PROJECTS}/proj-16.jpg`}
         alt="Modern villa with glass balconies"
         position="50% 38%"
-        shade="linear-gradient(90deg, rgba(9,17,11,0.94) 0%, rgba(9,17,11,0.84) 44%, rgba(9,17,11,0.34) 76%, rgba(9,17,11,0.06) 100%), linear-gradient(0deg, rgba(9,17,11,0.62) 0%, rgba(9,17,11,0) 36%)"
-        eyebrow="Villa construction · Dubai"
-        title={<>Villa Construction in Dubai. <em>Foundation to handover.</em></>}
-        lead="New villas built by one accountable contractor, with our own crew on site from the first excavation to the final snag list."
         primary={{ label: "Plan Your Villa", href: "#contact" }}
         secondary={{ label: "See the add-ons ↓", href: "#addons" }}
       />
-      <OverlapCard
+      <FactStrip
         cells={[
           { value: "2009", label: "Building in Dubai since" },
           { value: "50+", label: "In-house crew" },
@@ -211,6 +212,7 @@ export default function VillaConstructionPage() {
         link={{ label: "G+1 Buildings →", href: "/services/g1-buildings" }}
       />
       <FaqSection title="Asked before most villa builds." faqs={villaFAQs} />
+      <RelatedServices serviceId="construction" phrase="villa construction" />
       <ContactBlock
         service="Villa construction"
         title={<>Planning a villa? <em>Start with a site visit.</em></>}

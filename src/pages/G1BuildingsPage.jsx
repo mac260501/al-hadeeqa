@@ -4,7 +4,8 @@ import { ReactComponent as G1Section } from "../diagrams/g1-section.svg";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { answeredFaqs, FaqSection, Mosaic, PhotoBand, Section, SectionHead, ServiceCard, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
-import { SplitHero } from "../sections/Heroes";
+import RelatedServices from "../sections/RelatedServices";
+import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
 const PROJECTS = "/assets/images/projects";
@@ -147,16 +148,15 @@ export default function G1BuildingsPage() {
   return (
     <>
       {meta}
-      <SplitHero
-        backLink={{ label: "All services", href: "/services" }}
+      <ServiceHero
+        title="G+1 Buildings in Dubai"
+        subtitle="Two floors, one contractor"
+        description="Ground-plus-one residential, retail and industrial buildings, built by the same crew and to the same standard as our villas."
+        tags={["Residential", "Retail & showrooms", "Warehouses"]}
         image={`${PROJECTS}/proj-07.jpg`}
         alt="Two-storey commercial building built by Al Hadeeqa"
         position="62% 50%"
-        eyebrow="G+1 buildings · Dubai"
-        title={<>G+1 Buildings in Dubai. <em>Two floors, one contractor.</em></>}
-        lead="Ground-plus-one residential, retail and industrial buildings, built by the same crew and to the same standard as our villas."
-        tags={["Residential", "Retail & showrooms", "Warehouses"]}
-        primary={{ label: "Discuss your building", href: "#contact", style: { padding: "18px 26px", fontSize: 12 } }}
+        primary={{ label: "Discuss your building", href: "#contact" }}
         secondary={{ label: "See what we build ↓", href: "#types" }}
       />
       <WhatItMeans />
@@ -184,6 +184,7 @@ export default function G1BuildingsPage() {
         <Mosaic photos={PHOTOS} />
       </Section>
       <FaqSection title="Asked before most G+1 builds." faqs={g1FAQs} />
+      <RelatedServices serviceId="g1-buildings" phrase="a G+1 build" />
       <ContactBlock
         service="G+1 building"
         title={<>Planning a G+1? <em>Start with a site visit.</em></>}

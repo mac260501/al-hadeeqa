@@ -4,9 +4,10 @@ import { epoxyFAQs } from "../data/faqs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
 import { ReactComponent as EpoxyLayers } from "../diagrams/epoxy-layers.svg";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { answeredFaqs, FaqSection, OverlapCard, Section, SectionHead, StepsRow } from "../sections/Blocks";
+import { answeredFaqs, FaqSection, FactStrip, Section, SectionHead, StepsRow } from "../sections/Blocks";
 import ContactBlock from "../sections/ContactBlock";
-import { PhotoHero } from "../sections/Heroes";
+import RelatedServices from "../sections/RelatedServices";
+import ServiceHero from "../sections/ServiceHero";
 import { color, container, font, type } from "../styles/tokens";
 
 const IMAGES = "/assets/images";
@@ -284,16 +285,17 @@ export default function EpoxyFlooringPage() {
   return (
     <>
       {meta}
-      <PhotoHero
+      <ServiceHero
+        title="Epoxy Flooring in Dubai"
+        subtitle="Laid by the people who pour the slabs"
+        description="Garages, warehouses, showrooms and car parks. We have built concrete floors in the UAE for decades, so we know what the coating on top needs in order to stay down."
+        tags={["Garages", "Warehouses", "Showrooms", "Car Parks"]}
         image={`${IMAGES}/epoxy/STOCK-hero-warehouse-floor.jpg`}
         alt="High-gloss coated warehouse floor reflecting the ceiling lights"
-        eyebrow="Epoxy flooring · Dubai"
-        title={<>Epoxy floors, laid by the people <em>who pour the slabs.</em></>}
-        lead="Garages, warehouses, showrooms and car parks. We have built concrete floors in the UAE for decades, so we know what the coating on top needs in order to stay down."
         primary={{ label: "Get a flooring quote", href: "#contact" }}
         secondary={{ label: "Compare the systems ↓", href: "#systems" }}
       />
-      <OverlapCard large cells={POINTS} />
+      <FactStrip large cells={POINTS} />
       <Places />
       <Systems />
       <Layers />
@@ -316,6 +318,7 @@ export default function EpoxyFlooringPage() {
       <ColourPicker />
       <FinishedWork />
       <FaqSection title="What people ask before coating a floor." faqs={epoxyFAQs} />
+      <RelatedServices serviceId="epoxy-flooring" phrase="epoxy flooring" />
       <ContactBlock
         service="Epoxy flooring"
         title={<>Send us the size. <em>We will come and look at the slab.</em></>}

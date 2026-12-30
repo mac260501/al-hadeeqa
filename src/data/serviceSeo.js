@@ -1,29 +1,29 @@
 import {
   carportFAQs,
-  constructionFAQs,
   demolitionFAQs,
   excavationFAQs,
   glassroomFAQs,
   maintenanceFAQs,
   pergolaFAQs,
+  remodelingFAQs,
   waterproofingFAQs,
 } from "./faqs";
 import {
   carportServiceSchema,
-  constructionServiceSchema,
   demolitionServiceSchema,
   excavationServiceSchema,
   glassAluminiumServiceSchema,
   glassroomsServiceSchema,
   maintenanceServiceSchema,
   pergolaServiceSchema,
+  remodelingServiceSchema,
   waterproofingServiceSchema,
 } from "./schemas";
 
 export const SERVICE_FAQS = {
   pergolas: pergolaFAQs,
   carports: carportFAQs,
-  construction: constructionFAQs,
+  remodeling: remodelingFAQs,
   excavation: excavationFAQs,
   demolition: demolitionFAQs,
   glassrooms: glassroomFAQs,
@@ -34,7 +34,7 @@ export const SERVICE_FAQS = {
 export const SERVICE_SCHEMAS = {
   pergolas: pergolaServiceSchema,
   carports: carportServiceSchema,
-  construction: constructionServiceSchema,
+  remodeling: remodelingServiceSchema,
   excavation: excavationServiceSchema,
   demolition: demolitionServiceSchema,
   glassrooms: glassroomsServiceSchema,

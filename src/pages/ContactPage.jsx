@@ -21,7 +21,7 @@ const FORM_ROWS = [
     label: "What do you need?",
     type: "chips",
     isService: true,
-    options: ["Villa construction", "G+1 building", "Equipment rental", DEWATERING, "Epoxy flooring", "Doors", "Something else"],
+    options: ["Villa construction", "Remodeling or extension", "G+1 building", "Equipment rental", DEWATERING, "Epoxy flooring", "Doors", "Something else"],
   },
   NAME_ROW,
   {

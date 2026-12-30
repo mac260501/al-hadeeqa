@@ -16,6 +16,7 @@ export const SERVICE_FIELD = {
   isService: true,
   options: [
     "Villa construction",
+    "Remodeling or extension",
     "G+1 building",
     "Equipment rental",
     "Dewatering & shoring (Sharjah / Ajman)",

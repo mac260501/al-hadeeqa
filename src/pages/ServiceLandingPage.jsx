@@ -1,11 +1,10 @@
 import { buildWhatsAppUrl } from "../constants/contact";
-import { WaIcon } from "../components/icons";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../data/schemas";
-import { getServiceById } from "../data/services";
 import { SERVICE_FAQS, SERVICE_SCHEMAS } from "../data/serviceSeo";
 import { usePageMeta } from "../hooks/usePageMeta";
+import RelatedServices from "../sections/RelatedServices";
 import ServiceFAQItem from "../sections/ServiceFAQItem";
-import ServicePreviewCard from "../sections/ServicePreviewCard";
+import ServiceHero from "../sections/ServiceHero";
 import { styles } from "../styles/styles";
 
 export default function ServiceLandingPage({ service, onContact }) {
@@ -35,40 +34,19 @@ export default function ServiceLandingPage({ service, onContact }) {
     ],
   });
 
-  const relatedServices = service.relatedIds
-    .map((serviceId) => getServiceById(serviceId))
-    .filter(Boolean);
-
   return (
     <>
       {meta}
-      <section style={styles.serviceHero} className="service-detail-hero">
-        <div style={styles.serviceHeroInner} className="service-detail-hero-inner">
-          <div style={styles.serviceHeroCopy}>
-            <a href="/services" style={styles.backToOverview}>← Back to Services</a>
-            <div style={styles.sectionEyebrow}>Al Hadeeqa Contracting</div>
-            <div style={{ ...styles.greenRule, marginLeft: 0 }} />
-            <h1 style={styles.serviceHeroTitle} className="page-hero-title">{service.title}</h1>
-            <div style={styles.serviceHeroSubtitle}>{service.subtitle}</div>
-            <p style={styles.serviceHeroSub}>{service.heroDescription}</p>
-            <div style={styles.serviceHeroTags}>
-              {service.tags.map((tag) => (
-                <span key={tag} style={styles.serviceHeroTag}>{tag}</span>
-              ))}
-            </div>
-            <div style={styles.pageHeroActions} className="page-cta-row">
-              <button style={styles.btnPrimary} onClick={() => onContact(service.title)}>
-                <WaIcon /> Request Quote
-              </button>
-              <a href="#contact" style={styles.btnSecondary}>Talk to Our Team ↓</a>
-            </div>
-          </div>
-
-          <div style={styles.serviceHeroMedia}>
-            <img src={service.image} alt={service.title} style={styles.serviceHeroImage} />
-          </div>
-        </div>
-      </section>
+      <ServiceHero
+        title={service.title}
+        subtitle={service.subtitle}
+        description={service.heroDescription}
+        tags={service.tags}
+        image={service.image}
+        alt={service.title}
+        primary={{ label: "Request Quote", onClick: () => onContact(service.title) }}
+        secondary={{ label: "Talk to Our Team ↓", href: "#contact" }}
+      />
 
       {service.brochureUrl && (
         <div style={{ background: "#eef3ee", borderTop: "1px solid rgba(20,31,22,0.1)", borderBottom: "1px solid rgba(20,31,22,0.1)", padding: "36px 64px" }} className="brochure-strip">
@@ -321,23 +299,7 @@ export default function ServiceLandingPage({ service, onContact }) {
         </section>
       )}
 
-      {relatedServices.length > 0 && (
-        <section style={{ ...styles.section, paddingTop: 0 }} className="section-main">
-          <div style={styles.sectionHeader}>
-            <div style={styles.sectionEyebrow}>Related Services</div>
-            <div style={styles.greenRule} />
-            <h2 style={styles.sectionH2}>Often paired with {service.title.toLowerCase()}.</h2>
-            <p style={styles.sectionSub}>
-              Many clients use Al Hadeeqa across more than one scope. Here are the services most commonly combined with this one.
-            </p>
-          </div>
-          <div style={styles.servicesGrid} className="services-grid">
-            {relatedServices.map((relatedService, index) => (
-              <ServicePreviewCard key={relatedService.id} service={relatedService} index={index} />
-            ))}
-          </div>
-        </section>
-      )}
+      <RelatedServices serviceId={service.id} phrase={service.title.toLowerCase()} />
     </>
   );
 }

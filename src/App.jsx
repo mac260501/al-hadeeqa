@@ -2,8 +2,9 @@ import { useState } from "react";
 import Contact from "./components/Contact";
 import ContactModal from "./components/ContactModal";
 import FloatingWa from "./components/FloatingWa";
-import SiteFooter from "./components/SiteFooter";
-import SiteHeader from "./components/SiteHeader";
+import Footer from "./components/Footer";
+import JanGroupBar from "./components/JanGroupBar";
+import Nav from "./components/Nav";
 import StaticPageRedirect from "./components/StaticPageRedirect";
 import { useScrollToHash } from "./hooks/useScrollToHash";
 import AboutPage from "./pages/AboutPage";
@@ -29,9 +30,9 @@ import JanGroupSection from "./sections/JanGroupSection";
 import { styles } from "./styles/styles";
 import "./styles/App.css";
 
-// Pages on the new design: they sit below the fixed header and leave out the
-// Jan Group strip, which the footer covers.
-const REFRESHED = new Set(["home", "villa-construction", "g1-buildings", "rentals", "dewatering-shoring", "epoxy-flooring", "interior-doors", "services", "projects", "about", "contact"]);
+// Pages that need the space for the fixed header added above them. The others
+// start with a section that already includes it.
+const BELOW_HEADER = new Set(["services", "projects", "about", "contact"]);
 
 export default function App() {
   const route = resolveRoute(window.location.pathname);
@@ -42,7 +43,7 @@ export default function App() {
   const openContact = (service = "") => setModal(service || "General Enquiry");
   const closeContact = () => setModal(null);
 
-  let page = <HomePage />;
+  let page = <HomePage onContact={openContact} />;
   if (route.type === "services") {
     page = <ServicesPage />;
   } else if (route.type === "villa-construction") {
@@ -93,10 +94,11 @@ export default function App() {
 
   return (
     <div style={styles.root}>
-      <SiteHeader onContact={() => openContact()} route={route} />
-      {REFRESHED.has(route.type) ? <main className="rf-page">{page}</main> : page}
-      {!REFRESHED.has(route.type) && <JanGroupSection />}
-      <SiteFooter />
+      <JanGroupBar />
+      <Nav onContact={() => openContact()} route={route} />
+      <main className={BELOW_HEADER.has(route.type) ? "rf-page" : undefined}>{page}</main>
+      <JanGroupSection />
+      <Footer />
       <FloatingWa />
       {modal && <ContactModal service={modal} onClose={closeContact} />}
     </div>

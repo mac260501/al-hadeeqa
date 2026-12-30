@@ -53,22 +53,6 @@ export const styles = {
     borderBottom: `2px solid ${GREEN}`,
     paddingBottom: 4,
   },
-  navLinkVault: {
-    color: "#c9a54e",
-    background: "#0a0a0a",
-    border: "1px solid rgba(201,165,78,0.5)",
-    borderRadius: 2,
-    padding: "5px 13px",
-    fontSize: 13,
-    letterSpacing: "0.08em",
-  },
-  mobileLinkVault: {
-    color: "#c9a54e",
-    background: "#0a0a0a",
-    border: "1px solid rgba(201,165,78,0.45)",
-    padding: "10px 14px",
-    margin: "4px 0",
-  },
   navCta: {
     background: GREEN,
     color: "#fff",

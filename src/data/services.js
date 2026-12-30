@@ -1,20 +1,58 @@
 export const SERVICES = [
+  // Short entries like this one feed the menus, cards, footer and enquiry form.
+  // Their pages are components of their own, matched first in routes.js.
   {
     id: "construction",
-    title: "Construction & Remodeling",
-    subtitle: "Complete build solutions",
-    desc: "Full-scope residential and commercial construction. From villa extensions to complete fit-outs, we deliver precision builds that stand for decades.",
-    heroDescription: "End-to-end residential and commercial construction delivered by one accountable contractor in Dubai.",
-    metaTitle: "Villa Construction & Remodeling in Dubai | Al Hadeeqa",
-    metaDescription: "Full-scope villa construction, extensions & fit-outs in Dubai. 35+ years on UAE sites, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
+    title: "Villa Construction",
+    subtitle: "Foundation to handover",
+    desc: "New villas built by one accountable contractor, with our own crew on site from the first excavation to the final snag list.",
+    image: "/assets/images/projects/proj-01.jpg",
+    tags: ["New Villas", "Approvals", "Structure & MEP", "Finishes"],
+    relatedIds: ["remodeling", "g1-buildings", "doors"],
+  },
+  {
+    id: "g1-buildings",
+    title: "G+1 Buildings",
+    subtitle: "Two floors, one contractor",
+    desc: "Ground-plus-one residential, retail and industrial buildings, built by the same crew and to the same standard as our villas.",
+    image: "/assets/images/projects/proj-07.jpg",
+    tags: ["Residential", "Retail & Showrooms", "Warehouses"],
+    relatedIds: ["construction", "equipment-rentals", "epoxy-flooring"],
+  },
+  {
+    id: "epoxy-flooring",
+    title: "Epoxy Flooring",
+    subtitle: "Laid by the people who pour the slabs",
+    desc: "Garages, warehouses, showrooms and car parks. We have built concrete floors in the UAE for decades, so we know what the coating on top needs in order to stay down.",
+    image: "/assets/images/epoxy/STOCK-hero-warehouse-floor.jpg",
+    tags: ["Garages", "Warehouses", "Showrooms", "Car Parks"],
+    relatedIds: ["construction", "g1-buildings", "waterproofing"],
+  },
+  {
+    id: "doors",
+    title: "Interior Doors",
+    subtitle: "Made for Gulf homes",
+    desc: "Wood-plastic composite doors that look like timber and ignore the things that ruin it here: water, humidity and termites.",
+    image: "/assets/images/doors/room-scene-2.jpg",
+    tags: ["WPC Doors", "Supplied & Fitted", "Waterproof", "Termite-proof"],
+    relatedIds: ["construction", "glass-aluminium", "epoxy-flooring"],
+  },
+  {
+    id: "remodeling",
+    title: "Remodeling & Extensions",
+    subtitle: "More from the villa you have",
+    desc: "Villa extensions, additional floors, basement conversions and complete interior fit-outs, managed by one contractor.",
+    heroDescription: "Villa extensions, structural remodeling and interior fit-outs in Dubai, delivered by one accountable contractor.",
+    metaTitle: "Villa Extensions & Remodeling in Dubai | Al Hadeeqa",
+    metaDescription: "Villa extensions, remodeling & fit-outs in Dubai. 35+ years on UAE sites, ISO certified, 50+ in-house crew. Dubai Municipality licensed. Free assessment.",
     image: "/assets/images/services/construction.jpg",
-    tags: ["Villa Construction", "Extensions", "Fit-Out", "Remodeling"],
+    tags: ["Villa Extensions", "Remodeling", "Fit-Out", "Basement Conversions"],
+    sidebarNote: "Your project is run and built by Al Hadeeqa's own licensed team, with one point of contact throughout.",
     summary: [
-      "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With 35+ years on UAE sites and 50+ in-house crew members, we handle new villa builds, extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor — no subcontracting chains.",
-      "Whether the brief is a full new build, an additional floor, or a complete internal renovation, the approach is the same: disciplined site management, properly sequenced trades, and durable workmanship. We coordinate structural works, MEP, finishes, and authority approvals in-house so timelines stay clean and communication stays direct.",
+      "Al Hadeeqa has been delivering construction projects across Dubai since 2009. With 35+ years on UAE sites and 50+ in-house crew members, we handle extensions, structural remodeling, interior fit-outs, and basement conversions as a single accountable contractor.",
+      "Whether the brief is an extra room, an additional floor, or a complete internal renovation, the approach is the same: disciplined site management, properly sequenced trades, and durable workmanship. We coordinate structural works, MEP, finishes, and authority approvals in-house so timelines stay clean and communication stays direct.",
     ],
     inclusions: [
-      "New villa construction and complete builds",
       "Villa extensions and additional floors",
       "Interior fit-out and structural remodeling",
       "Basement and lower-ground floor conversions",
@@ -23,23 +61,21 @@ export const SERVICES = [
     ],
     idealFor: [
       "Villa owners planning extensions or additional rooms",
-      "Property investors building from the ground up",
       "Commercial tenants needing a full fit-out",
       "Owners who want one contractor managing the full scope from slab to handover",
     ],
-    serviceCardsHeading: "What we build.",
+    serviceCardsHeading: "What we take on.",
     serviceCards: [
       {
-        title: "Villa Construction & Extensions",
-        eyebrow: "New builds and additions done properly.",
-        description: "From foundation to handover, Al Hadeeqa manages new villa construction and extension projects across Dubai. We handle structural engineering coordination, municipality approvals, all construction trades, and final finishes — so the client deals with one team, not five contractors.",
+        title: "Villa Extensions",
+        eyebrow: "Additions done properly.",
+        description: "From foundation to handover, Al Hadeeqa manages villa extension projects across Dubai. We handle structural engineering coordination, municipality approvals, all construction trades, and final finishes — so the client deals with one team, not five contractors.",
         bullets: [
-          "New villa and townhouse construction",
           "Single and double-storey extensions",
           "Staff quarters, boundary walls, and outbuildings",
           "Structural modifications to existing buildings",
         ],
-        bestFor: "Villa owners adding space, investors building from scratch, or developers needing one contractor for the complete build.",
+        bestFor: "Villa owners adding rooms, a floor, or staff quarters who want one contractor for the complete job.",
       },
       {
         title: "Interior Fit-Out & Remodeling",
@@ -107,9 +143,8 @@ export const SERVICES = [
         body: "Final snagging, quality checks, and documentation. We don't hand over until the work is complete and meets our own standards — not just the client's checklist.",
       },
     ],
-    relatedIds: ["glassrooms", "waterproofing", "maintenance"],
+    relatedIds: ["construction", "doors", "waterproofing"],
   },
-  // Used for related cards and the enquiry form. The page itself is DewateringShoringPage.
   {
     id: "dewatering-shoring",
     title: "Dewatering & Shoring",
@@ -117,7 +152,7 @@ export const SERVICES = [
     desc: "Groundwater control and excavation support in Sharjah and Ajman. Wellpoint, deep well and sump pumping, with sheet piling and retaining systems.",
     image: "/assets/images/services/shoring.jpeg",
     tags: ["Sharjah", "Ajman", "Groundwater Control", "Excavation Support"],
-    relatedIds: ["excavation", "demolition", "construction"],
+    relatedIds: ["excavation", "equipment-rentals", "construction"],
   },
   {
     id: "waterproofing",
@@ -170,7 +205,7 @@ export const SERVICES = [
       },
       {
         title: "Basement & Below-Slab Waterproofing",
-        eyebrow: "We build underground shelters. We know how to keep water out.",
+        eyebrow: "We build basements. We know how to keep water out.",
         description: "Basement waterproofing requires understanding hydrostatic pressure, soil conditions, and structural movement — not just surface coatings. Al Hadeeqa's experience in underground construction means your basement gets the same engineering attention.",
         bullets: [
           "External membrane application (new builds)",
@@ -265,20 +300,20 @@ export const SERVICES = [
     image: "/assets/images/services/excavation.jpg",
     tags: ["Basement Dig", "Foundation Work", "Utility Trenching", "Site Prep"],
     summary: [
-      "Al Hadeeqa provides controlled excavation services across Dubai using in-house equipment and experienced operators. From single-basement residential digs to deep underground shelter excavations, we handle the full scope — site clearing, bulk earthworks, precise foundation trenching, and spoil removal.",
+      "Al Hadeeqa provides controlled excavation services across Dubai using in-house equipment and experienced operators. From single-basement residential digs to double-level basement excavations, we handle the full scope — site clearing, bulk earthworks, precise foundation trenching, and spoil removal.",
       "Excavation on urban Dubai plots is rarely straightforward. High groundwater, tight boundaries, adjacent structures, and hard coral rock layers all create challenges that require proper planning and the right equipment. We assess each site before the dig starts and plan access, depth and edge protection around it. Our dewatering and shoring services are carried out in Sharjah and Ajman; in Dubai, our dewatering pumps are available to hire.",
     ],
     inclusions: [
       "Bulk and mass excavation",
       "Basement and foundation trenching",
-      "Swimming pool and underground shelter excavation",
+      "Swimming pool excavation",
       "Utility trenching and service corridors",
       "Site levelling and earthworks preparation",
       "Spoil removal and disposal to approved sites",
     ],
     idealFor: [
       "Villa basement construction requiring a clean, accurate excavation",
-      "Swimming pool and underground shelter projects",
+      "Swimming pool projects",
       "Foundation preparation for new builds and extensions",
       "Projects in Sharjah and Ajman requiring excavation, shoring, and dewatering together",
     ],
@@ -293,19 +328,19 @@ export const SERVICES = [
           "Accurate formation levels for structural slabs",
           "Dewatering pumps available to hire",
         ],
-        bestFor: "New villa basements, underground shelter construction, and foundation preparation for extensions and new builds.",
+        bestFor: "New villa basements and foundation preparation for extensions and new builds.",
       },
       {
-        title: "Swimming Pool & Shelter Excavation",
+        title: "Swimming Pool Excavation",
         eyebrow: "Tight tolerances, clean formation.",
-        description: "Pool and shelter excavations require tight dimensional control and careful bottom preparation. Over-excavation is costly; under-excavation delays the next trade. Our operators are experienced with villa-scale excavations where access is limited and working adjacent to existing structures.",
+        description: "Pool excavations require tight dimensional control and careful bottom preparation. Over-excavation is costly; under-excavation delays the next trade. Our operators are experienced with villa-scale excavations where access is limited and working adjacent to existing structures.",
         bullets: [
-          "Precise excavation to pool and shelter dimensions",
+          "Precise excavation to pool dimensions",
           "Clean, flat formation levels for base slab",
           "Dewatering pumps available to hire for coastal villa sites",
           "Minimal site disturbance to surrounding landscaping",
         ],
-        bestFor: "Residential swimming pools, underground shelter projects, and any excavation requiring precise dimensional control in a constrained villa plot.",
+        bestFor: "Residential swimming pools and any excavation requiring precise dimensional control in a constrained villa plot.",
       },
       {
         title: "Utility Trenching & Site Earthworks",
@@ -354,7 +389,7 @@ export const SERVICES = [
       {
         number: "03",
         title: "Excavation",
-        body: "Bulk dig, foundation trenching, or pool/shelter excavation carried out by our operators. Formation levels are checked throughout. Spoil is removed from site daily.",
+        body: "Bulk dig, foundation trenching, or pool excavation carried out by our operators. Formation levels are checked throughout. Spoil is removed from site daily.",
       },
       {
         number: "04",
@@ -1105,33 +1140,34 @@ export const SERVICES = [
   },
 ];
 
-export const SERVICE_SELECT_OPTIONS = [
-  ...SERVICES.flatMap((service) =>
-    service.id === "waterproofing"
-      ? [service.title, "Bathroom / Wet Area Waterproofing", "Metal Roof Waterproofing"]
-      : service.id === "equipment-rentals"
-      ? ["Equipment Rental"]
-      : [service.title]
-  ),
-  "Underground Bunker",
-  "Other",
-];
-
 export function getServiceAnchorId(serviceId) {
   return `service-${serviceId}`;
-}
-
-export function getServiceHref(serviceId) {
-  return `/services/${serviceId}`;
 }
 
 export function getServiceById(serviceId) {
   return SERVICES.find((service) => service.id === serviceId) || null;
 }
 
-// Services display order for grids/nav
-export const SERVICES_ORDERED = [
-  "construction", "glass-aluminium", "dewatering-shoring", "pergolas", "carports",
-  "equipment-rentals", "waterproofing", "excavation", "demolition",
-  "glassrooms", "maintenance",
-].map((id) => SERVICES.find((s) => s.id === id)).filter(Boolean);
+export function getServiceHref(serviceId) {
+  return getServiceById(serviceId)?.ctaHref || `/services/${serviceId}`;
+}
+
+// Every list of services on the site uses these groups, in this order.
+const pick = (ids) => ids.map(getServiceById);
+export const CORE_SERVICES = pick(["construction", "remodeling", "g1-buildings", "equipment-rentals", "dewatering-shoring"]);
+export const NEW_SERVICES = pick(["epoxy-flooring", "doors"]);
+export const MORE_SERVICES = pick([
+  "glass-aluminium", "pergolas", "carports", "waterproofing", "excavation", "demolition", "glassrooms", "maintenance",
+]);
+export const SERVICES_ORDERED = [...CORE_SERVICES, ...NEW_SERVICES, ...MORE_SERVICES];
+
+export const SERVICE_SELECT_OPTIONS = [
+  ...SERVICES_ORDERED.flatMap((service) =>
+    service.id === "waterproofing"
+      ? [service.title, "Bathroom / Wet Area Waterproofing", "Metal Roof Waterproofing"]
+      : service.id === "equipment-rentals"
+      ? ["Equipment Rental"]
+      : [service.title]
+  ),
+  "Other",
+];
