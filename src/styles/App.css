@@ -36,8 +36,74 @@ html, body {
   display: flex !important;
 }
 
+/* Below this width the hero card and the stats no longer fit side by side,
+   so the stats run along the bottom of the hero */
+@media (max-width: 1120px) {
+  .hero-section {
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    min-height: calc(100vh - 104px) !important;
+  }
+
+  .hero-content {
+    margin: 64px 40px 48px !important;
+  }
+
+  .hero-stats {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+    flex-direction: row !important;
+    padding: 0 !important;
+    border-top: 3px solid #1a4a26 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .hero-stat-item {
+    flex: 1 1 33.333% !important;
+    box-sizing: border-box !important;
+    padding: 22px 10px !important;
+    border-bottom: none !important;
+    border-right: 1px solid rgba(26,74,38,0.12) !important;
+  }
+
+  .hero-stat-item:last-child {
+    border-right: none !important;
+  }
+}
+
 /* ── TABLET (≤ 1024px) ── */
 @media (max-width: 1024px) {
+  /* The full row of links does not fit, so tablets get the menu button too */
+  .nav-links {
+    display: none !important;
+  }
+
+  .nav-cta-desktop {
+    display: none !important;
+  }
+
+  .hamburger {
+    display: flex !important;
+  }
+
+  /* The menu is taller than the screen, so it scrolls below the header */
+  .mobile-menu {
+    max-height: calc(100vh - 104px);
+    max-height: calc(100dvh - 104px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-menu button {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
   .hero-h1, .page-hero-title {
     font-size: 48px !important;
   }
@@ -103,30 +169,9 @@ html, body {
     min-height: 60px !important;
   }
 
-  .nav-links {
-    display: none !important;
-  }
-
-  .nav-cta-desktop {
-    display: none !important;
-  }
-
-  .hamburger {
-    display: flex !important;
-  }
-
-  /* The menu is taller than the screen, so it scrolls below the header */
   .mobile-menu {
     max-height: calc(100vh - 96px);
     max-height: calc(100dvh - 96px);
-    box-sizing: border-box;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .mobile-menu button {
-    justify-content: center !important;
-    text-align: center !important;
   }
 
   /* HERO — keep content at top on mobile */
