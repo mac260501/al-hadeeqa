@@ -792,6 +792,12 @@ html, body {
   display: block !important;
 }
 
+.spotlight-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 769px) {
+  .glass-spotlight-inner.is-flipped { flex-direction: row-reverse; }
+}
+
 @media (max-width: 1024px) {
   .glass-aluminium-spotlight {
     padding: 80px 40px !important;

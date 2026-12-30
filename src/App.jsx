@@ -32,7 +32,7 @@ import "./styles/App.css";
 
 // Pages that need the space for the fixed header added above them. The others
 // start with a section that already includes it.
-const BELOW_HEADER = new Set(["home", "villa-construction", "g1-buildings", "rentals", "dewatering-shoring", "epoxy-flooring", "interior-doors", "services", "projects", "about", "contact"]);
+const BELOW_HEADER = new Set(["villa-construction", "g1-buildings", "rentals", "dewatering-shoring", "epoxy-flooring", "interior-doors", "services", "projects", "about", "contact"]);
 
 export default function App() {
   const route = resolveRoute(window.location.pathname);
@@ -43,7 +43,7 @@ export default function App() {
   const openContact = (service = "") => setModal(service || "General Enquiry");
   const closeContact = () => setModal(null);
 
-  let page = <HomePage />;
+  let page = <HomePage onContact={openContact} />;
   if (route.type === "services") {
     page = <ServicesPage />;
   } else if (route.type === "villa-construction") {
