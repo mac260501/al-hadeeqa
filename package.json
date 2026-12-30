@@ -20,6 +20,8 @@
     "minifyHtml": false,
     "include": [
       "/faq",
+      "/bunkers",
+      "/the-vault",
       "/bunkers/emergency-pod",
       "/bunkers/compact-shelter",
       "/bunkers/shelter",

@@ -122,11 +122,13 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <CrossLinkBand
-        title="Already have a villa?"
-        text="We extend and remodel homes too: extra rooms and floors, basement conversions and complete interior fit-outs."
-        link={{ label: "Remodeling & Extensions →", href: "/services/remodeling" }}
-      />
+      <div style={{ paddingBottom: 112 }}>
+        <CrossLinkBand
+          title="Already have a villa?"
+          text="We extend and remodel homes too: extra rooms and floors, basement conversions and complete interior fit-outs."
+          link={{ label: "Remodeling & Extensions →", href: "/services/remodeling" }}
+        />
+      </div>
 
       <Section id="addons" dark padding="104px 5% 108px">
         <SectionHead
